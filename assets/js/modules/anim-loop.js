@@ -3,7 +3,7 @@
 //  - On a case page (data-pausable) it gets a pause / play button. Cards on the Experiments wall get theirs from craft-masonry.js.
 //  - Under prefers-reduced-motion the CSS shows the finished logo and nothing moves.
 export function initAnimLoop() {
-  const els = [...document.querySelectorAll('.rx-anim')];
+  const els = [...document.querySelectorAll('.rx-anim, .loop-anim')];
   if (!els.length) return;
   els.forEach((el) => {
     el.classList.add('is-off');

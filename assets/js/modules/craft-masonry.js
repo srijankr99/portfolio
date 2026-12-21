@@ -17,7 +17,7 @@ export function initCraftMasonry() {
   const playIcon = '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   items.forEach((li) => {
     const v = li.querySelector('video[data-loop]');
-    const rx = li.querySelector('.rx-anim');
+    const rx = li.querySelector('.rx-anim, .loop-anim');
     if (!v && !rx) return;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'craft-pause'; b.setAttribute('aria-pressed', 'false');

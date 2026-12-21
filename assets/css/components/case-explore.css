@@ -1,10 +1,79 @@
-/* Spatial design and Interactions pages. */
-.case-cover--crop img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 58%; }
-.clips { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
-@media (min-width: 810px) { .clips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); } }
-.clip { margin: 0; display: grid; gap: var(--space-2); align-content: start; }
-.clip .vid, .clip video { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: #000; aspect-ratio: 16 / 9; }
-.clip figcaption { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
-.story > .clips { grid-column: text; width: 100%; }
-.stage--narrow { display: grid; justify-items: center; }
-.stage.stage--narrow img { width: auto; max-width: min(100%, 22rem); height: auto; }
+/* Spatial Design and Interactions pages: scroll-apart headset, stripe animation, clips, thank-you panel, stage tones. */
+
+/* ---- stage takes the colour of its images (stage-tone.js sets --stage-tone) ---- */
+.stage[data-tone] { background: var(--stage-tone); }
+.stage[data-tone="light"] figcaption { color: rgb(0 0 0 / 0.58); }
+.stage[data-tone="light"] { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+.stage[data-tone] img { border-radius: 0; }
+.stage--grid { grid-template-columns: 1fr; align-items: center; }
+.stage--grid figcaption { grid-column: 1 / -1; }
+@media (min-width: 640px) { .stage--grid.stage--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stage--grid.stage--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stage--grid img { max-width: 100%; }
+
+/* ---- Vision Pro, taken apart by scrolling ---- */
+@property --q { syntax: "<number>"; inherits: true; initial-value: 0; }
+.vision { --q: 0.5; --p: 0; position: relative; height: calc(100svh + 110vh); margin-block: var(--space-6); }
+.vision__pin {
+  position: sticky; top: 4.75rem; height: calc(100svh - 5.75rem); min-height: 26rem; overflow: hidden;
+  border-radius: var(--radius-xl); background: #000; container-type: size;
+}
+.vision__stack { position: absolute; left: 50%; bottom: 7cqh; translate: -50% 0; width: min(88cqw, 62rem, 130cqh); aspect-ratio: 960 / 608; container-type: inline-size; }
+.vision__l { position: absolute; left: 0; top: 40.95%; width: 100%; height: auto; transform: translateY(calc(var(--q) * var(--d) * 1cqw)); will-change: transform; user-select: none; }
+.vision__l--front { top: 0; z-index: 10; --d: 0; }
+.vision__hint, .vision__note { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: #fff; pointer-events: none; }
+.vision__hint { bottom: 1.1rem; font-size: var(--text-caption); letter-spacing: 0.14em; text-transform: uppercase; opacity: calc(1 - var(--p) * 14); color: rgb(255 255 255 / 0.62); }
+.vision__note { top: 40%; padding-inline: var(--space-5); font-size: 1.25rem; opacity: calc((var(--q) - 0.8) * 5); text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .vision { height: auto; --q: 0.55; } .vision__pin { position: relative; top: 0; height: min(34rem, 80svh); } .vision__hint { display: none; } .vision__note { opacity: 1; } }
+
+/* ---- looping CSS animations (cards on the Experiments wall, and covers) ---- */
+.loop-anim { position: relative; isolation: isolate; overflow: hidden; width: 100%; height: 100%; background: #07090b; container-type: size; }
+.case-cover .loop-anim { aspect-ratio: 16 / 9; height: auto; border-radius: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  .loop-anim.is-restart *, .loop-anim.is-restart { animation: none !important; }
+  .loop-anim.is-off *, .loop-anim.is-paused *, .loop-anim.is-off, .loop-anim.is-paused { animation-play-state: paused !important; }
+}
+
+/* Vision Pro card: the same layers, falling apart and back together */
+.vp-anim .vision__stack { width: min(76cqw, 150cqh); bottom: 14cqh; }
+@media (prefers-reduced-motion: no-preference) { .vp-anim { animation: vp-q 9s ease-in-out infinite; } }
+@media (prefers-reduced-motion: reduce) { .vp-anim { --q: 0.34; } }
+@keyframes vp-q { 0%, 8% { --q: 0; } 44%, 62% { --q: 0.44; } 92%, 100% { --q: 0; } }
+
+/* Interactions: seven panels rise in, then take the spotlight one by one */
+.st-panels { display: flex; height: 100%; }
+.st-p { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; }
+.st-p img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; border-radius: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .st-p { animation: st-rise 10s cubic-bezier(.22, 1, .36, 1) infinite both, st-focus 10s cubic-bezier(.65, 0, .35, 1) infinite both; animation-delay: calc(var(--i) * 70ms), calc(1.2s + var(--i) * 1s); }
+  .st-p img { animation: st-pan 5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.7s); }
+}
+@keyframes st-rise { 0% { transform: translateY(105%); } 10%, 90% { transform: none; } 97%, 100% { transform: translateY(-105%); } }
+@keyframes st-focus { 0% { flex-grow: 1; } 5% { flex-grow: 3.4; } 12% { flex-grow: 3.4; } 17%, 100% { flex-grow: 1; } }
+@keyframes st-pan { from { object-position: 50% 28%; } to { object-position: 50% 72%; } }
+
+/* ---- clips: big, first one full width ---- */
+.clips { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); } .clips > .clip:first-child { grid-column: 1 / -1; } }
+.story > .clips { grid-column: full; width: 100%; max-width: var(--stage-max); justify-self: center; }
+.clip { margin: 0; display: grid; gap: var(--space-3); align-content: start; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: #000; }
+.clip figcaption { display: grid; gap: 0.2rem; font-size: var(--text-ui); line-height: 1.4; color: var(--color-text-muted); }
+.clip figcaption strong { color: var(--color-text); font-weight: 600; }
+
+/* ---- thank you panel ---- */
+.thanks { position: relative; grid-column: full; width: 100%; max-width: var(--stage-max); justify-self: center; aspect-ratio: 16 / 9; max-height: 80svh; min-height: 18rem; overflow: hidden; border-radius: var(--radius-xl); background: #10191f; color: #fff; isolation: isolate; container-type: inline-size; }
+.thanks > video, .thanks > video.gif { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; z-index: -2; border-radius: 0; }
+.thanks::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.1) 55%, rgb(0 0 0 / 0.35)); }
+.thanks__text { position: absolute; inset: 0; display: grid; place-content: center; gap: var(--space-3); text-align: center; padding: var(--space-5); transform: translateY(-8%); }
+.thanks__title { margin: 0; font-family: "Inter", system-ui, sans-serif; font-weight: 800; font-size: clamp(2.2rem, 9cqw, 5.5rem); letter-spacing: 0.05em; line-height: 1; text-transform: uppercase; text-shadow: 0 2px 28px rgb(0 0 0 / 0.35); display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.4em; }
+.thanks__word { display: inline-flex; }
+.thanks__ch { display: inline-block; }
+.thanks__by { margin: 0; font-size: clamp(0.7rem, 1.6cqw, 1rem); letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; color: rgb(255 255 255 / 0.88); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .thanks:not(.is-in) .thanks__ch, .js .thanks:not(.is-in) .thanks__by { opacity: 0; }
+  .thanks.is-in .thanks__ch { animation: ch-in 0.95s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i) * 60ms + 120ms); }
+  .thanks.is-in .thanks__by { animation: by-in 1s ease both; animation-delay: 1s; }
+}
+@keyframes ch-in { from { opacity: 0; transform: translateY(0.55em) scale(0.9); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes by-in { from { opacity: 0; letter-spacing: 0.5em; } to { opacity: 1; letter-spacing: 0.3em; } }
+.craft-tile__media .loop-anim .vision__l { height: auto; object-fit: fill; }
