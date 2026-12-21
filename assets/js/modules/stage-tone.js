@@ -39,22 +39,17 @@ export function initStageTone() {
   stages.forEach((stage) => {
     const imgs = [...stage.querySelectorAll('img')];
     if (!imgs.length) return;
-    // Decide from the images that have loaded so far, and again whenever another one arrives: lazy images in a
-    // sideways scroller may not load until the visitor scrolls, and the stage must not wait for all of them.
-    const evaluate = () => {
-      const ready = imgs.filter((im) => im.complete && im.naturalWidth);
-      const cols = ready.map(edge).filter(Boolean);
+    Promise.all(imgs.map(loaded)).then((list) => {
+      const cols = list.map((im) => (im ? edge(im) : null)).filter(Boolean);
       if (!cols.length) return;
       // the colour most images agree on; stragglers keep their own look
       let best = [];
       cols.forEach((c) => { const group = cols.filter((o) => dist(o, c) <= 40); if (group.length > best.length) best = group; });
-      if (best.length < Math.max(1, Math.ceil(ready.length * 0.6))) return;
+      if (best.length < Math.max(1, Math.ceil(imgs.length * 0.6))) return;
       let m = [0, 1, 2].map((k) => Math.round(best.reduce((s, c) => s + c[k], 0) / best.length));
       if (Math.max(...best.flat()) < 60) m = [0, 1, 2].map((k) => Math.min(...best.map((c) => c[k])));
       stage.style.setProperty('--stage-tone', `rgb(${m[0]} ${m[1]} ${m[2]})`);
       stage.dataset.tone = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) > 150 ? 'light' : 'dark';
-    };
-    imgs.forEach((im) => { if (!(im.complete && im.naturalWidth)) im.addEventListener('load', evaluate, { once: true }); });
-    evaluate();
+    });
   });
 }
