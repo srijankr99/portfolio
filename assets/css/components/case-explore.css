@@ -81,12 +81,12 @@
 
 /* Spatial Design: the frames around the renders take a soft tint of the page colour and the accent, in both themes,
    instead of a black box. Light-toned stages (white images) keep their own colour. */
-body[style*="color-spatial"] .stage:not([data-tone="light"]) {
-  background: color-mix(in srgb, var(--color-spatial) 7%, var(--color-surface));
+main.case:not(.case--light):not(.case--usdt) .stage:not([data-tone="light"]) {
+  background: color-mix(in srgb, var(--tint) 7%, var(--color-surface));
   color: var(--color-text);
   box-shadow: inset 0 0 0 1px var(--color-border);
 }
-body[style*="color-spatial"] .stage:not([data-tone="light"]) figcaption { color: var(--color-text-muted); }
+main.case:not(.case--light):not(.case--usdt) .stage:not([data-tone="light"]) figcaption { color: var(--color-text-muted); }
 body[style*="color-spatial"] .stage:not([data-tone="light"]) img[src*="colour-system"], body[style*="color-spatial"] .stage:not([data-tone="light"]) img[src*="type-materials"] { border-radius: var(--radius-lg); }
 body[style*="color-spatial"] .stage img[src*="comp-"] { border-radius: 0; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.22)); }
 
@@ -137,3 +137,12 @@ body[style*="color-spatial"] .stage--grid img[src*="comp-"] { max-height: 13rem;
 body[style*="color-spatial"] .stage--grid.stage--2 img[src*="comp-"] { max-height: 10rem; }
 body[style*="color-spatial"] .stage--grid { padding: var(--space-4); }
 @media (max-width: 640px) { .ds-scale { grid-template-columns: 1fr; zoom: 1; } }
+
+/* UPDEED: "What makes a campaign strong?" drawn as page elements, so it follows the theme (it was a black image) */
+.campaign-quad { gap: var(--space-4); }
+.campaign-quad__title { margin: 0; text-align: center; font-weight: 600; color: var(--color-text); font-size: var(--text-body); }
+.campaign-quad__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.campaign-quad__grid li { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid color-mix(in srgb, var(--color-green) 55%, transparent); background: color-mix(in srgb, var(--color-green) 6%, var(--color-bg)); }
+.campaign-quad__grid h4 { margin: 0; font-size: var(--text-ui); font-weight: 600; color: var(--color-text); }
+.campaign-quad__grid p { margin: 0; font-size: var(--text-caption); color: var(--color-text-muted); line-height: 1.5; }
+@media (max-width: 640px) { .campaign-quad__grid { grid-template-columns: 1fr; } }
