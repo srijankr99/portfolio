@@ -190,16 +190,5 @@ body[style*="color-spatial"] .stage--grid { padding: var(--space-4); }
 @keyframes ph-a { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(1.4%, -4.5%, 0) rotate(1.8deg); } }
 @keyframes ph-b { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(-1.4%, 4%, 0) rotate(-1.6deg); } }
 
-.ph-chip { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 0.5em; padding: 0.55em 0.9em; border-radius: 999px; white-space: nowrap;
-  font: 600 clamp(0.5rem, 2.3cqw, 0.95rem) / 1 var(--font-sans); color: #0d1b4a; background: rgb(255 255 255 / 0.94); box-shadow: 0 10px 26px rgb(2 8 40 / 0.28); opacity: 0; }
-.ph-chip b { color: #3a5bcf; font-weight: 700; }
-.ph-chip i { width: 1.1em; height: 1.1em; border-radius: 50%; background: #2fb86a; position: relative; flex: none; }
-.ph-chip i::after { content: ""; position: absolute; left: 0.34em; top: 0.18em; width: 0.28em; height: 0.52em; border: solid #fff; border-width: 0 0.14em 0.14em 0; transform: rotate(45deg); }
-.ph-chip--a { left: 5%; top: 70%; animation: chip-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both, chip-a 5.5s ease-in-out 1.9s infinite; }
-.ph-chip--b { left: 58%; top: 11%; animation: chip-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s both, chip-b 6.5s ease-in-out 2.2s infinite; }
-.ph-chip--c { left: 76%; top: 58%; animation: chip-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.8s both, chip-a 7s ease-in-out 2.5s infinite; }
-@keyframes chip-in { from { opacity: 0; transform: translate3d(0, 40%, 0) scale(0.7); } to { opacity: 1; transform: none; } }
-@keyframes chip-a { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -34%, 0); } }
-@keyframes chip-b { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, 38%, 0); } }
-@media (prefers-reduced-motion: reduce) { .ph-orb, .ph-grid, .ph-anim::after { animation: none !important; } .ph-chip { animation: none !important; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ph-orb, .ph-grid, .ph-anim::after { animation: none !important; } }
 .ph-anim.is-off::after, .ph-anim.is-paused::after { animation-play-state: paused; } .ph-anim.is-restart::after { animation: none; }
