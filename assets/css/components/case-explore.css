@@ -192,3 +192,36 @@ body[style*="color-spatial"] .stage--grid { padding: var(--space-4); }
 
 @media (prefers-reduced-motion: reduce) { .ph-orb, .ph-grid, .ph-anim::after { animation: none !important; } }
 .ph-anim.is-off::after, .ph-anim.is-paused::after { animation-play-state: paused; } .ph-anim.is-restart::after { animation: none; }
+
+/* UPDEED: two phones on the green. The back one is the splash screen; the front one quietly turns through four screens.
+   Cover and Home card. Sizes use the box height (cqh), so it fits both the wide cover and the 4:3 card. */
+.ud-anim { background: linear-gradient(120deg, #05cf78, #09dd91); container-type: size; }
+.case-cover .ud-anim { aspect-ratio: 20 / 9; height: auto; width: 100%; border-radius: inherit; }
+.project-card__media .ud-anim { height: 100%; width: 100%; }
+.ud-dots { position: absolute; inset: -4%; pointer-events: none; opacity: 0.55;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.55) 0 22%, transparent 26%); background-size: 3.2cqh 3.2cqh;
+  -webkit-mask-image: radial-gradient(ellipse 45% 70% at 8% 40%, #000, transparent 75%), radial-gradient(ellipse 35% 55% at 96% 100%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 45% 70% at 8% 40%, #000, transparent 75%), radial-gradient(ellipse 35% 55% at 96% 100%, #000, transparent 75%);
+  animation: ud-dots 16s linear infinite; }
+@keyframes ud-dots { to { background-position: 3.2cqh 3.2cqh; } }
+.ud-glow { position: absolute; left: 50%; top: 50%; width: 120cqh; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.38), transparent 62%); animation: ud-glow 7s ease-in-out infinite; }
+@keyframes ud-glow { 0%, 100% { opacity: 0.55; scale: 0.94; } 50% { opacity: 0.95; scale: 1.06; } }
+.ud-phones { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0; }
+.ud { display: block; height: 82cqh; width: auto; max-width: none; filter: drop-shadow(0 3.2cqh 3.6cqh rgb(0 50 25 / 0.32)); }
+.ud--back { rotate: -5deg; margin-right: -7cqh; translate: 0 4cqh; height: 72cqh; animation: ud-in-a 1s cubic-bezier(0.2, 0.8, 0.2, 1) both, ud-f-a 7s ease-in-out 1s infinite; }
+.ud-stack { display: grid; rotate: 4deg; translate: 0 -2cqh; animation: ud-in-b 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both, ud-f-b 8s ease-in-out 1.15s infinite; }
+.ud-stack > .ud-s { grid-area: 1 / 1; opacity: 0; animation: ud-cycle 16s ease-in-out infinite; }
+.ud-s1 { animation-delay: 0.5s; } .ud-s2 { animation-delay: 4.5s; } .ud-s3 { animation-delay: 8.5s; } .ud-s4 { animation-delay: 12.5s; }
+@keyframes ud-cycle { 0% { opacity: 0; } 4%, 24% { opacity: 1; } 29%, 100% { opacity: 0; } }
+@keyframes ud-in-a { from { opacity: 0; translate: -4cqh 10cqh; } }
+@keyframes ud-in-b { from { opacity: 0; translate: 4cqh 12cqh; } }
+@keyframes ud-f-a { 0%, 100% { translate: 0 4cqh; } 50% { translate: 0.6cqh 1.6cqh; } }
+@keyframes ud-f-b { 0%, 100% { translate: 0 -2cqh; } 50% { translate: -0.6cqh -4.6cqh; } }
+.ud-anim:hover .ud-stack { scale: 1.015; } .ud-stack { transition: scale 0.5s var(--ease-out-soft, ease); }
+@media (prefers-reduced-motion: reduce) { .ud-dots, .ud-glow, .ud--back, .ud-stack, .ud-stack > .ud-s { animation: none !important; } .ud-stack > .ud-s1 { opacity: 1; } }
+.ud-anim .ud { width: auto; max-width: none; height: 92cqh; }
+.ud-anim .ud--back { height: 80cqh; }
+.ud-anim .ud-s { width: auto; }
+.ud-stack > .ud-s1 { animation-delay: 0.5s; } .ud-stack > .ud-s2 { animation-delay: 4.5s; } .ud-stack > .ud-s3 { animation-delay: 8.5s; } .ud-stack > .ud-s4 { animation-delay: 12.5s; }
+.project-card__media .ud-anim .ud { height: 80cqh; } .project-card__media .ud-anim .ud--back { height: 70cqh; }

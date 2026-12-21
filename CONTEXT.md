@@ -247,3 +247,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-21: Fixed invalid var(--color-text) (no such token) in the new Spatial and UPSC rules; now var(--color-ink). Flow chips have visible borders in both themes.
 - 2026-12-21: UPSC.PRO phones animation made livelier: drifting glow, moving grid, light sweep, three floating cards (decorative, OWNER: confirm wording "Correct answer", "Score 78%", "Streak 12 days"), bigger phone motion. Same on cover, products card and Home card.
 - 2026-12-21: UPSC.PRO phones animation: floating cards removed (kept glow, grid, sweep and phone motion).
+- 2026-12-21: UPDEED cover and Home card: banner text and download buttons removed; two phones on green, back one splash, front one fades through four screens, soft glow and halftone drift. Built from the existing screen mockups, no new image needed.
