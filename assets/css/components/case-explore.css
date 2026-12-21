@@ -17,10 +17,9 @@
 .vision__stack { position: absolute; left: 50%; bottom: 7cqh; translate: -50% 0; width: min(88cqw, 62rem, 130cqh); aspect-ratio: 960 / 608; container-type: inline-size; }
 .vision__l { position: absolute; left: 0; top: 40.95%; width: 100%; height: auto; transform: translateY(calc(var(--q) * var(--d) * 1cqw)); will-change: transform; user-select: none; }
 .vision__base { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 10; }
-.vision__hint, .vision__note { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: var(--color-text); pointer-events: none; }
+.vision__hint { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: var(--color-text); pointer-events: none; }
 .vision__hint { bottom: 1.1rem; font-size: var(--text-caption); letter-spacing: 0.14em; text-transform: uppercase; opacity: calc(1 - var(--p) * 14); color: var(--color-text-muted); }
-.vision__note { top: 13%; z-index: 20; left: 50%; right: auto; translate: -50% 0; width: min(92%, 34rem); font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 600; letter-spacing: -0.01em; opacity: clamp(0, calc((var(--f) - 0.55) * 4), 1); text-wrap: balance; }
-@media (prefers-reduced-motion: reduce) { .vision { height: auto; --q: 0.55; --f: 1; } .vision__pin { position: relative; top: 0; height: min(34rem, 80svh); } .vision__hint { display: none; } .vision__note { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vision { height: auto; --q: 0.55; --f: 1; } .vision__pin { position: relative; top: 0; height: min(34rem, 80svh); } .vision__hint { display: none; } }
 
 /* ---- looping CSS animations (cards on the Experiments wall, and covers) ---- */
 .loop-anim { position: relative; isolation: isolate; overflow: hidden; width: 100%; height: 100%; background: #07090b; container-type: size; }
@@ -79,3 +78,13 @@
 /* no tinted backing showing at rounded corners behind videos and animations */
 .case-cover:has(video), .case-cover:has(.rx-anim), .case-cover:has(.loop-anim) { background: transparent; isolation: isolate; clip-path: inset(0 round var(--radius-xl)); }
 .craft-tile:has(video), .craft-tile:has(.rx-anim), .craft-tile:has(.loop-anim) { background: transparent; clip-path: inset(0 round var(--radius-lg)); }
+
+/* Spatial Design: the frames around the renders take a soft tint of the page colour and the accent, in both themes,
+   instead of a black box. Light-toned stages (white images) keep their own colour. */
+body[style*="color-spatial"] .stage:not([data-tone="light"]) {
+  background: color-mix(in srgb, var(--color-spatial) 7%, var(--color-surface));
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+body[style*="color-spatial"] .stage:not([data-tone="light"]) figcaption { color: var(--color-text-muted); }
+body[style*="color-spatial"] .stage:not([data-tone="light"]) img { border-radius: var(--radius-lg); }
