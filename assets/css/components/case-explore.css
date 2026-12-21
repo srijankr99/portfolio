@@ -87,4 +87,5 @@ body[style*="color-spatial"] .stage:not([data-tone="light"]) {
   box-shadow: inset 0 0 0 1px var(--color-border);
 }
 body[style*="color-spatial"] .stage:not([data-tone="light"]) figcaption { color: var(--color-text-muted); }
-body[style*="color-spatial"] .stage:not([data-tone="light"]) img { border-radius: var(--radius-lg); }
+body[style*="color-spatial"] .stage:not([data-tone="light"]) img[src*="colour-system"], body[style*="color-spatial"] .stage:not([data-tone="light"]) img[src*="type-materials"] { border-radius: var(--radius-lg); }
+body[style*="color-spatial"] .stage img[src*="comp-"] { border-radius: 0; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.22)); }
