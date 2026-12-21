@@ -24,7 +24,11 @@ export function initCraft() {
       const detail = tile.closest('li').querySelector('template.craft-detail');
       const art = tile.querySelector('.craft-tile__media');
       if (!detail) return;
+      dlg.querySelectorAll(':scope > .craft-gallery').forEach((n) => n.remove());
       body.innerHTML = detail.innerHTML;
+      // an optional image gallery sits under both columns, so it moves out of the text column
+      const gallery = body.querySelector('.craft-gallery');
+      if (gallery) dlg.insertBefore(gallery, dlg.querySelector('.craft-dialog__close'));
       media.className = 'craft-dialog__media ' + [...tile.classList].filter((c) => c.startsWith('craft-tile--')).join(' ');
       media.innerHTML = art ? art.innerHTML : '';
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) media.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
