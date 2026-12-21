@@ -12,45 +12,85 @@ export function initScrollScenes() {
     const total = Number(cv.dataset.frames);
     const pad = (n) => String(n).padStart(3, '0');
     const frames = new Array(total);
-    let started = false, shown = -1;
-    const load = (i) => { if (!frames[i]) { const im = new Image(); im.decoding = 'async'; im.src = cv.dataset.src.replace('{n}', pad(i + 1)); im.onload = () => { if (i === want) draw(i, true); }; frames[i] = im; } return frames[i]; };
+    const ready = new Array(total).fill(false);
+    let started = false, lastKey = '';
+    // A frame counts as ready only once it is decoded, so drawing it never stalls the scroll.
+    const load = (i) => {
+      if (!frames[i]) {
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = cv.dataset.src.replace('{n}', pad(i + 1));
+        const done = () => { ready[i] = true; lastKey = ''; kick(); };
+        (im.decode ? im.decode().then(done, done) : (im.onload = done));
+        frames[i] = im;
+      }
+      return frames[i];
+    };
     const preload = () => { if (started) return; started = true; for (let i = 0; i < total; i++) load(i); };
-    let want = 0;
-    const draw = (i, force) => {
-      let k = i;                                   // nearest frame that has arrived
-      while (k >= 0 && !(frames[k] && frames[k].complete && frames[k].naturalWidth)) k--;
-      if (k < 0 || (k === shown && !force)) return;
+    const nearest = (i) => { for (let k = i; k >= 0; k--) if (ready[k]) return k; for (let k = i; k < total; k++) if (ready[k]) return k; return -1; };
+    // Blend the two neighbouring frames by the fractional position, so the turn is continuous rather than stepped.
+    const draw = (pos) => {
+      const a = Math.min(total - 1, Math.max(0, Math.floor(pos)));
+      const b = Math.min(total - 1, a + 1);
+      const t = pos - a;
+      const ka = nearest(a), kb = nearest(b);
+      if (ka < 0) return;
+      const key = ka + ':' + kb + ':' + t.toFixed(3);
+      if (key === lastKey) return;
+      lastKey = key;
+      ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(frames[k], 0, 0, cv.width, cv.height);
-      shown = k;
+      ctx.drawImage(frames[ka], 0, 0, cv.width, cv.height);
+      if (kb !== ka && t > 0.001) {
+        ctx.globalAlpha = t;
+        ctx.drawImage(frames[kb], 0, 0, cv.width, cv.height);
+        ctx.globalAlpha = 1;
+      }
     };
     load(0); load(total - 1);
     const smooth = (t) => t * t * (3 - 2 * t);
     const clamp = (x) => Math.min(1, Math.max(0, x));
+    const apply = (p) => {
+      const q = smooth(clamp((p - 0.03) / 0.42));      // the layers come apart first
+      const f = clamp((p - 0.36) / 0.56);               // then the headset turns to show its lenses
+      vision.style.setProperty('--q', q.toFixed(4));
+      vision.style.setProperty('--p', p.toFixed(4));
+      vision.style.setProperty('--f', f.toFixed(4));
+      draw(f * (total - 1));
+    };
+    let kick = () => {};
     if (reduce) {
       vision.style.setProperty('--f', '1');
-      load(Math.floor(total * 0.8)); want = Math.floor(total * 0.8); draw(want, true);
+      const k = Math.floor(total * 0.8);
+      load(k);
+      kick = () => draw(k);
     } else {
-      let ticking = false;
-      const update = () => {
-        ticking = false;
+      // The scroll position is only a target. One loop eases a value toward it, then sets the layers and the
+      // headset frame from that same value in the same frame, so the two never drift apart and wheel steps
+      // do not show as jumps.
+      let target = 0, cur = 0, raf = 0, last = 0;
+      const read = () => {
         const r = vision.getBoundingClientRect();
-        if (r.top < innerHeight * 2.5) preload();
+        if (r.top < innerHeight * 3) preload();
         const top = parseFloat(getComputedStyle(pin).top) || 0;
         const span = r.height - pin.offsetHeight;
-        const p = span > 0 ? clamp((top - r.top) / span) : 0;
-        const q = smooth(clamp((p - 0.03) / 0.42));      // the layers come apart first
-        const f = clamp((p - 0.36) / 0.56);               // then the headset turns to show its lenses
-        vision.style.setProperty('--q', q.toFixed(4));
-        vision.style.setProperty('--p', p.toFixed(4));
-        vision.style.setProperty('--f', f.toFixed(4));
-        want = Math.round(f * (total - 1));
-        draw(want);
+        target = span > 0 ? clamp((top - r.top) / span) : 0;
       };
-      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      const tick = (now) => {
+        raf = 0;
+        const dt = Math.min(64, now - (last || now));
+        last = now;
+        const k = 1 - Math.exp(-dt / 70);               // about 70ms of easing, whatever the frame rate
+        cur += (target - cur) * k;
+        if (Math.abs(target - cur) < 0.0004) cur = target;
+        apply(cur);
+        if (cur !== target) raf = requestAnimationFrame(tick); else last = 0;
+      };
+      kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      const onScroll = () => { read(); kick(); };
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
-      update();
+      read(); cur = target; apply(cur);
     }
   }
   const thanks = document.querySelector('[data-thanks]');
