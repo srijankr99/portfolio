@@ -118,3 +118,22 @@ body[style*="color-spatial"] .stage--grid.stage--2 img[src*="comp-"] { max-heigh
 .ds-chip--glass { --m: rgb(128 128 128 / 0.32); } .ds-chip--recessed { --m: rgb(0 0 0 / 0.55); } .ds-chip--thin { --m: rgb(128 128 128 / 0.22); }
 .ds-chip--regular { --m: rgb(0 0 0 / 0.38); } .ds-chip--thick { --m: rgb(0 0 0 / 0.78); } .ds-chip--idle { --m: rgb(128 128 128 / 0.3); } .ds-chip--hover { --m: rgb(128 128 128 / 0.12); }
 @media (max-width: 640px) { .ds-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Spatial Design: tighter still */
+.ds { padding: var(--space-4) var(--space-5); gap: var(--space-3); }
+.ds-swatches { gap: var(--space-3) var(--space-2); }
+.ds-dot { width: 1.6rem; margin-bottom: 0.15rem; }
+.ds-name { font-size: var(--text-caption); }
+.ds-val { font-size: 0.62rem; }
+.ds-aa { font-size: 2.2rem; gap: var(--space-3); }
+.ds-aa-names { font-size: 0.65rem; gap: var(--space-3); }
+.ds-aa-names span { min-width: 2.2rem; }
+.ds-scale { grid-template-columns: repeat(2, max-content); column-gap: var(--space-6); row-gap: 0.1rem; zoom: 0.8; }
+.ds-chip { width: 2.2rem; height: 2.2rem; }
+.ds-mats { gap: var(--space-2) var(--space-3); }
+.ds-label { font-size: 0.65rem; }
+.ds figcaption { font-size: 0.7rem; }
+body[style*="color-spatial"] .stage--grid img[src*="comp-"] { max-height: 13rem; }
+body[style*="color-spatial"] .stage--grid.stage--2 img[src*="comp-"] { max-height: 10rem; }
+body[style*="color-spatial"] .stage--grid { padding: var(--space-4); }
+@media (max-width: 640px) { .ds-scale { grid-template-columns: 1fr; zoom: 1; } }

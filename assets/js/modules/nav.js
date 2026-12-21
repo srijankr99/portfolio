@@ -3,6 +3,19 @@ export function initNav() {
   const nav = document.querySelector('.nav');
   if (!nav) return;
 
+  // Case studies are listed under both Work and Experiments. Remember which of the two you came from, so the
+  // case study keeps that tab selected (it is "Work" by default) and moving between case studies does not reset it.
+  try {
+    const inCase = location.pathname.indexOf('/pages/work/') >= 0;
+    if (!inCase) {
+      sessionStorage.setItem('navFrom', /experiments\.html$/.test(location.pathname) ? 'experiments' : 'work');
+    } else if (sessionStorage.getItem('navFrom') === 'experiments') {
+      const exp = nav.querySelector('.nav__links a[href$="experiments.html"]');
+      const cur = nav.querySelector('.nav__links a[aria-current]');
+      if (exp && cur && cur !== exp) { cur.removeAttribute('aria-current'); exp.setAttribute('aria-current', 'true'); }
+    }
+  } catch (e) {}
+
   const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
