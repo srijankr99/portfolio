@@ -29,7 +29,7 @@ export function initCraft() {
       // an optional image gallery sits under both columns, so it moves out of the text column
       const gallery = body.querySelector('.craft-gallery');
       if (gallery) dlg.insertBefore(gallery, dlg.querySelector('.craft-dialog__close'));
-      media.className = 'craft-dialog__media ' + [...tile.classList].filter((c) => c.startsWith('craft-tile--')).join(' ');
+      media.className = 'craft-dialog__media';
       media.innerHTML = art ? art.innerHTML : '';
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) media.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
       const h = body.querySelector('h2'); if (h) dlg.setAttribute('aria-label', h.textContent);
