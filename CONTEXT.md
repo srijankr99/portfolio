@@ -224,3 +224,5 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-21: Smara page: added brand-book pages 15 (dark background) and 44 (social posts), and erased the printed page numbers and section labels from all brand-book images (flat colour or edge-row fill; the gold pattern slide uses a patch). Re-exported at JPG 86%.
 
 - 2026-12-21: Experiments page is now a masonry like the reference: CSS columns (3 on desktop, 2 on tablet and phone), each card in its own proportion (--r set per tile in gen2.ps1's $tileRatio) with its name as a caption underneath; videos (USDT, Smara) play inside the cards as before. The home page keeps the square grid. To add a card: add a Tile and a ratio entry; the columns balance themselves.
+
+- 2026-12-21: Experiments wall reworked to the second reference: tight 12px masonry, USDT spans two columns (data-span in gen2.ps1 $tileSpan), no captions or kind chips on the wall, a pause/play button on video cards. assets/js/modules/craft-masonry.js packs cards by row span (grid-auto-rows 1px under .js) and adds the buttons; craft.css holds the rules. Home page grid is unchanged.

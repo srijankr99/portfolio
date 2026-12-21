@@ -14,6 +14,7 @@ import { initFlowViewer } from './modules/flow-viewer.js';
 import { initCopy } from './modules/copy.js';
 import { initAccordion } from './modules/accordion.js';
 import { initCraft } from './modules/craft.js';
+import { initCraftMasonry } from './modules/craft-masonry.js';
 import { initContactForm } from './modules/contact-form.js';
 
 initTheme();
@@ -31,4 +32,5 @@ initFlowViewer();
 initCopy();
 initAccordion();
 initCraft();
+initCraftMasonry();
 initContactForm();

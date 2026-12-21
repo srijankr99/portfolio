@@ -92,10 +92,28 @@
 .craft-gallery figure { margin: 0; display: grid; gap: var(--space-2); }
 .craft-gallery img { width: 100%; height: auto; border-radius: var(--radius-lg); background: var(--color-surface); }
 .craft-gallery figcaption { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
-/* Experiments page: a masonry of cards in their own proportions, each with a caption underneath (videos play inside the cards) */
+
+/* Experiments page: a tight masonry of cards in their own proportions (one can span two columns). Videos play inside the cards.
+   With JS, modules/craft-masonry.js sets each card's row span so cards pack with no gaps; without it they flow in rows. */
 .craft-cap { display: none; }
-.craft-grid--masonry { display: block; column-count: 2; column-gap: var(--grid-gap); }
-@media (min-width: 810px) { .craft-grid--masonry { column-count: 3; } }
-.craft-grid--masonry > li { aspect-ratio: auto; break-inside: avoid; margin-bottom: var(--space-5); display: grid; gap: var(--space-2); }
-.craft-grid--masonry .craft-tile { height: auto; aspect-ratio: var(--r, 1); }
-.craft-grid--masonry .craft-cap { display: block; padding-inline: var(--space-1); font: var(--fw-medium) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-text-muted); }
+.craft-grid--masonry { --mgap: var(--space-3); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--mgap); row-gap: var(--mgap); align-items: start; grid-auto-flow: dense; }
+@media (min-width: 810px) { .craft-grid--masonry { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.js .craft-grid--masonry { grid-auto-rows: 1px; row-gap: 0; }
+.js .craft-grid--masonry > li { margin-bottom: var(--mgap); }
+.craft-grid--masonry > li { position: relative; aspect-ratio: auto; grid-column: span 1; }
+.craft-grid--masonry > li[data-span="2"] { grid-column: span 2; }
+.craft-grid--masonry .craft-tile { height: auto; aspect-ratio: var(--r, 1); border-radius: var(--radius-lg); }
+/* the kind chip is not needed on the wall; it shows in the dialog */
+.craft-grid--masonry .craft-tile__kind { display: none; }
+.craft-pause {
+  position: absolute; right: var(--space-3); bottom: var(--space-3); z-index: 2; width: 32px; height: 32px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: var(--radius-full); cursor: pointer;
+  background: rgb(0 0 0 / 0.55); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0.75; transition: opacity var(--dur-fast) var(--ease-ui);
+}
+.craft-pause:hover, .craft-pause:focus-visible { opacity: 1; }
+.craft-pause:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.craft-pause svg { width: 14px; height: 14px; }
+.craft-pause .i-play { display: none; }
+.craft-pause[aria-pressed="true"] .i-play { display: block; }
+.craft-pause[aria-pressed="true"] .i-pause { display: none; }
