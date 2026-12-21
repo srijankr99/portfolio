@@ -1,0 +1,10 @@
+/* Spatial design and Interactions pages. */
+.case-cover--crop img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 58%; }
+.clips { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+@media (min-width: 810px) { .clips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); } }
+.clip { margin: 0; display: grid; gap: var(--space-2); align-content: start; }
+.clip .vid, .clip video { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: #000; aspect-ratio: 16 / 9; }
+.clip figcaption { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
+.story > .clips { grid-column: text; width: 100%; }
+.stage--narrow { display: grid; justify-items: center; }
+.stage.stage--narrow img { width: auto; max-width: min(100%, 22rem); height: auto; }

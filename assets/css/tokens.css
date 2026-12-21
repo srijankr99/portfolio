@@ -69,6 +69,10 @@
   --swatch-rootx: #7b5aff;
   --color-rootx: #6a45f0;
   --color-rootx-ink: #ffffff;
+  --color-spatial: #4b57e0;
+  --color-spatial-ink: #ffffff;
+  --color-motion: #4d7c0f;
+  --color-motion-ink: #ffffff;
   --color-on-blue: #ffffff;
 
   /* Case-study swatches: real brand colours from the projects */
@@ -177,6 +181,10 @@
   --color-smara-ink: #150f0f;
   --color-rootx: #a590ff;
   --color-rootx-ink: #0d0722;
+  --color-spatial: #9aa5ff;
+  --color-spatial-ink: #0a0d2e;
+  --color-motion: #b5f23d;
+  --color-motion-ink: #10200a;
   --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.85 0 0 0 0 0.95 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0.012 0.04 0.08 0.12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --frame-line: #1b2631;
   --grad-orchid: #4b3563;
