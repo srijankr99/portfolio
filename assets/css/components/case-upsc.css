@@ -112,3 +112,32 @@
 .phone__tag--empty { background: none; padding: 0; }
 /* Screens inside a scrolling strip are always visible: no fade-in when they scroll into view */
 .strip [data-motion-img], .strip [data-motion-img].is-in { opacity: 1; transform: none; transition: none; }
+
+/* ---- UPSC.PRO polish: colours that follow the theme ---- */
+
+/* Deep dive bands: a soft panel with a blue rail, not blue on blue */
+.chapter { background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface)); color: var(--color-text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, var(--color-border)); position: relative; overflow: hidden; }
+.chapter::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--color-accent); }
+.chapter__icon { box-shadow: 0 0 0 1px var(--color-border), 0 8px 22px rgb(10 20 80 / 0.18); }
+.chapter__label { color: var(--color-accent); opacity: 1; }
+.story .chapter h2, .chapter h2 { color: var(--color-ink); }
+.story .chapter p { color: var(--color-text-muted); }
+.chapter__facts dt { color: var(--color-text-muted); opacity: 1; }
+.chapter__facts dd { color: var(--color-ink); }
+.chapter--close a { color: var(--color-accent); }
+
+/* Six flows: clear chips with a visible border in both themes */
+.flow__node { background: var(--color-bg); color: var(--color-ink); border-color: color-mix(in srgb, var(--color-text) 30%, transparent); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); }
+.flow__node--end { border-color: var(--color-green); }
+.flow > li:not(:last-child)::after { background: color-mix(in srgb, var(--color-text) 35%, transparent); }
+
+/* Flow viewer: segmented tabs and arrows that suit the frame */
+.viewer .tabs { background: color-mix(in srgb, var(--color-text) 8%, transparent); box-shadow: inset 0 0 0 1px var(--color-border); }
+.viewer .tabs::before { background: var(--color-bg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.14), 0 0 0 1px var(--color-border); }
+.viewer .tabs [role="tab"] { color: var(--color-text-muted); }
+.viewer .tabs [role="tab"]:hover { color: var(--color-ink); }
+.viewer .tabs [role="tab"][aria-selected="true"] { color: var(--color-ink); }
+.viewer .tabpanel { animation-duration: 0.18s; }
+.strip__btn { background: var(--color-bg); color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-border), 0 6px 18px rgb(0 0 0 / 0.16); }
+.phone__tag { background: color-mix(in srgb, var(--color-accent) 14%, transparent); color: var(--color-accent); }
+.strip { scrollbar-color: color-mix(in srgb, var(--color-text) 30%, transparent) transparent; }

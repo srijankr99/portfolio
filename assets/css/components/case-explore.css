@@ -79,15 +79,18 @@
 .case-cover:has(video), .case-cover:has(.rx-anim), .case-cover:has(.loop-anim) { background: transparent; isolation: isolate; clip-path: inset(0 round var(--radius-xl)); }
 .craft-tile:has(video), .craft-tile:has(.rx-anim), .craft-tile:has(.loop-anim) { background: transparent; clip-path: inset(0 round var(--radius-lg)); }
 
-/* Spatial Design: the frames around the renders take a soft tint of the page colour and the accent, in both themes,
-   instead of a black box. Light-toned stages (white images) keep their own colour. */
-main.case:not(.case--light):not(.case--usdt) .stage:not([data-tone="light"]) {
+/* Spatial Design and UPSC.PRO: every frame around the images takes a soft tint of the page colour and the project colour,
+   in both themes, instead of a black or white slab. Images sit on it as rounded cards. The stage colour tokens are
+   re-pointed at the theme text colours so charts and captions inside stay readable. */
+main.case:where(:not(.case--light):not(.case--usdt)) .stage {
+  --color-stage-ink: var(--color-text); --color-stage-faint: var(--color-text-muted); --color-stage-line: var(--color-border);
   background: color-mix(in srgb, var(--tint) 7%, var(--color-surface));
   color: var(--color-text);
   box-shadow: inset 0 0 0 1px var(--color-border);
 }
-main.case:not(.case--light):not(.case--usdt) .stage:not([data-tone="light"]) figcaption { color: var(--color-text-muted); }
-body[style*="color-spatial"] .stage:not([data-tone="light"]) img[src*="colour-system"], body[style*="color-spatial"] .stage:not([data-tone="light"]) img[src*="type-materials"] { border-radius: var(--radius-lg); }
+main.case:where(:not(.case--light):not(.case--usdt)) .stage figcaption { color: var(--color-text-muted); }
+main.case:where(:not(.case--light):not(.case--usdt)) .stage img { border-radius: var(--radius-md); }
+main.case:where(:not(.case--light):not(.case--usdt)) .stage img[src$=".jpg"] { box-shadow: 0 0 0 1px var(--color-border), 0 10px 28px rgb(0 0 0 / 0.1); }body[style*="color-spatial"] .stage:not([data-tone="light"]) img[src*="colour-system"], body[style*="color-spatial"] .stage:not([data-tone="light"]) img[src*="type-materials"] { border-radius: var(--radius-lg); }
 body[style*="color-spatial"] .stage img[src*="comp-"] { border-radius: 0; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.22)); }
 
 /* Spatial Design: compact component stages (smaller renders, so the writing gets the room) */
@@ -146,3 +149,20 @@ body[style*="color-spatial"] .stage--grid { padding: var(--space-4); }
 .campaign-quad__grid h4 { margin: 0; font-size: var(--text-ui); font-weight: 600; color: var(--color-text); }
 .campaign-quad__grid p { margin: 0; font-size: var(--text-caption); color: var(--color-text-muted); line-height: 1.5; }
 @media (max-width: 640px) { .campaign-quad__grid { grid-template-columns: 1fr; } }
+
+/* UPSC.PRO: the two phones, split into separate layers so each one rises in, then drifts on its own beat.
+   Used on the case cover, the products card and the Home card. */
+.ph-anim { background: var(--tint, var(--color-blue)); aspect-ratio: 4 / 3; container-type: normal; }
+.case-cover .ph-anim, .eco__media .ph-anim, .project-card__media .ph-anim { aspect-ratio: 4 / 3; height: auto; width: 100%; border-radius: inherit; }
+.ph { position: absolute; height: auto; filter: drop-shadow(0 26px 30px rgb(2 8 40 / 0.35)); will-change: transform; backface-visibility: hidden; }
+.ph--splash { left: 25.94%; top: 6.89%; width: 29.28%; animation: ph-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both, ph-a 7s ease-in-out 1s infinite; }
+.ph--login { left: 42.11%; top: 37.56%; width: 33%; animation: ph-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s both, ph-b 8s ease-in-out 1.14s infinite; }
+@keyframes ph-in { from { opacity: 0; transform: translate3d(0, 9%, 0) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes ph-a { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0.6%, -2.4%, 0) rotate(0.9deg); } }
+@keyframes ph-b { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(-0.6%, 2.2%, 0) rotate(-0.8deg); } }
+@media (prefers-reduced-motion: reduce) { .ph { animation: none !important; } }
+.project-card:hover .ph--splash { translate: 0 -2%; } .project-card:hover .ph--login { translate: 0 2%; }
+.ph { transition: translate 0.5s var(--ease-out-soft, ease); }
+.ph-anim .ph { max-width: none; height: auto; }
+.ph-anim .ph--splash { width: 29.28%; }
+.ph-anim .ph--login { width: 33%; }
