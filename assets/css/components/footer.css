@@ -40,3 +40,7 @@
   .footer__grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
   .footer__brand { grid-column: span 2; }
 }
+
+/* Footer socials sit straight under the email, as part of the Contact group */
+.footer__icons { padding-top: var(--space-1) !important; margin-top: -2px; }
+.footer__col ul + .footer__icons { margin-top: var(--space-3); }
