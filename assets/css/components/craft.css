@@ -92,3 +92,10 @@
 .craft-gallery figure { margin: 0; display: grid; gap: var(--space-2); }
 .craft-gallery img { width: 100%; height: auto; border-radius: var(--radius-lg); background: var(--color-surface); }
 .craft-gallery figcaption { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
+/* Experiments page: a masonry of cards in their own proportions, each with a caption underneath (videos play inside the cards) */
+.craft-cap { display: none; }
+.craft-grid--masonry { display: block; column-count: 2; column-gap: var(--grid-gap); }
+@media (min-width: 810px) { .craft-grid--masonry { column-count: 3; } }
+.craft-grid--masonry > li { aspect-ratio: auto; break-inside: avoid; margin-bottom: var(--space-5); display: grid; gap: var(--space-2); }
+.craft-grid--masonry .craft-tile { height: auto; aspect-ratio: var(--r, 1); }
+.craft-grid--masonry .craft-cap { display: block; padding-inline: var(--space-1); font: var(--fw-medium) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-text-muted); }
