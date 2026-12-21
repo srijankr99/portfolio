@@ -12,7 +12,7 @@
 
 /* ---- Vision Pro, taken apart by scrolling ---- */
 @property --q { syntax: "<number>"; inherits: true; initial-value: 0; }
-.vision { --q: 0; --p: 0; --f: 0; position: relative; height: calc(100svh + 240vh); margin-block: var(--space-6); }
+.vision { --q: 0; --p: 0; --f: 0; position: relative; height: calc(100svh + 150vh); margin-block: var(--space-6); }
 .vision__pin { position: sticky; top: 4.75rem; height: calc(100svh - 5.75rem); min-height: 26rem; container-type: size; }
 .vision__stack { position: absolute; left: 50%; bottom: 7cqh; translate: -50% 0; width: min(88cqw, 62rem, 130cqh); aspect-ratio: 960 / 608; container-type: inline-size; }
 .vision__l { position: absolute; left: 0; top: 40.95%; width: 100%; height: auto; transform: translateY(calc(var(--q) * var(--d) * 1cqw)); will-change: transform; user-select: none; }

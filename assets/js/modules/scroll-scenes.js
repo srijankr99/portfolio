@@ -80,7 +80,7 @@ export function initScrollScenes() {
         raf = 0;
         const dt = Math.min(64, now - (last || now));
         last = now;
-        const k = 1 - Math.exp(-dt / 70);               // about 70ms of easing, whatever the frame rate
+        const k = 1 - Math.exp(-dt / 40);               // about 40ms of easing, whatever the frame rate
         cur += (target - cur) * k;
         if (Math.abs(target - cur) < 0.0004) cur = target;
         apply(cur);
