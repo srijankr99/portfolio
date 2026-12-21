@@ -7,6 +7,7 @@ export function initCraftMasonry() {
   const items = [...grid.children];
 
   const layout = () => {
+    grid.classList.add('is-packed');
     items.forEach((li) => {
       li.style.gridRowEnd = 'auto';
       const h = li.getBoundingClientRect().height + (parseFloat(getComputedStyle(li).marginBottom) || 0);
