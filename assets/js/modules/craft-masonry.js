@@ -17,7 +17,8 @@ export function initCraftMasonry() {
   const playIcon = '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   items.forEach((li) => {
     const v = li.querySelector('video[data-loop]');
-    if (!v) return;
+    const rx = li.querySelector('.rx-anim');
+    if (!v && !rx) return;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'craft-pause'; b.setAttribute('aria-pressed', 'false');
     b.setAttribute('aria-label', 'Pause animation'); b.innerHTML = pauseIcon + playIcon;
@@ -25,7 +26,8 @@ export function initCraftMasonry() {
       const pausing = b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', String(pausing));
       b.setAttribute('aria-label', pausing ? 'Play animation' : 'Pause animation');
-      if (pausing) { v.dataset.wanted = ''; v.pause(); } else { v.dataset.wanted = '1'; v.play().catch(() => {}); }
+      if (rx) rx.classList.toggle('is-paused', pausing);
+      else if (pausing) { v.dataset.wanted = ''; v.pause(); } else { v.dataset.wanted = '1'; v.play().catch(() => {}); }
     });
     li.appendChild(b);
   });

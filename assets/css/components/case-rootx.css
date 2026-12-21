@@ -1,0 +1,93 @@
+/* RootX2: the logo animation (cards and cover), brand section pieces. */
+@font-face { font-family: "Inter"; src: url("../../fonts/inter-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* ---- logo animation: an 8 s loop, built from the real wordmark ---- */
+.rx-anim {
+  --rx-ink: #333; position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; width: 100%; height: 100%;
+  background: linear-gradient(150deg, #f6f3ff 0%, #ddd5ff 100%); container-type: size;
+}
+.rx-waves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.rx-waves path { fill: none; stroke: #7b5aff; stroke-opacity: 0.16; stroke-width: 1.6; }
+.rx-waves g { transform-box: view-box; }
+.rx-glow { position: absolute; z-index: -1; width: 70cqmin; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(123 90 255 / 0.32), rgb(123 90 255 / 0) 68%); }
+.rx-logo { width: min(76%, calc(62cqh * 4.3)); height: auto; overflow: visible; }
+.rx-logo * { transform-box: fill-box; transform-origin: center; }
+.rx-xbody { fill: var(--rx-ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rx-waves g { animation: rx-drift 18s linear infinite; }
+  .rx-glow { animation: rx-glow 8s ease-in-out infinite; }
+  .rx-R { animation: rx-rise-a 8s var(--ease-out-soft, cubic-bezier(.22,1,.36,1)) infinite both; }
+  .rx-g1 { animation: rx-rise-b 8s var(--ease-out-soft, cubic-bezier(.22,1,.36,1)) infinite both; }
+  .rx-g2 { animation: rx-rise-c 8s var(--ease-out-soft, cubic-bezier(.22,1,.36,1)) infinite both; }
+  .rx-t { animation: rx-rise-d 8s var(--ease-out-soft, cubic-bezier(.22,1,.36,1)) infinite both; }
+  .rx-X { animation: rx-x-in 8s linear infinite both; }
+  .rx-bar { animation: rx-bars 8s steps(1, end) infinite both; }
+  .rx-two { transform-origin: 0% 100%; animation: rx-two 8s linear infinite both; }
+  .rx-pupil { animation: rx-eyes 8s ease-in-out infinite both; }
+  .rx-anim.is-restart *, .rx-anim.is-restart { animation: none !important; }
+  .rx-anim.is-off *, .rx-anim.is-paused * { animation-play-state: paused !important; }
+}
+
+@keyframes rx-drift { to { transform: translateX(-400px); } }
+@keyframes rx-glow { 0%, 100% { transform: scale(0.85); opacity: 0.7; } 40%, 60% { transform: scale(1.1); opacity: 1; } }
+@keyframes rx-rise-a { 0%, 3% { opacity: 0; transform: translateY(26px); } 10%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes rx-rise-b { 0%, 6% { opacity: 0; transform: translateY(26px); } 13%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes rx-rise-c { 0%, 9% { opacity: 0; transform: translateY(26px); } 16%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes rx-rise-d { 0%, 12% { opacity: 0; transform: translateY(26px); } 19%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-12px); } }
+/* the X arrives with a glitch: it slides in, shakes, and locks */
+@keyframes rx-x-in {
+  0%, 18% { opacity: 0; transform: translateX(-34px); }
+  21% { opacity: 1; transform: translateX(10px); }
+  22% { transform: translateX(-7px); }
+  23% { transform: translateX(5px); }
+  24% { transform: translateX(-3px); }
+  25%, 62% { opacity: 1; transform: none; }
+  63% { transform: translateX(3px); }
+  64% { transform: translateX(-3px); }
+  65%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes rx-bars {
+  0%, 18% { opacity: 0; }
+  20% { opacity: 1; } 21% { opacity: 0; } 22% { opacity: 1; } 23% { opacity: 0.2; } 24%, 62% { opacity: 1; }
+  63% { opacity: 0.1; } 64%, 100% { opacity: 1; }
+}
+@keyframes rx-two {
+  0%, 25% { opacity: 0; transform: scale(0); }
+  31% { opacity: 1; transform: scale(1.3); }
+  36%, 88% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0; transform: scale(0.6); }
+}
+/* the two o's are eyes: they glance left, right, then blink */
+@keyframes rx-eyes {
+  0%, 38% { transform: translate(0, 0) scaleY(1); }
+  44%, 50% { transform: translate(-8px, -2px) scaleY(1); }
+  56%, 62% { transform: translate(8px, 3px) scaleY(1); }
+  68%, 72% { transform: translate(0, 0) scaleY(1); }
+  74% { transform: translate(0, 0) scaleY(0.1); }
+  77%, 100% { transform: translate(0, 0) scaleY(1); }
+}
+
+/* the cover on the case page */
+.case-cover .rx-anim { aspect-ratio: 16 / 9; height: auto; }
+
+/* ---- brand section ---- */
+.rx-logos { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+@media (min-width: 810px) { .rx-logos { grid-template-columns: 2.4fr 1fr; } }
+.rx-logo-card { display: grid; place-items: center; padding: var(--space-6); border-radius: var(--radius-lg); background: #c8bafe; min-height: 12rem; }
+.rx-logo-card img { width: 100%; max-width: 26rem; height: auto; }
+.rx-logo-card--mark img { max-width: 9rem; }
+.swatches--5 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 810px) { .swatches--5 { grid-template-columns: repeat(5, 1fr); } }
+.swatch__chip--lg { height: 7rem; }
+.rx-type { display: grid; gap: var(--space-4); align-items: center; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+@media (min-width: 810px) { .rx-type { grid-template-columns: auto 1fr; gap: var(--space-7); } }
+.rx-type__aa { font: 700 clamp(6rem, 18vw, 11rem) / 1 "Inter", var(--font-sans); letter-spacing: -0.04em; color: var(--color-ink); }
+.rx-type__aa span { color: var(--color-accent); font-weight: 500; }
+.rx-type__meta { display: grid; gap: var(--space-2); font-family: "Inter", var(--font-sans); }
+.rx-type__name { font-size: var(--text-h3, 1.5rem); font-weight: 600; color: var(--color-ink); }
+.rx-type__weights { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: var(--text-ui); color: var(--color-text-muted); }
+.rx-type__weights li:nth-child(1) { font-weight: 400; } .rx-type__weights li:nth-child(2) { font-weight: 500; } .rx-type__weights li:nth-child(3) { font-weight: 600; } .rx-type__weights li:nth-child(4) { font-weight: 700; }
+.rx-prototype { border-radius: var(--radius-lg); overflow: hidden; background: #f4f1ff; box-shadow: inset 0 0 0 1px var(--color-border); }
+.rx-prototype video { display: block; width: 100%; height: auto; }
