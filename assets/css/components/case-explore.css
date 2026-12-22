@@ -224,3 +224,7 @@ body[style*="color-spatial"] .stage--grid { padding: var(--space-4); }
 @keyframes ud-sway { 0%, 100% { transform: translate3d(0, 0, 0) rotateY(-5deg) rotateX(1deg); } 50% { transform: translate3d(0, -3.2cqh, 0) rotateY(5deg) rotateX(-1deg); } }
 @keyframes ud-shine { 0%, 45% { background-position: -140% 0; } 80%, 100% { background-position: 140% 0; } }
 @media (prefers-reduced-motion: reduce) { .ud-dots, .ud-glow, .ud-bits i, .ud-pair, .ud-shine { animation: none !important; } .ud-bits { display: none; } }
+/* A bare stage: the picture sits straight on the page, with no panel behind it. */
+main.case .stage.stage--bare { background: transparent; box-shadow: none; padding: 0; }
+main.case .stage.stage--bare img { border-radius: var(--radius-xl); box-shadow: none; }
+main.case .stage.stage--bare figcaption { color: var(--color-text-muted); }
