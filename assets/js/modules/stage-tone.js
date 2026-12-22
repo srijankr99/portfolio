@@ -3,7 +3,7 @@
 // It samples the outer edge of every image; if they all agree the stage takes that colour,
 // otherwise (photos, mixed images) the stage keeps its default frame.
 export function initStageTone() {
-  const stages = [...document.querySelectorAll('.stage')];
+  const stages = [...document.querySelectorAll('.stage')].filter((s) => !s.closest('[data-tone-off]'));
   if (!stages.length) return;
   const cv = document.createElement('canvas');
   const ctx = cv.getContext('2d', { willReadFrequently: true });

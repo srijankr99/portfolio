@@ -68,7 +68,7 @@
     </ol>
   </nav>
 
-  <main id="main" class="case case--light" style="--tint: var(--color-green); --on-tint: var(--color-on-green)">
+  <main id="main" class="case case--updeed" data-tone-off style="--tint: var(--color-green); --on-tint: var(--color-on-green)">
     <div class="container">
 
       <!-- HEADER -->
@@ -185,12 +185,13 @@
         </section>
         <p>I enhanced the existing identity into a cohesive, polished visual language that resonated with changemakers while keeping the original brand essence, and added supplementary illustrations for storytelling.</p>
         <p class="tradeoff"><!-- source: "maintaining the original brand essence" --><strong>Trade-off:</strong> we refined the existing mark instead of rebranding, to keep the identity users already knew.</p>
-        <!-- Slot: drop brand-logo.png (Figma "Brand Identity" Frame 29) into assets/images/projects/updeed/figma/ -->
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/brand-logo.png" data-optional alt="The UPDEED logo: a clean, modern mark with dots above it" width="1000" height="560" decoding="async">
+        <figure class="stage stage--pair">
+          <img src="../../assets/images/projects/updeed/screens/logo-on-green.webp" alt="The UPDEED logo in white on green" width="740" height="580" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/updeed/screens/logo-on-white.webp" alt="The UPDEED logo in green on white" width="944" height="740" loading="lazy" decoding="async">
           <figcaption>Refine the mark: the dots above it represent people coming together to create impact.</figcaption>
         </figure>
-        <div class="swatches" role="list" aria-label="UPDEED brand colours">
+        <p>White on green or on a gradient, green on white, and never black on green. One simple rule keeps the logo consistent.</p>
+<div class="swatches" role="list" aria-label="UPDEED brand colours">
           <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-green)"><div class="swatch__chip"></div><span class="swatch__name">Core Green</span><span class="swatch__hex">#0ABF53</span></div>
           <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-navy)"><div class="swatch__chip"></div><span class="swatch__name">Navy Blue</span><span class="swatch__hex">#00112C</span></div>
           <div class="swatch" role="listitem" style="--swatch: var(--swatch-updeed-white)"><div class="swatch__chip"></div><span class="swatch__name">White</span><span class="swatch__hex">#F3F6F9</span></div>
@@ -199,7 +200,7 @@
           <div class="swatch swatch--gradient" role="listitem" style="--from: var(--swatch-updeed-mid); --to: var(--swatch-updeed-aqua)"><div class="swatch__chip"></div><span class="swatch__name">Gradient 2</span><span class="swatch__hex">#32CB43 to #06E5AB</span></div>
           <div class="swatch swatch--gradient" role="listitem" style="--from: var(--swatch-updeed-aqua); --to: var(--swatch-updeed-cyan)"><div class="swatch__chip"></div><span class="swatch__name">Gradient 3</span><span class="swatch__hex">#06E5AB to #47E1D5</span></div>
         </div>
-        <p>Montserrat sets the headings. Product Sans carries body text, with Semi Bold for emphasis. Solid-fill icons follow both iOS and Material Design guidelines, and are paired with text labels in the navigation bar.</p>
+        <p>Montserrat sets the headings. Product Sans carries body text, with Semi Bold for emphasis. Solid-fill icons follow both iOS and Material Design guidelines, and are paired with text labels in the navigation bar. Text is always in sentence case, to keep the tone open and conversational.</p>
 
         <!-- 06 ONBOARDING -->
         <section class="story-section" id="onboarding" aria-labelledby="onboarding-h">
@@ -247,29 +248,52 @@
         </figure>
 
         <h3 class="t-label story__label">Low-fidelity</h3>
-        <!-- Slot: drop lofi-onboarding.png into assets/images/projects/updeed/figma/ -->
         <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/lofi-onboarding.png" data-optional alt="Low-fidelity wireframes of the onboarding screens" width="1000" height="640" decoding="async">
+          <div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip strip--lofi" tabindex="0" role="region" aria-label="Low-fidelity onboarding wireframes">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-onboarding-1-splash.webp" alt="Low-fidelity wireframe: splash screen with the logo" width="375" height="668" loading="lazy" decoding="async"><figcaption>Splash</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-onboarding-2-intro.webp" alt="Low-fidelity wireframe: intro slide with an image and page dots" width="375" height="668" loading="lazy" decoding="async"><figcaption>Intro slides</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-onboarding-3-signup.webp" alt="Low-fidelity wireframe: sign-up form with social options" width="376" height="668" loading="lazy" decoding="async"><figcaption>Sign up</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-onboarding-4-account-type.webp" alt="Low-fidelity wireframe: two large choices for the account type" width="375" height="668" loading="lazy" decoding="async"><figcaption>Account type</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-onboarding-5-profile.webp" alt="Low-fidelity wireframe: photo, username, location and bio fields" width="375" height="668" loading="lazy" decoding="async"><figcaption>Profile setup</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-onboarding-6-interests.webp" alt="Low-fidelity wireframe: grid of four selectable tiles" width="375" height="668" loading="lazy" decoding="async"><figcaption>Interests</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-onboarding-7-signin.webp" alt="Low-fidelity wireframe: email and password form" width="375" height="668" loading="lazy" decoding="async"><figcaption>Sign in</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-onboarding-8-welcome.webp" alt="Low-fidelity wireframe: welcome card with a connect button" width="375" height="668" loading="lazy" decoding="async"><figcaption>Welcome</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div>
           <figcaption>Fix layout and flow before styling, and break the process into small steps.</figcaption>
         </figure>
 
         <h3 class="t-label story__label">Final screens</h3>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-onboarding-launch.jpg" alt="Launch carousel with three illustrations, then the landing screen with email, Google and Facebook options" width="1000" height="1238" loading="lazy" decoding="async">
-          <figcaption>Introduce the mission in three illustrated slides, then offer email, Google or Facebook.</figcaption>
-        </figure>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-onboarding-signin.jpg" alt="Sign-in, forgot password, reset password and recovered screens" width="1000" height="1238" loading="lazy" decoding="async">
-          <figcaption>Recover account access with a simple, user-friendly sign-in and reset flow.</figcaption>
-        </figure>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-onboarding-signup.jpg" alt="Sign-up, verification, profile setup, interests, looking for and support with screens" width="1000" height="1877" loading="lazy" decoding="async">
-          <figcaption>Collect details with fields that adapt to the user type, then capture interests and goals.</figcaption>
-        </figure>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-onboarding-welcome-home.jpg" alt="Welcome onboard screen with suggested connections, then the home screen" width="1000" height="599" loading="lazy" decoding="async">
-          <figcaption>Suggest people to connect with, then move straight into the home feed.</figcaption>
-        </figure>
+        <div class="stage viewer">
+          <div class="tabs" role="tablist" aria-label="Onboarding flows"><button class="tab" role="tab" id="tab-on-launch" type="button" aria-selected="true" aria-controls="panel-on-launch" tabindex="0">Launch</button><button class="tab" role="tab" id="tab-on-signup" type="button" aria-selected="false" aria-controls="panel-on-signup" tabindex="-1">Sign up</button><button class="tab" role="tab" id="tab-on-welcome" type="button" aria-selected="false" aria-controls="panel-on-welcome" tabindex="-1">Welcome</button><button class="tab" role="tab" id="tab-on-signin" type="button" aria-selected="false" aria-controls="panel-on-signin" tabindex="-1">Sign in</button></div>
+          <div class="tabpanel" role="tabpanel" id="panel-on-launch" aria-labelledby="tab-on-launch"><p class="viewer__line">Introduce the mission in three illustrated slides, then offer email, Google or Facebook.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Launch screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/launch-splash.webp" alt="UPDEED screen: green splash with the logo and tagline" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Splash screen</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/launch-1-do-good.webp" alt="UPDEED screen: first intro slide about showing good deeds" width="560" height="1066" loading="lazy" decoding="async"><figcaption>Do good, spread good</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/launch-2-appreciate.webp" alt="UPDEED screen: second intro slide about connecting with changemakers" width="560" height="1066" loading="lazy" decoding="async"><figcaption>Appreciate and connect</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/launch-3-recognise.webp" alt="UPDEED screen: third intro slide with a Get started button" width="560" height="1066" loading="lazy" decoding="async"><figcaption>Recognise and share</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/launch-landing.webp" alt="UPDEED screen: landing screen with sign in and sign up buttons" width="560" height="1066" loading="lazy" decoding="async"><figcaption>Sign in or sign up</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-on-signup" aria-labelledby="tab-on-signup" hidden><p class="viewer__line">Collect details with fields that adapt to the user type, then capture interests and goals.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Sign up screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signup-1-form.webp" alt="UPDEED screen: name, email and password form with Google and Facebook" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Create an account</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signup-2-verify.webp" alt="UPDEED screen: one time code entry" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Verify the email</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signup-3-account-type.webp" alt="UPDEED screen: individual or organisation" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Choose an account type</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signup-4-profile.webp" alt="UPDEED screen: photo, username, location and bio" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Set up the profile</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signup-5-interests.webp" alt="UPDEED screen: selectable interest chips" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Pick interests</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signup-6-looking-for.webp" alt="UPDEED screen: funds, mentors, donations or volunteers" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Say what you need</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signup-7-support-with.webp" alt="UPDEED screen: volunteering, mentoring, donations or funding" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Say how you can help</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-on-welcome" aria-labelledby="tab-on-welcome" hidden><p class="viewer__line">Suggest people to connect with, then move straight into the home feed.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Welcome screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/welcome-onboard.webp" alt="UPDEED screen: welcome card with matching users and a connect button" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Welcome onboard</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/welcome-connect.webp" alt="UPDEED screen: suggested people with impact score and match" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Connect with people</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/home-feed.webp" alt="UPDEED screen: feed with a story post and bottom navigation" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Land on the home feed</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-on-signin" aria-labelledby="tab-on-signin" hidden><p class="viewer__line">Recover account access with a simple, user-friendly sign-in and reset flow.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Sign in screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signin-1-welcome-back.webp" alt="UPDEED screen: email and password with social sign-in" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Sign in</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signin-2-forgot.webp" alt="UPDEED screen: enter an email to get a reset link" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Forgot password</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signin-3-link-sent.webp" alt="UPDEED screen: confirmation that the reset link was sent" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Check your email</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signin-4-new-password.webp" alt="UPDEED screen: new password and confirm fields" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Set a new password</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/signin-5-recovered.webp" alt="UPDEED screen: confirmation with a return to sign in button" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Password recovered</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+        </div>
 
         <h3 class="t-label story__label">Impact</h3>
         <dl class="stats stats--wide">
@@ -278,6 +302,7 @@
           <div><dt class="eyebrow stats__label">Picked interests</dt><dd class="stats__value">70%</dd></div>
           <div><dt class="eyebrow stats__label">Completed "looking for"</dt><dd class="stats__value">65%</dd></div>
           <div><dt class="eyebrow stats__label">Completed "support with"</dt><dd class="stats__value">60%</dd></div>
+          <div><dt class="eyebrow stats__label">Taps on "Done"</dt><dd class="stats__value">+30%</dd></div>
         </dl>
         <!-- OWNER: confirm trade-off wording (inferred from the flow) -->
         <p class="tradeoff"><strong>Trade-off:</strong> personalisation needs more questions, and more questions cause drop-off. We split it into short, single-purpose steps and kept the questions that shape the first feed.</p>
@@ -309,6 +334,8 @@
           </div>
         </div>
 
+        <p>People reach someone else's profile in four ways: search by interest, location or name, a shared link, an appreciation or nomination, and posts they interact with. So the page has to make sense to someone who has never met that person.</p>
+
         <h3 class="t-label story__label">Information architecture</h3>
         <figure class="stage">
           <div class="flow-wrap" role="group" aria-label="Profile structure">
@@ -335,34 +362,49 @@
         </figure>
 
         <h3 class="t-label story__label">Low-fidelity</h3>
-        <!-- Slot: drop lofi-profiles.png into assets/images/projects/updeed/figma/ -->
         <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/lofi-profiles.png" data-optional alt="Low-fidelity wireframes of the profile pages" width="1000" height="640" decoding="async">
+          <div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip strip--lofi" tabindex="0" role="region" aria-label="Low-fidelity profile wireframes">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-profile-1-self.webp" alt="Low-fidelity wireframe: own profile layout" width="375" height="668" loading="lazy" decoding="async"><figcaption>Your profile</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-profile-2-edit.webp" alt="Low-fidelity wireframe: edit profile form" width="375" height="668" loading="lazy" decoding="async"><figcaption>Edit profile</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-profile-3-appreciations.webp" alt="Low-fidelity wireframe: list of people who appreciated" width="375" height="668" loading="lazy" decoding="async"><figcaption>Appreciations</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-profile-4-activities.webp" alt="Low-fidelity wireframe: activity feed with filters" width="375" height="668" loading="lazy" decoding="async"><figcaption>Activities</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-profile-5-insights.webp" alt="Low-fidelity wireframe: score, trend chart and gain chart" width="375" height="668" loading="lazy" decoding="async"><figcaption>Insights</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-profile-6-settings.webp" alt="Low-fidelity wireframe: settings list" width="375" height="668" loading="lazy" decoding="async"><figcaption>Settings</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div>
           <figcaption>Test navigation, content placement and interaction points before visual styling.</figcaption>
         </figure>
 
         <h3 class="t-label story__label">Final screens</h3>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-profile-self.jpg" alt="Self profile screens: view, edit profile, unsaved changes and the complete your profile checklist" width="1000" height="1268" loading="lazy" decoding="async">
-          <figcaption>View, edit and complete a profile, guided by a clear progress prompt.</figcaption>
-        </figure>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-profile-engagement.jpg" alt="Appreciations list, activities feed and awards screens" width="1000" height="615" loading="lazy" decoding="async">
-          <figcaption>Recognise contributions through appreciations, activities and awards.</figcaption>
-        </figure>
-        <!-- Slot: drop hifi-profile-impact.png into assets/images/projects/updeed/figma/ -->
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-profile-impact.png" data-optional alt="Impact and profile insights screens with scores, trends and charts" width="1000" height="800" decoding="async">
-          <figcaption>Show Profile Insights and Impact Insights, from basic metrics to contribution and growth.</figcaption>
-        </figure>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-profile-connections.jpg" alt="Connect, invite and settings screens" width="1000" height="615" loading="lazy" decoding="async">
-          <figcaption>Build connections through invites, and tune preferences in settings.</figcaption>
-        </figure>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-profile-others.jpg" alt="Another user's profile with impact score, engagement, trends and insight screens" width="1000" height="1268" loading="lazy" decoding="async">
-          <figcaption>Explore someone else's contributions, with impact metrics and links to connect.</figcaption>
-        </figure>
+        <div class="stage viewer">
+          <div class="tabs" role="tablist" aria-label="Profile flows"><button class="tab" role="tab" id="tab-pr-self" type="button" aria-selected="true" aria-controls="panel-pr-self" tabindex="0">Your profile</button><button class="tab" role="tab" id="tab-pr-engage" type="button" aria-selected="false" aria-controls="panel-pr-engage" tabindex="-1">Recognition</button><button class="tab" role="tab" id="tab-pr-insight" type="button" aria-selected="false" aria-controls="panel-pr-insight" tabindex="-1">Insights</button><button class="tab" role="tab" id="tab-pr-connect" type="button" aria-selected="false" aria-controls="panel-pr-connect" tabindex="-1">Connect</button><button class="tab" role="tab" id="tab-pr-other" type="button" aria-selected="false" aria-controls="panel-pr-other" tabindex="-1">Someone else&rsquo;s</button></div>
+          <div class="tabpanel" role="tabpanel" id="panel-pr-self" aria-labelledby="tab-pr-self"><p class="viewer__line">View, edit and complete a profile, guided by a clear progress prompt.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Your profile screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/self-1-profile.webp" alt="UPDEED screen: own profile with score, progress bar and shortcuts" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Your profile</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/self-2-edit.webp" alt="UPDEED screen: editable account details and bio" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Edit profile</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/self-3-unsaved.webp" alt="UPDEED screen: prompt to save or discard changes" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Unsaved changes</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/self-4-complete.webp" alt="UPDEED screen: checklist of what is still missing" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Complete your profile</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-pr-engage" aria-labelledby="tab-pr-engage" hidden><p class="viewer__line">Recognise contributions through appreciations, activities and awards.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Recognition screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/engage-1-appreciations.webp" alt="UPDEED screen: list of people who appreciated you" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Appreciations</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/engage-2-activities.webp" alt="UPDEED screen: your posts with activity filters" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Activities</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/engage-3-awards.webp" alt="UPDEED screen: award badges with nomination counts" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Awards</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-pr-insight" aria-labelledby="tab-pr-insight" hidden><p class="viewer__line">Show Profile Insights and Impact Insights, from basic metrics to contribution and growth.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Insights screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/insight-1-profile.webp" alt="UPDEED screen: appreciation count and the people behind it" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Profile Insights</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/insight-2-impact.webp" alt="UPDEED screen: impact score, trend and top category" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Impact Insights</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/insight-3-gain.webp" alt="UPDEED screen: chart of engagement, participation and creation" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Impact gain</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-pr-connect" aria-labelledby="tab-pr-connect" hidden><p class="viewer__line">Build connections through invites, and tune preferences in settings.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Connect screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/connect-1-discover.webp" alt="UPDEED screen: searchable list with match scores" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Discover people</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/connect-2-invite.webp" alt="UPDEED screen: invite by email, phone or contact list" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Invite contacts</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/connect-3-settings.webp" alt="UPDEED screen: notifications, support and account options" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Settings</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-pr-other" aria-labelledby="tab-pr-other" hidden><p class="viewer__line">Explore someone else's contributions, with impact metrics and links to connect.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Someone else&rsquo;s screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/other-1-profile.webp" alt="UPDEED screen: another profile with appreciate and nominate actions" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Their profile</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/other-2-impact.webp" alt="UPDEED screen: impact trend and top category" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Their impact</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/other-3-gain.webp" alt="UPDEED screen: chart of engagement, participation and creation" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Their impact gain</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/other-4-insights.webp" alt="UPDEED screen: views and how each person arrived" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Their profile insights</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+        </div>
 
         <h3 class="t-label story__label">Impact</h3>
         <dl class="stats stats--wide">
@@ -370,7 +412,15 @@
           <div><dt class="eyebrow stats__label">Engagement actions</dt><dd class="stats__value">+30%</dd></div>
           <div><dt class="eyebrow stats__label">Connections</dt><dd class="stats__value">+35%</dd></div>
         </dl>
-        <p class="tradeoff"><!-- source: "designed but not developed" --><strong>Trade-off:</strong> the Impact Profile, with scores, trends and a reputation system, was fully designed but not built in this phase. Profile basics shipped first.</p>
+        <h3 class="t-label story__label">Impact Profile</h3>
+        <p>Appreciations alone did not show what someone had really done. The Impact Profile brings it together in one score.</p>
+        <div class="insights">
+          <div class="insight"><h4 class="insight__t">Contribution</h4><p>Posts, initiatives and campaigns you create.</p></div>
+          <div class="insight"><h4 class="insight__t">Engagement</h4><p>Appreciations, nominations, shares and mentions you receive.</p></div>
+          <div class="insight"><h4 class="insight__t">Participation</h4><p>Volunteering, mentoring, funding and donations.</p></div>
+        </div>
+        <p>Points unlock badges, levels and awards, so progress is something people can see and celebrate.</p>
+<p class="tradeoff"><!-- source: "designed but not developed" --><strong>Trade-off:</strong> the Impact Profile, with scores, trends and a reputation system, was fully designed but not built in this phase. Profile basics shipped first.</p>
 
         <!-- 08 CAMPAIGNS -->
         <section class="story-section" id="campaigns" aria-labelledby="campaigns-h">
@@ -408,6 +458,17 @@
         </figure>
 
         <h3 class="t-label story__label">Campaign types</h3>
+        <p>Each type has a different goal, so each form asks for different things. That is why one shared form was never going to work.</p>
+        <table class="diff diff--types">
+          <thead><tr><th scope="col">Campaign</th><th scope="col">Goal</th><th scope="col">What the form asks</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Donation</th><td data-label="Goal">Raise money or goods for a cause</td><td data-label="What the form asks">What is needed, who benefits, where to give, and a time limit</td></tr>
+            <tr><th scope="row">Volunteer</th><td data-label="Goal">Find people for a task, event or longer project</td><td data-label="What the form asks">Skills, role, location, duration, and an appreciation letter if offered</td></tr>
+            <tr><th scope="row">Awareness</th><td data-label="Goal">Spread the word about a cause</td><td data-label="What the form asks">The message, a story, and images or video</td></tr>
+            <tr><th scope="row">Product sales</th><td data-label="Goal">Sell a product to raise funds</td><td data-label="What the form asks">Product details, online or offline sale, and duration</td></tr>
+            <tr><th scope="row">Event</th><td data-label="Goal">Bring people to an event</td><td data-label="What the form asks">Online or offline, venue, date and key messages</td></tr>
+          </tbody>
+        </table>
         <div class="cols cols--text">
           <div class="pillar">
             <h3>Mobilize resources</h3>
@@ -440,28 +501,57 @@
         </figure>
 
         <h3 class="t-label story__label">Low-fidelity</h3>
-        <!-- Slot: drop lofi-campaigns.png into assets/images/projects/updeed/figma/ -->
         <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/lofi-campaigns.png" data-optional alt="Low-fidelity wireframes of the campaign creation forms" width="1000" height="640" decoding="async">
+          <div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip strip--lofi" tabindex="0" role="region" aria-label="Low-fidelity campaign wireframes">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-campaign-1-purpose.webp" alt="Low-fidelity wireframe: two choices for the campaign purpose" width="560" height="994" loading="lazy" decoding="async"><figcaption>Purpose</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-campaign-2-type.webp" alt="Low-fidelity wireframe: list of campaign types" width="560" height="994" loading="lazy" decoding="async"><figcaption>Type</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-campaign-3-form.webp" alt="Low-fidelity wireframe: campaign details form" width="560" height="996" loading="lazy" decoding="async"><figcaption>Form</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-campaign-4-verification.webp" alt="Low-fidelity wireframe: verification code step" width="560" height="994" loading="lazy" decoding="async"><figcaption>Verification</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-campaign-5-published.webp" alt="Low-fidelity wireframe: confirmation screen" width="560" height="996" loading="lazy" decoding="async"><figcaption>Published</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/lofi-campaign-6-feed.webp" alt="Low-fidelity wireframe: campaign card in the feed" width="560" height="996" loading="lazy" decoding="async"><figcaption>Feed</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div>
           <figcaption>Prototype basic forms, preview sections and navigation paths for usability testing.</figcaption>
         </figure>
 
         <h3 class="t-label story__label">Final screens</h3>
-        <!-- Slot: drop hifi-campaign-creation.png into assets/images/projects/updeed/figma/ -->
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-campaign-creation.png" data-optional alt="Campaign creation screens: details, media upload, preview and verification" width="1000" height="900" decoding="async">
-          <figcaption>Walk through details, media upload and verification in a simple multi-step flow.</figcaption>
-        </figure>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-campaign-showcase.jpg" alt="Campaign cards for donation, product sales, volunteer, awareness and event campaigns" width="1001" height="1317" loading="lazy" decoding="async">
-          <figcaption>Show donation, sales, volunteer, awareness and event campaigns as engaging cards.</figcaption>
-        </figure>
-        <figure class="stage">
-          <img src="../../assets/images/projects/updeed/figma/hifi-campaign-my-campaigns.jpg" alt="My campaigns screens with performance metrics, engagement insights and impact statistics" width="1001" height="1238" loading="lazy" decoding="async">
-          <figcaption>Track performance, engagement and impact for every campaign you create.</figcaption>
-        </figure>
+        <div class="stage viewer">
+          <div class="tabs" role="tablist" aria-label="Campaign flows"><button class="tab" role="tab" id="tab-ca-create" type="button" aria-selected="true" aria-controls="panel-ca-create" tabindex="0">Create</button><button class="tab" role="tab" id="tab-ca-cards" type="button" aria-selected="false" aria-controls="panel-ca-cards" tabindex="-1">Campaign cards</button><button class="tab" role="tab" id="tab-ca-track" type="button" aria-selected="false" aria-controls="panel-ca-track" tabindex="-1">Track</button></div>
+          <div class="tabpanel" role="tabpanel" id="panel-ca-create" aria-labelledby="tab-ca-create"><p class="viewer__line">One decision per screen: purpose, type, details, needs, story, preview. People can save and finish later.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Create screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/create-1-purpose.webp" alt="UPDEED screen: mobilize resources or drive impact" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Choose the purpose</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/create-2-type.webp" alt="UPDEED screen: get donations or get volunteers" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Choose the type</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/create-3-define.webp" alt="UPDEED screen: title, beneficiaries, goals and duration" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Define it</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/create-4-expectation.webp" alt="UPDEED screen: what to donate and where" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Say what is needed</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/create-5-story.webp" alt="UPDEED screen: media, documents and story" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Add the story</figcaption></figure>
+              <figure class="phone"><img class="phone__flat" src="../../assets/images/projects/updeed/screens/create-6-preview.webp" alt="UPDEED screen: the campaign as others will see it, with publish and publish later" width="560" height="1478" loading="lazy" decoding="async"><figcaption>Preview</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/create-7-verification.webp" alt="UPDEED screen: ID proof, mobile number and social profile" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Verify</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/create-8-published.webp" alt="UPDEED screen: confirmation that the campaign is live" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Published</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-ca-cards" aria-labelledby="tab-ca-cards" hidden><p class="viewer__line">Every type keeps the same card, and only the details and the button change: Donate, Volunteer Now, Get Involved, Shop Now or Register Now.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Campaign cards screens">
+              <figure class="phone"><img class="phone__card" src="../../assets/images/projects/updeed/screens/card-donation.webp" alt="UPDEED screen: donation card with a Donate button" width="560" height="1130" loading="lazy" decoding="async"><figcaption>Donation</figcaption></figure>
+              <figure class="phone"><img class="phone__card" src="../../assets/images/projects/updeed/screens/card-volunteer.webp" alt="UPDEED screen: volunteer card with a Volunteer Now button" width="560" height="1172" loading="lazy" decoding="async"><figcaption>Volunteer</figcaption></figure>
+              <figure class="phone"><img class="phone__card" src="../../assets/images/projects/updeed/screens/card-awareness.webp" alt="UPDEED screen: awareness card with a Get Involved button" width="560" height="856" loading="lazy" decoding="async"><figcaption>Awareness</figcaption></figure>
+              <figure class="phone"><img class="phone__card" src="../../assets/images/projects/updeed/screens/card-product-sales.webp" alt="UPDEED screen: product card with a Shop Now button" width="560" height="1100" loading="lazy" decoding="async"><figcaption>Product sales</figcaption></figure>
+              <figure class="phone"><img class="phone__card" src="../../assets/images/projects/updeed/screens/card-event.webp" alt="UPDEED screen: event card with a Register Now button" width="560" height="1100" loading="lazy" decoding="async"><figcaption>Event</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+          <div class="tabpanel" role="tabpanel" id="panel-ca-track" aria-labelledby="tab-ca-track" hidden><p class="viewer__line">After publishing, people see supports, donors, link clicks and shares, and who is behind each number.</p><div class="strip-wrap"><button class="strip__btn strip__btn--prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip" tabindex="0" role="region" aria-label="Track screens">
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/campaign-feed.webp" alt="UPDEED screen: a donation campaign in the feed" width="560" height="1092" loading="lazy" decoding="async"><figcaption>In the feed</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/stats-1-my-campaigns.webp" alt="UPDEED screen: list of your campaigns with review status" width="560" height="1092" loading="lazy" decoding="async"><figcaption>My campaigns</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/stats-2-supports.webp" alt="UPDEED screen: support count and supporters" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Supports</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/stats-3-donors.webp" alt="UPDEED screen: registered donors and what each is giving" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Donors</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/stats-4-clicks.webp" alt="UPDEED screen: link click count and people" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Link clicks</figcaption></figure>
+              <figure class="phone"><img src="../../assets/images/projects/updeed/screens/stats-5-shares.webp" alt="UPDEED screen: share count and the channel each person used" width="560" height="1092" loading="lazy" decoding="async"><figcaption>Shares</figcaption></figure>
+            </div><button class="strip__btn strip__btn--next" type="button" aria-label="Next screens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="strip__count"></p></div></div>
+        </div>
 
-        <h3 class="t-label story__label">Impact</h3>
+        <h3 class="t-label story__label">Why it works this way</h3>
+        <!-- OWNER: confirm these three reasons (inferred from the screens) -->
+        <div class="insights">
+          <div class="insight"><h4 class="insight__t">Goal before form</h4><p>Choosing the purpose first keeps every later question relevant.</p></div>
+          <div class="insight"><h4 class="insight__t">Preview before publish</h4><p>People see the campaign as others will, and fix it while it is private.</p></div>
+          <div class="insight"><h4 class="insight__t">Verify before trust</h4><p>ID and documents are checked, because campaigns ask people for money and time.</p></div>
+        </div>
+
+<h3 class="t-label story__label">Impact</h3>
         <dl class="stats stats--wide">
           <div><dt class="eyebrow stats__label">Campaign launches</dt><dd class="stats__value">+30%</dd></div>
           <div><dt class="eyebrow stats__label">User participation</dt><dd class="stats__value">+25%</dd></div>
@@ -501,7 +591,11 @@
         <p><strong>Show people their impact.</strong> Profiles work best when contributions, scores and trends are visible, and the next step is clear.</p>
         <p><strong>Match the form to the goal.</strong> Tailored campaign forms made launching easier than one generic template.</p>
 
-        <a class="case-next" style="--tint: var(--color-blue)" href="upsc-pro.html">
+        <figure class="stage stage--wall">
+          <img src="../../assets/images/projects/updeed/screens/screen-wall.webp" alt="A tilted wall of UPDEED screens from onboarding, profiles and campaigns" width="1800" height="1334" loading="lazy" decoding="async">
+        </figure>
+
+<a class="case-next" style="--tint: var(--color-blue)" href="upsc-pro.html">
           <span class="eyebrow">Next case study</span>
           <span class="case-next__title">UPSC.PRO <span aria-hidden="true">→</span></span>
         </a>

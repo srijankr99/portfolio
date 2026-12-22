@@ -195,3 +195,33 @@ main.case .stage img[src*="/upsc-pro/mains/"] { border: 1px solid var(--color-bo
   .eco { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .eco__media { aspect-ratio: auto; min-height: 17rem; }
 }
+
+/* ---- UPDEED: tinted stage in both themes, clean cut-out phones, campaign table, closing wall ---- */
+/* Green text needs a darker shade on the light page to stay readable */
+:root[data-theme="light"] main.case.case--updeed { --color-accent: color-mix(in srgb, var(--color-green) 55%, var(--color-ink)); --color-text-muted: color-mix(in srgb, var(--color-ink) 68%, var(--color-surface)); --color-stage-faint: var(--color-text-muted); }
+:root[data-theme="light"] main.case.case--updeed .tile:not(.tile--accent) .tile__value { color: var(--color-accent); }
+main.case.case--updeed .stage .phone img { border-radius: 0; box-shadow: none; background: none; filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.12)); }
+:root[data-theme="dark"] main.case.case--updeed .stage .phone img { filter: drop-shadow(0 0 0.6px rgb(255 255 255 / 0.55)) drop-shadow(0 0 0.6px rgb(255 255 255 / 0.4)); }
+main.case.case--updeed .stage .strip--lofi .phone img,
+main.case.case--updeed .stage .phone img.phone__flat { border-radius: var(--radius-lg); border: 1px solid var(--color-border); filter: none; }
+main.case.case--updeed .strip { padding: 4px 4px var(--space-4); }
+.viewer__line { margin: 0; text-align: center; font-size: var(--text-ui); line-height: var(--lh-ui); color: var(--color-text-muted); }
+.insight__t { margin: 0; font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); color: var(--color-ink); }
+
+.story > .diff--types { grid-column: text; width: 100%; }
+.diff--types tbody th { width: 20%; color: var(--color-ink); font-weight: var(--fw-semibold); }
+.diff--types td { width: 40%; }
+@media (max-width: 640px) {
+  .diff--types, .diff--types tbody, .diff--types tr, .diff--types th, .diff--types td { display: block; }
+  .diff--types thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .diff--types tbody th, .diff--types td { width: auto; border: 0; padding: var(--space-1) 0; }
+  .diff--types tbody tr { border-top: 1px dashed var(--color-border); padding: var(--space-3) 0; }
+  .diff--types tbody tr:last-child { border-bottom: 1px dashed var(--color-border); }
+  .diff--types tbody tr:last-child th, .diff--types tbody tr:last-child td { border-bottom: 0; }
+  .diff--types td::before { content: attr(data-label); display: block; font-size: var(--text-caption); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+}
+
+main.case.case--updeed .stage.stage--wall { padding: 0; overflow: hidden; border-radius: var(--radius-xl); background: color-mix(in srgb, var(--color-green) 14%, var(--color-surface)); }
+main.case.case--updeed .stage.stage--wall img { width: 100%; max-width: none; height: auto; border-radius: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
+@media (max-width: 640px) { main.case.case--updeed .stage.stage--wall img { aspect-ratio: 4 / 5; object-fit: cover; } }
