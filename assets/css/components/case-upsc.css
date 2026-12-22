@@ -47,7 +47,6 @@
 .eco__body h3 { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); color: var(--color-ink); }
 .story .eco__body p { font-size: var(--text-ui); color: var(--color-text-muted); }
 .eco__status { justify-self: start; padding: 3px 10px; border-radius: var(--radius-full); background: var(--color-surface-2); font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans); color: var(--color-ink); }
-.eco__status--live { background: var(--color-accent); color: var(--color-accent-ink); }
 .eco__link { font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-accent); text-underline-offset: 3px; }
 
 /* Week timeline: the shared .phases component with its own column count (--n) */
@@ -157,9 +156,31 @@
 .dash--web { align-items: start; }
 @media (min-width: 810px) { .dash--web { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
 main.case .stage img[src*="/upsc-pro/mains/"] { border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-.eco__media--top img { object-position: top; }
-.eco__media--private { display: grid; place-content: center; justify-items: center; gap: var(--space-2); background: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface)); color: var(--color-accent); font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); }
-.eco__media--private svg { width: 40px; height: 40px; }
+/* Product cards: the three pictures share one tinted panel style */
+.eco { box-shadow: inset 0 0 0 1px var(--color-border); transition: transform var(--dur-ui) var(--ease-out-soft), box-shadow var(--dur-ui) var(--ease-out-soft); }
+.eco:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgb(10 20 60 / 0.12); }
+.eco__media { position: relative; overflow: hidden; }
+.eco__media--laptop, .eco__media--private { background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--color-accent) 8%, var(--color-surface)), color-mix(in srgb, var(--color-accent) 34%, var(--color-surface))); }
+.eco__media .loop-anim { width: 100%; height: 100%; }
+.eco__media--laptop img { position: absolute; left: 50%; top: 5%; width: auto; height: 90%; max-width: none; object-fit: contain; translate: -50% 0; filter: drop-shadow(0 18px 18px rgb(10 20 60 / 0.3)); transition: scale var(--dur-ui) var(--ease-out-soft); }
+.eco:hover .eco__media--laptop img { scale: 1.05; }
+/* The admin screens cannot be shown: an abstract window stands in for them */
+.eco__window { position: absolute; inset: 16% 12% -8% 12%; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 10px 1fr 1.6fr 1fr; gap: 8px; padding: 12px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: color-mix(in srgb, var(--color-bg) 70%, transparent); box-shadow: 0 16px 30px rgb(10 20 60 / 0.16); }
+.eco__window i { border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-accent) 16%, transparent); }
+.eco__window i:nth-child(1) { grid-column: 1 / -1; width: 30%; border-radius: var(--radius-full); }
+.eco__window i:nth-child(5) { grid-column: span 2; }
+.eco__lock { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: 10px 16px; white-space: nowrap; border-radius: var(--radius-full); background: var(--color-bg); box-shadow: 0 0 0 1px var(--color-border), 0 8px 22px rgb(10 20 60 / 0.18); font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-ink); }
+.story .eco__lock { color: var(--color-ink); }
+.eco__lock { width: max-content; }
+.eco__lock svg { flex: none; width: 18px; height: 18px; color: var(--color-accent); }
+/* Status label: tinted and outlined, so it stands off the card in both themes */
+.eco__status { display: inline-flex; align-items: center; gap: 6px; background: color-mix(in srgb, var(--color-accent) 13%, var(--color-bg)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent); }
+.eco__status::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-accent); }
+/* Kind labels on the Home cards: an edge, so they hold on pale pictures */
+.project-card__kind, .craft-tile__kind { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.12); }
+/* Chips everywhere: an outline, because the fill alone is nearly the page colour */
+.chips li, .craft-dialog__tags li { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 16%, transparent); }
+@media (prefers-reduced-motion: reduce) { .eco, .eco__media--laptop img { transition: none; } .eco:hover { transform: none; } }
 .tradeoff a { color: var(--color-accent); font-weight: var(--fw-semibold); text-underline-offset: 3px; }
 
 /* Eighteen sections and four group labels must fit a 720px tall window */
@@ -168,4 +189,9 @@ main.case .stage img[src*="/upsc-pro/mains/"] { border: 1px solid var(--color-bo
   nav.case-index:has(.case-index__group) { top: 6.5rem; }
   nav.case-index:has(.case-index__group) ol { gap: 5px; }
   nav.case-index .case-index__group:not(:first-child) { margin-top: var(--space-2); }
+}
+/* Between phone and desktop the cards are full width: picture beside the text, so the picture is not oversized */
+@media (min-width: 600px) and (max-width: 809px) {
+  .eco { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .eco__media { aspect-ratio: auto; min-height: 17rem; }
 }
