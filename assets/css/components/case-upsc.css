@@ -65,7 +65,7 @@
 .strip-wrap { position: relative; min-width: 0; }
 .strip {
   display: flex; gap: var(--space-4); overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding-bottom: var(--space-3);
+  scroll-snap-type: x mandatory; scroll-padding-inline: 4px; padding-bottom: var(--space-3);
   scrollbar-width: thin; scrollbar-color: var(--color-stage-line) transparent;
 }
 .strip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: var(--radius-lg); }
