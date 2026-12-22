@@ -254,3 +254,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-22: NavioFi: Experiments card is now portrait 9:16 with its own full-height copy of the animation; cover-screen, construction grid and light lines images sit bare on the page (no panel); cover-screen caption removed; white border cropped off the construction image.
 - 2026-12-22: NavioFi credits now name Yuvraj and the "Also on" link is removed. Experiments order: USDT, Smara, RootX, NavioFi, Spatial Design, Interactions.
 - 2026-12-22: NavioFi: the pattern image also sits bare, with its caption on the page.
+- 2026-12-22: UPSC.PRO gained the Mains web app chapter (sections 11 to 15), Admin (16) with no screens (owner has no permission to show them; admin and mains laptop mockups deleted), Prelims web screens in 10, side index now 18 sections in 4 groups. Plan: docs/plans/upsc-mains-chapter.md. OWNER: confirm the two Mains trade-offs and the new reflection line.

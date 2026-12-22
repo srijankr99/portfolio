@@ -145,3 +145,27 @@
 /* The flow chips: a clear outline in both themes (this wins over flow.css, which loads later) */
 .stage .flow__node { background: var(--color-bg); color: var(--color-ink); border: 1.5px solid color-mix(in srgb, var(--color-ink) 55%, transparent); box-shadow: none; }
 .stage .flow__node--end { border-color: var(--color-green); }
+
+/* ---- Mains chapter: wide web screens, a wider dashboard layout, the private admin card ---- */
+.strip--web .shot { flex: 0 0 88%; scroll-snap-align: start; margin: 0; display: grid; gap: var(--space-2); align-content: start; }
+@media (min-width: 540px) { .strip--web .shot { flex-basis: 80%; } }
+.strip--one .shot, .strip.strip--one .shot { flex-basis: 100%; }
+.strip--one { padding-bottom: 0; overflow: visible; }
+.stage .shot figcaption { text-align: left; font-size: var(--text-caption); line-height: 1.35; }
+.shot { margin: 0; min-width: 0; }
+.stage--top { align-items: start; }
+.dash--web { align-items: start; }
+@media (min-width: 810px) { .dash--web { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+main.case .stage img[src*="/upsc-pro/mains/"] { border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.eco__media--top img { object-position: top; }
+.eco__media--private { display: grid; place-content: center; justify-items: center; gap: var(--space-2); background: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface)); color: var(--color-accent); font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); }
+.eco__media--private svg { width: 40px; height: 40px; }
+.tradeoff a { color: var(--color-accent); font-weight: var(--fw-semibold); text-underline-offset: 3px; }
+
+/* Eighteen sections and four group labels must fit a 720px tall window */
+@media (min-width: 1280px) {
+  /* case-index.css loads after this file, so these need the extra specificity */
+  nav.case-index:has(.case-index__group) { top: 6.5rem; }
+  nav.case-index:has(.case-index__group) ol { gap: 5px; }
+  nav.case-index .case-index__group:not(:first-child) { margin-top: var(--space-2); }
+}
