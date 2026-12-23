@@ -228,3 +228,8 @@ body[style*="color-spatial"] .stage--grid { padding: var(--space-4); }
 main.case .stage.stage--bare { background: transparent; box-shadow: none; padding: 0; }
 main.case .stage.stage--bare img { border-radius: var(--radius-xl); box-shadow: none; }
 main.case .stage.stage--bare figcaption { color: var(--color-text-muted); }
+
+/* Line art cut out of its background: maroon on the light page, gold on the dark one */
+main.case .stage img.art-dark { display: none; }
+:root[data-theme="dark"] main.case .stage img.art-light { display: none; }
+:root[data-theme="dark"] main.case .stage img.art-dark { display: block; }

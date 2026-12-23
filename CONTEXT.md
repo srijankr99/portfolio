@@ -262,3 +262,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-23: Pushed to the live site up to 978b3c8 (NavioFi, UPSC.PRO Mains, UPDEED) and checked. Earlier 'Not pushed' notes no longer apply.
 - 2026-12-23: Smara page: the 16 brand-book slides now sit straight on the page (stage--bare), image and caption only, no panel behind. Not pushed.
 - 2026-12-23: Smara: cropped the baked-in frames and margins off slides 13, 14, 17 and 32 to 35.
+- 2026-12-23: Smara seals slide (17) cut out of its cream background: maroon art on the light page, gold on the dark one (.art-light/.art-dark in case-explore.css).
