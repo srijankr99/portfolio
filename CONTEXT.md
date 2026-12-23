@@ -260,3 +260,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-23: UPDEED stages are now a neutral grey (ink mixed into the page colour) instead of green, at the owner's request; closing wall has no edge fade, phone shadows are tight, strip scrollbar hidden.
 - 2026-12-23: UPDEED now says Launched (status in the header, Impact, closing line), worded like UPSC.PRO. Owner confirmed it went live; current running status unknown, so never write 'live now'.
 - 2026-12-23: Pushed to the live site up to 978b3c8 (NavioFi, UPSC.PRO Mains, UPDEED) and checked. Earlier 'Not pushed' notes no longer apply.
+- 2026-12-23: Smara page: the 16 brand-book slides now sit straight on the page (stage--bare), image and caption only, no panel behind. Not pushed.
