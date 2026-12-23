@@ -229,7 +229,8 @@ main.case .stage.stage--bare { background: transparent; box-shadow: none; paddin
 main.case .stage.stage--bare img { border-radius: var(--radius-xl); box-shadow: none; }
 main.case .stage.stage--bare figcaption { color: var(--color-text-muted); }
 
-/* Line art cut out of its background: maroon on the light page, gold on the dark one */
-main.case .stage img.art-dark { display: none; }
-:root[data-theme="dark"] main.case .stage img.art-light { display: none; }
-:root[data-theme="dark"] main.case .stage img.art-dark { display: block; }
+/* Smara patterns: four equal cards, two across on phones */
+main.case .stage.stage--quad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.stage--quad figcaption { grid-column: 1 / -1; }
+@media (min-width: 640px) { main.case .stage.stage--quad { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+main.case .stage.stage--quad img { border-radius: var(--radius-md); }
