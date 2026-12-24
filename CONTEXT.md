@@ -264,3 +264,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-23: Smara: cropped the baked-in frames and margins off slides 13, 14, 17 and 32 to 35.
 - 2026-12-23: Smara seals slide (17) cut out of its cream background: maroon art on the light page, gold on the dark one (.art-light/.art-dark in case-explore.css).
 - 2026-12-23: Smara slides: seals back on its cream background (frame cropped), patterns are four separate cards, letterhead/coin, social/wax and pouch/seal split into two images each, social posts re-cropped.
+- 2026-12-24: Smara split pairs: each picture now has its own caption underneath (seal-beside-pouch caption marked OWNER: confirm).

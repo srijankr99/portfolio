@@ -234,3 +234,6 @@ main.case .stage.stage--quad { grid-template-columns: repeat(2, minmax(0, 1fr));
 .stage--quad figcaption { grid-column: 1 / -1; }
 @media (min-width: 640px) { main.case .stage.stage--quad { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 main.case .stage.stage--quad img { border-radius: var(--radius-md); }
+
+/* Smara pairs: each picture keeps its own caption under it */
+.stage--pair > figure { margin: 0; display: grid; gap: var(--space-3); align-content: start; }
