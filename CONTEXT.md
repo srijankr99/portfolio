@@ -275,3 +275,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-26: Phones: the scrolled menu bar is solid, so the hanging ID card no longer shows through behind the links.
 - 2026-12-26: Work and experiment cards: chips removed from the media; captions are name, one year (work cards only) and a one-line summary. docs/concepts holds untracked mockups (signature idea parked).
 - 2026-12-26: Home experiments are USDT, Spatial Design, RootX.AI (Smara stays on the Experiments page). Experiment cards show the name only; work card lines are 'App and web design' and 'App design'.
+- 2026-12-26: Experiment cards carry no text at all. Work card lines now say what was designed plus the main point (UPSC: practice tests to evaluation; UPDEED: sign-up completions up 40%).
