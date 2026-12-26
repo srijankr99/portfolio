@@ -277,3 +277,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-26: Home experiments are USDT, Spatial Design, RootX.AI (Smara stays on the Experiments page). Experiment cards show the name only; work card lines are 'App and web design' and 'App design'.
 - 2026-12-26: Experiment cards carry no text at all. Work card lines now say what was designed plus the main point (UPSC: practice tests to evaluation; UPDEED: sign-up completions up 40%).
 - 2026-12-26: Work cards read 'Launched 2025' (UPSC.PRO) and 'Shipped 2023' (UPDEED).
+- 2026-12-26: UPDEED card line: 'App design for changemakers, from onboarding to campaigns.'
