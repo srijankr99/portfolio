@@ -12,6 +12,8 @@
   transition: opacity var(--dur-ui) var(--ease-ui);
 }
 .nav.is-scrolled::before { opacity: 1; }
+/* Phones: a solid bar, so the hanging card and photos cannot show through behind the links */
+@media (max-width: 809px) { .nav::before { background: var(--color-bg); } }
 .nav__bar { position: relative; display: flex; align-items: center; justify-content: center; min-height: 37px; }
 .nav__pill { display: flex; align-items: center; }
 .nav__links { display: flex; gap: var(--space-1); }
