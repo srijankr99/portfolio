@@ -267,3 +267,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-24: Smara split pairs: each picture now has its own caption underneath (seal-beside-pouch caption marked OWNER: confirm).
 - 2026-12-24: Next-project block redesigned on all eight project pages: title, kind and arrow button beside a preview picture (assets/images/projects/next).
 - 2026-12-26: About page: intro cut to one paragraph (OWNER: confirm), stat labels two lines each, socials section removed, skills stacked with a dashed divider, ID card height matched to the shorter story.
+- 2026-12-26: About page: skills laid out as two even grids (5x2 and 3x2), second intro sentence starts on its own line.

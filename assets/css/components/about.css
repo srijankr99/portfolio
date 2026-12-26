@@ -57,8 +57,20 @@
 /* Skill chips in groups */
 .skill-groups { display: grid; gap: var(--space-6); }
 .skill-group { display: grid; gap: var(--space-4); }
-.skill-group + .skill-group { padding-top: var(--space-6); border-top: 1px dashed var(--color-border); }
 .skill-group h3 { font-size: var(--text-h4); line-height: var(--lh-h4); }
+/* Equal cells in full rows, so neither group leaves a ragged edge: 10 skills sit 5 by 2, 6 sit 3 by 2 */
+.skill-group .chips {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0;
+  overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-border);
+}
+.skill-group .chip {
+  display: grid; place-items: center; min-height: 3.75rem; padding: var(--space-3);
+  border: 0; border-radius: 0; box-shadow: none; background: var(--color-bg); text-align: center;
+}
+@media (min-width: 810px) {
+  .skill-group .chips { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .skill-group + .skill-group .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 /* Tools reuse .tool-card; the icon here is an image or an inline svg */
 .tool-card--static { cursor: default; }
