@@ -271,3 +271,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-26: About page: skills are pill labels again, filling even rows (5x2 and 3x2); intro split into two paragraphs.
 - 2026-12-26: Experiments tiles (home and Experiments page): pop-up removed for now; USDT Marketplace and Smara open their project pages directly. craft.js is kept for later.
 - 2026-12-26: Home hero: eyebrow and greeting removed, creativity sentence is the headline, new AI line under it (OWNER: confirm), button is View my work; home ID card reads Hey, I'm Srijan.
+- 2026-12-26: Home hero: greeting is a small label above a smaller headline, AI line has a small accent mark; ID card name is just Srijan again.
