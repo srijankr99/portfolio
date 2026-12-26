@@ -1,6 +1,6 @@
 // anim-loop.js: the RootX2 logo animation (.rx-anim).
 //  - Runs only while on screen, and starts again from the first beat each time it comes back into view.
-//  - On a case page (data-pausable) it gets a pause / play button. Cards on the Experiments wall get theirs from craft-masonry.js.
+//  - On a case page (data-pausable) it gets a pause / play button. The Playground folders are driven by playground.js.
 //  - Under prefers-reduced-motion the CSS shows the finished logo and nothing moves.
 export function initAnimLoop() {
   const els = [...document.querySelectorAll('.rx-anim, .loop-anim')];

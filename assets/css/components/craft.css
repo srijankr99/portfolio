@@ -1,4 +1,4 @@
-/* Experiments: a grid of square media tiles. Click one and a dialog opens with the details.
+/* Playground tiles on Home: a grid of square media tiles. Click one and a dialog opens with the details.
    Each tile is tinted with a token colour until a real image or video is dropped into .craft-tile__media (see the TODO in the page). */
 .craft-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
 .craft-grid > li { aspect-ratio: 1; min-width: 0; }
@@ -85,7 +85,7 @@ a.craft-tile { text-decoration: none; }@keyframes craft-in { from { opacity: 0; 
   .craft-tile__media, .craft-tile__cta { transition: none; }
 }
 
-/* Experiments page header */
+/* page header and see-all link */
 .page-head { display: grid; gap: var(--space-3); }
 .page-head p { color: var(--color-text-muted); max-width: 36rem; }
 .see-all { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-border); transition: border-color var(--dur-fast) var(--ease-ui); }
@@ -101,19 +101,7 @@ a.craft-tile { text-decoration: none; }@keyframes craft-in { from { opacity: 0; 
 .craft-gallery img { width: 100%; height: auto; border-radius: var(--radius-lg); background: var(--color-surface); }
 .craft-gallery figcaption { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
 
-/* Experiments page: a tight masonry of cards in their own proportions (one can span two columns). Videos play inside the cards.
-   With JS, modules/craft-masonry.js sets each card's row span so cards pack with no gaps; without it they flow in rows. */
-.craft-grid--masonry { --mgap: var(--space-3); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--mgap); row-gap: var(--mgap); align-items: start; grid-auto-flow: dense; }
-@media (min-width: 810px) { .craft-grid--masonry { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* The 1px-row packing only applies once craft-masonry.js has measured the cards (.is-packed). Before that the
-   grid is an ordinary one, so the page below it (Writing) is already at about the right place and does not jump. */
-.js .craft-grid--masonry.is-packed { grid-auto-rows: 1px; row-gap: 0; }
-.js .craft-grid--masonry.is-packed > li { margin-bottom: var(--mgap); }
-.craft-grid--masonry > li { position: relative; aspect-ratio: auto; grid-column: span 1; }
-.craft-grid--masonry > li[data-span="2"] { grid-column: span 2; }
-.craft-grid--masonry .craft-tile { height: auto; aspect-ratio: var(--r, 1); border-radius: var(--radius-lg); }
-/* the kind chip is not needed on the wall; it shows in the dialog */
-.craft-grid--masonry .craft-tile__kind { display: none; }
+/* pause / play button for a looping animation (modules/anim-loop.js) */
 .craft-pause {
   position: absolute; right: var(--space-3); bottom: var(--space-3); z-index: 2; width: 32px; height: 32px; padding: 0;
   display: grid; place-items: center; border: 0; border-radius: var(--radius-full); cursor: pointer;

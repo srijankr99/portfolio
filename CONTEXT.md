@@ -279,3 +279,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-26: Work cards read 'Launched 2025' (UPSC.PRO) and 'Shipped 2023' (UPDEED).
 - 2026-12-26: UPDEED card line: 'App design for changemakers, from onboarding to campaigns.'
 - 2026-12-26: Work cards show year ranges (2023 - 2025, 2022 - 2023) with the summary on two lines.
+- 2026-12-26: Experiments is now 'Playground' (page file still experiments.html). The card wall is replaced by a shelf of six project folders that open on hover or tap (components/playground.css, modules/playground.js; folder, paper and steel colours in tokens.css). craft-masonry.js removed. Phones and tablets under 810px get a flat stack.

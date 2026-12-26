@@ -3,7 +3,7 @@ export function initNav() {
   const nav = document.querySelector('.nav');
   if (!nav) return;
 
-  // Case studies are listed under both Work and Experiments. Remember which of the two you came from, so the
+  // Case studies are listed under both Work and Playground (experiments.html). Remember which of the two you came from, so the
   // case study keeps that tab selected (it is "Work" by default) and moving between case studies does not reset it.
   try {
     const inCase = location.pathname.indexOf('/pages/work/') >= 0;

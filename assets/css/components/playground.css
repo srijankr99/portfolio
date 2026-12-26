@@ -1,0 +1,117 @@
+/* Playground: project folders standing on a shelf. Each folder is closed until it is pointed at, focused or
+   tapped, then opens to show the work. modules/playground.js adds .has-open / .is-open; without it each folder is a link.
+   Per folder, set inline in the page: size (--w, --h), lean (--a), the room a lean needs (--ml, --mr) and the same
+   while another folder is open (--wn, --a2, --ml2, --mr2), the open width (--open) and the tab position (--tx).
+   Plain black and white with an alpha are light and shade; real colours come from tokens.css. */
+.pg { position: relative; isolation: isolate; container-type: inline-size; margin-top: var(--space-6); user-select: none;
+  --pg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"); }
+/* one light, from the upper left */
+.pg::before { content: ""; position: absolute; z-index: -1; inset: -40px -20px 0; background: radial-gradient(60% 75% at 34% 42%, var(--wall-light), transparent 70%); pointer-events: none; }
+.pg__row { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 8px; height: 500px; }
+
+.folder--usdt { --bg: var(--folder-usdt); --fg: var(--folder-usdt-ink); }
+.folder--spatial { --bg: var(--folder-spatial); --fg: var(--folder-spatial-ink); }
+.folder--rootx { --bg: var(--folder-rootx); --fg: var(--folder-rootx-ink); }
+.folder--smara { --bg: var(--folder-smara); --fg: var(--folder-smara-ink); }
+.folder--naviofi { --bg: var(--folder-naviofi); --fg: var(--folder-naviofi-ink); }
+.folder--figma { --bg: var(--folder-figma); --fg: var(--folder-figma-ink); }
+
+.folder { position: relative; flex: none; width: var(--w); height: var(--h); color: var(--fg); text-decoration: none; rotate: var(--a); transform-origin: var(--ox) 100%; margin-left: var(--ml); margin-right: var(--mr);
+  transition: width .7s cubic-bezier(.6,0,.15,1), height .7s cubic-bezier(.6,0,.15,1), margin .7s cubic-bezier(.6,0,.15,1), rotate .7s cubic-bezier(.6,0,.15,1), translate .4s cubic-bezier(.3,.8,.2,1); }
+.has-open .folder { width: var(--wn); rotate: var(--a2); margin-left: var(--ml2); margin-right: var(--mr2); }
+.has-open .folder.is-open { width: var(--open); height: 100%; rotate: 0deg; margin-inline: 4px; }
+.folder:not(.is-open):hover { translate: 0 -16px; }
+.folder:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.folder i { position: absolute; display: block; font-style: normal; transition: opacity .3s, top .5s cubic-bezier(.3,.8,.2,1), rotate .5s cubic-bezier(.3,.8,.2,1), translate .4s; }
+.folder svg { position: absolute; overflow: visible; }
+
+/* shadows: a tight one where it touches the shelf, a soft one thrown on the wall behind */
+.folder .folder__contact { left: -3px; right: -8px; bottom: -5px; height: 9px; border-radius: 50%; background: rgb(0 0 0); filter: blur(4px); opacity: .8; transition: opacity .4s, bottom .4s; }
+.folder:not(.is-open):hover .folder__contact { opacity: .35; bottom: -19px; }
+.folder .folder__object { inset: 0; filter: drop-shadow(2px 2px 2px rgb(0 0 0 / .53)) drop-shadow(14px 8px 12px rgb(0 0 0 / .52)); }
+[data-theme="light"] .folder .folder__object { filter: drop-shadow(1px 1px 1px rgb(0 0 0 / .25)) drop-shadow(10px 6px 12px rgb(0 0 0 / .19)); }
+[data-theme="light"] .folder .folder__contact { opacity: .45; }
+
+/* the folder: back cover with a tab, two sheets, a print of the work, a front with hinge grooves */
+.folder .folder__back { inset: 0; border-radius: 0 0 6px 6px; background: var(--pg-grain), linear-gradient(90deg, rgb(255 255 255 / .08), transparent 40%, rgb(0 0 0 / .25)), var(--bg); background-blend-mode: soft-light, normal, normal; filter: brightness(.6);
+  clip-path: polygon(0 24px, 4px 20px, var(--tx) 20px, calc(var(--tx) + 3%) 16px, calc(var(--tx) + 9%) 3px, calc(var(--tx) + 13%) 0, calc(var(--tx) + 40%) 0, calc(var(--tx) + 44%) 3px, calc(var(--tx) + 50%) 16px, calc(var(--tx) + 54%) 20px, calc(100% - 4px) 20px, 100% 24px, 100% 100%, 0 100%); }
+.folder .folder__sheet { left: 9px; right: 13px; top: 30px; bottom: 30px; border-radius: 3px 3px 0 0; rotate: -1.8deg; background: repeating-linear-gradient(transparent 0 8px, var(--paper-rule) 8px 9px), var(--pg-grain), linear-gradient(90deg, var(--paper), var(--paper-shade)); background-blend-mode: normal, soft-light, normal; box-shadow: 0 -1px 4px rgb(0 0 0 / .45); }
+.folder .folder__sheet + .folder__sheet { left: 13px; right: 8px; top: 40px; rotate: 1.4deg; background: var(--pg-grain), linear-gradient(90deg, color-mix(in srgb, var(--bg) 16%, var(--color-white)), color-mix(in srgb, var(--bg) 30%, var(--color-white))); background-blend-mode: soft-light, normal; }
+.folder .folder__photo { left: 10px; right: 7px; top: 36px; height: 150px; rotate: 3.5deg; padding: 4px; background: var(--paper); box-shadow: 0 -2px 7px rgb(0 0 0 / .5); }
+.folder__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.folder__photo svg { right: 9px; top: -14px; width: 13px; height: 34px; rotate: 9deg; }
+.folder .folder__front { left: -1px; right: -1px; bottom: 0; top: 76px; border-radius: 5px 5px 6px 6px; clip-path: polygon(0 0, 44% 0, 62% 19px, 100% 19px, 100% 100%, 0 100%); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5);
+  background: var(--pg-grain),
+    linear-gradient(90deg, rgb(0 0 0 / .22), rgb(255 255 255 / .28) 3px, transparent 7px, rgb(0 0 0 / .25) 8px, rgb(255 255 255 / .25) 9px, transparent 12px, rgb(255 255 255 / .12) 34%, transparent 62%, rgb(0 0 0 / .19) calc(100% - 12px), rgb(255 255 255 / .22) calc(100% - 11px), rgb(0 0 0 / .3) calc(100% - 8px), rgb(255 255 255 / .11) calc(100% - 6px), rgb(0 0 0 / .32)),
+    linear-gradient(rgb(255 255 255 / .09), transparent 35%, rgb(0 0 0 / .2)), var(--bg);
+  background-blend-mode: soft-light, normal, normal, normal; }
+/* the base: a stitched seam with a riveted steel corner on each side */
+.folder .folder__foot { left: -1px; right: -1px; bottom: 0; height: 8px; border-radius: 0 0 6px 6px; background: linear-gradient(rgb(0 0 0 / .33) 0 1px, rgb(255 255 255 / .31) 1px 2px, transparent 2px), color-mix(in srgb, var(--bg) 74%, rgb(0 0 0)); }
+.folder__foot::before, .folder__foot::after { content: ""; position: absolute; bottom: 0; width: 14px; height: 14px; border-radius: 0 0 0 6px; clip-path: polygon(0 0, 30% 0, 100% 70%, 100% 100%, 0 100%); box-shadow: inset 0 -1px 0 rgb(0 0 0 / .33);
+  background: radial-gradient(circle at 4px 10px, var(--steel-mid) 0 1px, var(--steel-light) 1.6px, transparent 2.4px), linear-gradient(45deg, var(--steel-mid), var(--steel-soft) 36%, var(--steel) 62%, var(--steel-soft)); }
+.folder__foot::before { left: 0; }
+.folder__foot::after { right: 0; scale: -1 1; }
+.folder .folder__ring { left: 50%; bottom: 22px; translate: -50% 0; width: 34px; height: 34px; }
+.folder__ring svg { inset: 0; width: 100%; height: 100%; filter: drop-shadow(1.5px 2.5px 2px rgb(0 0 0 / .53)); }
+.folder:not(.is-open):hover .folder__photo { translate: 0 -18px; rotate: 6deg; }
+.folder:not(.is-open):hover .folder__sheet { translate: 0 -8px; }
+.folder.is-open .folder__front { top: 46px; }
+.folder.is-open .folder__photo, .folder.is-open .folder__ring { opacity: 0; }
+
+/* the name, on a paper label set into the spine, with a stripe of the folder's colour */
+.folder__name { position: absolute; z-index: 5; left: 50%; bottom: 72px; translate: -50% 0; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; width: 38px; padding: 16px 0 24px; border-radius: 3px; text-align: center; font: var(--fw-bold, 700) 14px/38px var(--font-sans); letter-spacing: .1px; color: var(--paper-ink); transition: opacity .2s;
+  background: var(--pg-grain), linear-gradient(90deg, var(--paper-shade), var(--paper) 30%, var(--paper-shade)); background-blend-mode: soft-light, normal; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12), inset 0 2px 5px rgb(0 0 0 / .3), 0 0 0 1px rgb(0 0 0 / .25), 0 1px 0 2px rgb(255 255 255 / .24); }
+.folder__name::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 8px; height: 5px; border-radius: 2px; background: var(--bg); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+.folder.is-open .folder__name { opacity: 0; }
+
+/* what an open folder shows */
+.folder__panel { position: absolute; z-index: 6; left: 50%; top: 0; bottom: 0; width: 100%; translate: -50% 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s, width 0s .2s; }
+.folder.is-open .folder__panel { width: var(--open); overflow: visible; opacity: 1; visibility: visible; transition: opacity .5s .3s, visibility 0s; }
+.folder__print { position: absolute; left: 18px; right: 18px; top: 80px; height: 246px; padding: 5px; border-radius: 4px; background: var(--paper); box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 10px 18px -8px rgb(0 0 0 / .65); }
+.folder__print > svg { left: 22px; top: -13px; width: 17px; height: 44px; rotate: -7deg; }
+.folder__media { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2px; background: var(--bg); container-type: size; }
+.folder__media > img, .folder__media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.folder__media .vision__stack { width: min(78cqw, 126cqh); bottom: auto; top: 60%; translate: -50% -50%; }
+.folder__media .rx-anim { width: 100%; height: 100%; }
+.folder__text { position: absolute; left: 26px; right: 26px; bottom: 26px; font-family: var(--font-sans); }
+.folder__kind { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .75; }
+.folder__title { display: block; margin: 4px 0 5px; font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -.5px; }
+.folder__desc { display: block; max-width: 46ch; font-size: 13.5px; line-height: 1.48; opacity: .9; }
+.folder__go { position: absolute; right: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--bg); font-size: 17px; box-shadow: 0 4px 10px -3px rgb(0 0 0 / .53); }
+
+/* the shelf: a lit top and a rounded front edge */
+.pg__ledge { position: relative; margin: -9px -26px 0; height: 46px; }
+.pg__ledge i { position: absolute; left: 0; right: 0; display: block; }
+.pg__ledge i:first-child { top: 0; height: 12px; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); background: linear-gradient(color-mix(in srgb, var(--color-ink) 11%, var(--color-surface)), color-mix(in srgb, var(--color-ink) 4%, var(--color-surface)) 70%, color-mix(in srgb, var(--color-ink) 9%, var(--color-surface))); }
+.pg__ledge i:last-child { top: 12px; height: 13px; border-radius: 1px 1px 7px 7px; background: var(--pg-grain), linear-gradient(var(--color-white) 0 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--color-ink) 3%, var(--color-surface)), color-mix(in srgb, var(--color-ink) 15%, var(--color-surface))); background-blend-mode: soft-light, normal, normal;
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / .18), 0 2px 3px rgb(0 0 0 / .17), 0 12px 14px -8px rgb(0 0 0 / .28), 0 30px 34px -18px rgb(0 0 0 / .32); }
+[data-theme="dark"] .pg__ledge i:last-child { background: var(--pg-grain), linear-gradient(rgb(255 255 255 / .25) 0 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--color-ink) 15%, var(--color-surface)), color-mix(in srgb, var(--color-ink) 4%, var(--color-surface))); background-blend-mode: soft-light, normal, normal; }
+
+/* steel for the drawn ring and clips */
+.pg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.st-l { stop-color: var(--steel-light); }
+.st-s { stop-color: var(--steel); }
+.st-o { stop-color: var(--steel-soft); }
+.st-m { stop-color: var(--steel-mid); }
+.st-d { stop-color: var(--steel-dark); }
+
+/* phones: the folders lie flat in a stack, and a tap opens one */
+@media (max-width: 809px) {
+  .pg__row { flex-direction: column; align-items: center; height: auto; }
+  .pg .folder, .pg .has-open .folder { width: var(--len); height: 52px; margin: 0; rotate: none; translate: none; border-radius: 8px; background: var(--bg); box-shadow: 0 8px 12px -8px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .33); }
+  .pg .folder.is-open, .pg .has-open .folder.is-open { width: 100%; height: calc((100cqw - 24px) / 1.6 + 200px); margin: 0; }
+  .pg .folder i { display: none; }
+  .pg .folder__name { writing-mode: horizontal-tb; rotate: none; translate: 0 -50%; left: 18px; top: 26px; bottom: auto; width: auto; line-height: 1.4; padding: 0; background: none; box-shadow: none; color: var(--fg); }
+  .pg .folder__name::after { display: none; }
+  .pg .folder__panel { left: 0; translate: none; width: 100%; }
+  .pg .folder__print { top: 16px; left: 12px; right: 12px; height: calc((100cqw - 24px) / 1.6); }
+  .folder__text { left: 18px; right: 18px; bottom: 16px; }
+  .folder__title { font-size: 20px; }
+  .folder__desc { font-size: 12.5px; }
+  .folder__go { display: none; }
+  .pg__ledge { margin: 8px 0 0; height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg .folder, .pg .folder i, .pg .folder__panel, .pg .folder.is-open .folder__panel, .pg .folder__name { transition: none; }
+}

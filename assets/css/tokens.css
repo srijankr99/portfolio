@@ -44,6 +44,17 @@
   --color-strap: #04111f;
   --color-shine: rgb(255 255 255 / 0.4);
 
+  /* Playground folders: one colour and its text colour per project, then paper, steel and the light on the wall */
+  --folder-usdt: #a6e9c8;    --folder-usdt-ink: #05301f;
+  --folder-spatial: #3b3c48; --folder-spatial-ink: #f4f4f6;
+  --folder-rootx: #c2b2fa;   --folder-rootx-ink: #1d1246;
+  --folder-smara: #78172b;   --folder-smara-ink: #f8e7c6;
+  --folder-naviofi: #137347; --folder-naviofi-ink: #eafff1;
+  --folder-figma: #3549dd;   --folder-figma-ink: #f1f3ff;
+  --paper: #fdfcf8; --paper-shade: #ebe7dc; --paper-ink: #161a22; --paper-rule: rgb(107 122 154 / 0.18);
+  --steel-light: #ffffff; --steel-soft: #eef0f4; --steel: #b9bec7; --steel-mid: #7d828c; --steel-dark: #4b4f58; --steel-hole: #0b0e14;
+  --wall-light: rgb(159 180 214 / 0.11);
+
   /* Project tints (case studies, media backgrounds) */
   --color-green: #0abf53;
   --color-blue: #3a5bcd;
