@@ -278,3 +278,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-26: Experiment cards carry no text at all. Work card lines now say what was designed plus the main point (UPSC: practice tests to evaluation; UPDEED: sign-up completions up 40%).
 - 2026-12-26: Work cards read 'Launched 2025' (UPSC.PRO) and 'Shipped 2023' (UPDEED).
 - 2026-12-26: UPDEED card line: 'App design for changemakers, from onboarding to campaigns.'
+- 2026-12-26: Work cards show year ranges (2023 - 2025, 2022 - 2023) with the summary on two lines.
