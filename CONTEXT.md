@@ -269,3 +269,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-26: About page: intro cut to one paragraph (OWNER: confirm), stat labels two lines each, socials section removed, skills stacked with a dashed divider, ID card height matched to the shorter story.
 - 2026-12-26: About page: skills laid out as two even grids (5x2 and 3x2), second intro sentence starts on its own line.
 - 2026-12-26: About page: skills are pill labels again, filling even rows (5x2 and 3x2); intro split into two paragraphs.
+- 2026-12-26: Experiments tiles (home and Experiments page): pop-up removed for now; USDT Marketplace and Smara open their project pages directly. craft.js is kept for later.
