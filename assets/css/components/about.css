@@ -1,4 +1,4 @@
-/* About page: intro (ID card + story), experience accordion, skill chips, tools and socials. */
+/* About page: intro (ID card + story), experience accordion, skill chips and tools. */
 
 /* The About page has no hero: the intro is the first block and clears the floating nav itself. */
 .section--first { padding-top: var(--hero-pad-top); }
@@ -56,13 +56,11 @@
 
 /* Skill chips in groups */
 .skill-groups { display: grid; gap: var(--space-6); }
-.skill-group { display: grid; gap: var(--space-3); }
+.skill-group { display: grid; gap: var(--space-4); }
+.skill-group + .skill-group { padding-top: var(--space-6); border-top: 1px dashed var(--color-border); }
 .skill-group h3 { font-size: var(--text-h4); line-height: var(--lh-h4); }
-@media (min-width: 810px) {
-  .skill-group { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-5); align-items: start; }
-}
 
-/* Tools and socials reuse .tool-card; the icon here is an image or an inline svg */
+/* Tools reuse .tool-card; the icon here is an image or an inline svg */
 .tool-card--static { cursor: default; }
 .tool-card--static:hover .tool-card__sub { opacity: 1; }
 .tool-card__icon--img { background: none; }
