@@ -103,7 +103,9 @@ a.craft-tile { text-decoration: none; }@keyframes craft-in { from { opacity: 0; 
 
 /* Experiments page: a tight masonry of cards in their own proportions (one can span two columns). Videos play inside the cards.
    With JS, modules/craft-masonry.js sets each card's row span so cards pack with no gaps; without it they flow in rows. */
-.craft-cap { display: none; }
+.craft-cap { display: grid; gap: 2px; padding: var(--space-3) 2px var(--space-2); font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); }
+.craft-cap__title { font-weight: var(--fw-semibold); color: var(--color-ink); }
+.craft-cap__sub { color: var(--color-text-muted); }
 .craft-grid--masonry { --mgap: var(--space-3); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--mgap); row-gap: var(--mgap); align-items: start; grid-auto-flow: dense; }
 @media (min-width: 810px) { .craft-grid--masonry { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* The 1px-row packing only applies once craft-masonry.js has measured the cards (.is-packed). Before that the
@@ -116,7 +118,7 @@ a.craft-tile { text-decoration: none; }@keyframes craft-in { from { opacity: 0; 
 /* the kind chip is not needed on the wall; it shows in the dialog */
 .craft-grid--masonry .craft-tile__kind { display: none; }
 .craft-pause {
-  position: absolute; right: var(--space-3); bottom: var(--space-3); z-index: 2; width: 32px; height: 32px; padding: 0;
+  position: absolute; right: var(--space-3); top: var(--space-3); z-index: 2; width: 32px; height: 32px; padding: 0;
   display: grid; place-items: center; border: 0; border-radius: var(--radius-full); cursor: pointer;
   background: rgb(0 0 0 / 0.55); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   opacity: 0.75; transition: opacity var(--dur-fast) var(--ease-ui);

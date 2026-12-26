@@ -16,14 +16,11 @@
 .project-card:hover .project-card__media > img,
 .project-card:focus-visible .project-card__media > img { transform: scale(1.03); }
 
-.project-card__caption {
-  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
-  font: var(--fw-semibold) var(--text-ui) / var(--lh-ui) var(--font-sans);
-}
-.project-card__title { transition: color var(--dur-fast); }
-.project-card:hover .project-card__title, .project-card:focus-visible .project-card__title { color: var(--color-ink); }
-.project-card__meta { display: inline-flex; align-items: center; gap: 6px; flex: none; }
-.project-card__meta > * + *::before { content: ""; display: inline-block; width: 3px; height: 3px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+/* Name on the left, one year on the right, a single line about the project under both */
+.project-card__caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); row-gap: 2px; align-items: baseline; padding: var(--space-2) 2px 0; font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); }
+.project-card__title { font: var(--fw-semibold) var(--text-h4) / var(--lh-h4) var(--font-sans); color: var(--color-ink); }
+.project-card__year { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.project-card__sub { grid-column: 1 / -1; color: var(--color-text-muted); }
 
 /* Placeholder artwork when no project image exists yet */
 .placeholder-art {
@@ -34,12 +31,4 @@
   background:
     repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--color-border) 60%, transparent) 14px 15px),
     var(--color-surface);
-}
-
-/* Small label over the media, same chip as the experiment tiles */
-.project-card__kind {
-  position: absolute; left: var(--space-3); top: var(--space-3); z-index: 1;
-  padding: 4px 10px; border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--color-bg) 70%, transparent); color: var(--color-ink);
-  font: var(--fw-semibold) var(--text-caption) / var(--lh-caption) var(--font-sans);
 }
