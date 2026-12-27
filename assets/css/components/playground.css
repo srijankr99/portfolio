@@ -103,12 +103,12 @@
   .pg .folder i { display: none; }
   .pg .folder__name { writing-mode: horizontal-tb; rotate: none; translate: 0 -50%; left: 18px; top: 26px; bottom: auto; width: auto; line-height: 1.4; padding: 0; background: none; box-shadow: none; color: var(--fg); }
   .pg .folder__name::after { display: none; }
-  .pg .folder__panel { left: 0; translate: none; width: 100%; }
+  .pg .folder .folder__panel, .pg .folder.is-open .folder__panel { left: 0; translate: none; width: 100%; }   /* must beat the desktop open width */
   .pg .folder__print { top: 16px; left: 12px; right: 12px; height: calc((100cqw - 24px) / 1.6); }
   .folder__text { left: 18px; right: 18px; bottom: 16px; }
   .folder__title { font-size: 20px; }
   .folder__desc { font-size: 12.5px; }
-  .folder__go { display: none; }
+  .folder__go { width: 34px; height: 34px; font-size: 15px; }   /* says: tap again to open the project */
   .pg__ledge { margin: 8px 0 0; height: 30px; }
 }
 

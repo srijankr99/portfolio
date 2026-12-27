@@ -31,7 +31,7 @@ export function initCaseMotion() {
       if (e.target.matches('.stats__value, .tile__value')) countUp(e.target);
       io.unobserve(e.target);
     }
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
   targets.forEach((el) => io.observe(el));
   document.querySelectorAll('.case .stats__value, .case .tile__value').forEach((el) => { el.dataset.count = ''; });
 }

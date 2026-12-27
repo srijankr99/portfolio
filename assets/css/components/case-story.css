@@ -53,7 +53,7 @@
 .case-hero--story .case-hero__lede { max-width: var(--measure); }
 .story > .tiles, .story > .swatches, .story > .stats { grid-column: text; width: 100%; }
 .story > .stats { max-width: var(--measure); grid-column: text; margin-top: 0; }
-.stats--wide { max-width: none; }
+.stats--wide { max-width: none; border-top: 0; padding-top: 0; }   /* the details above already end in a line */
 /* Cards share the reading column with the text, so three across is the most that fits; four stay two by two. */
 @media (min-width: 810px) { .tiles--3 { grid-template-columns: repeat(3, 1fr); } }
 

@@ -2,6 +2,9 @@
 
 /* ---- stage takes the colour of its images (stage-tone.js sets --stage-tone) ---- */
 .stage[data-tone] { background: var(--stage-tone); }
+/* the caption must stay readable on whatever colour the pictures gave the frame */
+.stage[data-tone="dark"]:not(.stage--bare) figcaption { color: var(--color-on-tone-dark); }
+.stage[data-tone="light"]:not(.stage--bare) figcaption { color: var(--color-on-tone-light); }
 .stage[data-tone="light"] figcaption { color: rgb(0 0 0 / 0.58); }
 .stage[data-tone="light"] { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
 .stage[data-tone] img { border-radius: 0; }
@@ -237,3 +240,9 @@ main.case .stage.stage--quad img { border-radius: var(--radius-md); }
 
 /* Smara pairs: each picture keeps its own caption under it */
 .stage--pair > figure { margin: 0; display: grid; gap: var(--space-3); align-content: start; }
+
+/* phones: the pinned scene sits below the two-row nav */
+@media (max-width: 809px) { .vision__pin { top: 6.25rem; height: calc(100svh - 7.25rem); } }
+
+/* readable colour values */
+.ds-val { font-size: 0.75rem; }

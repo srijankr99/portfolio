@@ -44,3 +44,12 @@
 /* Footer socials sit straight under the email, as part of the Contact group */
 .footer__icons { padding-top: var(--space-1) !important; margin-top: -2px; }
 .footer__col ul + .footer__icons { margin-top: var(--space-3); }
+
+/* Phones and tablets: links big enough to tap */
+@media (max-width: 809px) {
+  .footer__col ul:not(.footer__icons) { gap: 0; }
+  .footer__col ul:not(.footer__icons) a, .footer__copy { display: inline-block; padding-block: 10px; }
+  .footer__icons { gap: 4px !important; margin-left: -10px; }
+  .footer__icons a { padding: 10px; flex: none; }
+  .footer__col { max-width: none; }
+}

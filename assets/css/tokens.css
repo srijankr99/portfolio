@@ -8,7 +8,7 @@
   --color-bg: #fafafa;                       /* page, active tab fill, text on dark buttons */
   --color-ink: #04111f;                      /* headings, primary text, primary button */
   --color-ink-hover: rgb(4 17 31 / 0.87);    /* primary button hover */
-  --color-text-muted: #717880;               /* body copy, meta, descriptions */
+  --color-text-muted: #646b73;               /* body copy, meta, descriptions */
   --color-text-nav: #5b5f63;                 /* inactive nav tabs, footer links */
   --color-border: #e8eaed;                   /* dividers, dashed list lines, outlines */
   --color-surface: #f0f1f3;                  /* secondary button, tool cards */
@@ -68,6 +68,8 @@
   --swatch-usdt-white: #ffffff;
   --swatch-usdt-ground: #f2f2f2;   /* the light ground the brand deck uses; frames the USDT images */
   --swatch-usdt-muted: #566860;
+  --color-on-tone-dark: rgb(255 255 255 / 0.86);   /* captions on a stage that took a dark picture colour */
+  --color-on-tone-light: rgb(4 17 31 / 0.74);      /* and on a light one */
   --color-usdt: #106544;
   --color-usdt-ink: #ffffff;
   /* Smara: Remembrance Maroon is the highlight on light, Gold on dark (palette from the Smara brand book) */
@@ -218,7 +220,7 @@
   :root {
     --page-pad: 20px; --section-pad-y: 40px; --nav-top: 20px;
     --text-display: 34px; --lh-display: 1.2;
-    --text-h2: 18px; --lh-h2: 1.2; --text-h3: 17px; --hero-pad-top: 100px;
+    --text-h2: 18px; --lh-h2: 1.2; --text-h3: 17px; --hero-pad-top: 124px;
     --space-8: 60px; --space-9: 80px;
   }
 }

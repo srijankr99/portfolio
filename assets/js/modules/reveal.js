@@ -13,6 +13,6 @@ export function initReveal() {
         io.unobserve(entry.target);
       }
     }
-  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -4% 0px' }   /* any part on screen: a tall block on a phone must not stay hidden */);
   items.forEach((el) => io.observe(el));
 }
