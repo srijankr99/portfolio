@@ -97,7 +97,7 @@
 
 /* phones: the same folders, lying flat in a stack. A tap stands one up and opens it; a second tap follows the link. */
 @media (max-width: 809px) {
-  .pg { max-width: 460px; margin-inline: auto; }   /* on tablets the folders stay a believable length */
+  .pg { width: 100%; max-width: 460px; margin-inline: auto; }   /* on tablets the folders stay a believable length */
   .pg__row { flex-direction: column; align-items: center; height: auto; gap: 9px; }
   .pg .folder, .pg .has-open .folder { --t: calc(var(--w) * .8); --l: 100cqw; width: var(--t); height: var(--l); margin: calc((var(--t) - var(--l)) / 2) 0; rotate: 90deg; translate: none; transform-origin: 50% 50%; transition: none; }
   .pg .folder:nth-child(2) { --l: 91cqw; translate: -2cqw 0; }
