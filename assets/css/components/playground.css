@@ -95,23 +95,36 @@
 .st-m { stop-color: var(--steel-mid); }
 .st-d { stop-color: var(--steel-dark); }
 
-/* phones: the folders lie flat in a stack, and a tap opens one */
+/* phones: the same folders, lying flat in a stack. A tap stands one up and opens it; a second tap follows the link. */
 @media (max-width: 809px) {
-  .pg__row { flex-direction: column; align-items: center; height: auto; }
-  .pg .folder, .pg .has-open .folder { width: var(--len); height: 52px; margin: 0; rotate: none; translate: none; border-radius: 8px; background: var(--bg); box-shadow: 0 8px 12px -8px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .33); }
-  .pg .folder.is-open, .pg .has-open .folder.is-open { width: 100%; height: calc((100cqw - 24px) / 1.6 + 200px); margin: 0; }
-  .pg .folder i { display: none; }
-  .pg .folder__name { writing-mode: horizontal-tb; rotate: none; translate: 0 -50%; left: 18px; top: 26px; bottom: auto; width: auto; line-height: 1.4; padding: 0; background: none; box-shadow: none; color: var(--fg); }
-  .pg .folder__name::after { display: none; }
-  .pg .folder .folder__panel, .pg .folder.is-open .folder__panel { left: 0; translate: none; width: 100%; }   /* must beat the desktop open width */
-  .pg .folder__print { top: 16px; left: 12px; right: 12px; height: calc((100cqw - 24px) / 1.6); }
-  .folder__text { left: 18px; right: 18px; bottom: 16px; }
-  .folder__title { font-size: 20px; }
-  .folder__desc { font-size: 12.5px; }
-  .folder__go { width: 34px; height: 34px; font-size: 15px; }   /* says: tap again to open the project */
-  .pg__ledge { margin: 8px 0 0; height: 30px; }
+  .pg { max-width: 460px; margin-inline: auto; }   /* on tablets the folders stay a believable length */
+  .pg__row { flex-direction: column; align-items: center; height: auto; gap: 9px; }
+  .pg .folder, .pg .has-open .folder { --t: calc(var(--w) * .8); --l: 100cqw; width: var(--t); height: var(--l); margin: calc((var(--t) - var(--l)) / 2) 0; rotate: 90deg; translate: none; transform-origin: 50% 50%; transition: none; }
+  .pg .folder:nth-child(2) { --l: 91cqw; translate: -2cqw 0; }
+  .pg .folder:nth-child(3) { --l: 98cqw; }
+  .pg .folder:nth-child(4) { --l: 88cqw; translate: 3cqw 0; }
+  .pg .folder:nth-child(5) { --l: 95cqw; translate: -1cqw 0; }
+  .pg .folder:nth-child(6) { --l: 92cqw; translate: 1cqw 0; }
+  /* light from the top once the folder lies down */
+  .pg .folder .folder__object { filter: drop-shadow(3px -1px 2px rgb(0 0 0 / .45)) drop-shadow(8px -3px 8px rgb(0 0 0 / .38)); }
+  [data-theme="light"] .pg .folder .folder__object { filter: drop-shadow(2px 0 1px rgb(0 0 0 / .22)) drop-shadow(7px -2px 9px rgb(0 0 0 / .17)); }
+  .pg .folder .folder__contact { display: none; }
+  .pg .folder__name { bottom: 62px; }
+
+  /* open: it stands up and shows the work, as on desktop, only smaller */
+  .pg .folder.is-open, .pg .has-open .folder.is-open { width: 100%; height: calc((100cqw - 24px) / 1.7 + 222px); margin: 4px 0; rotate: none; translate: none; animation: folder-up .35s var(--ease-ui); }
+  .pg .folder.is-open .folder__object { filter: drop-shadow(2px 2px 2px rgb(0 0 0 / .4)) drop-shadow(8px 8px 10px rgb(0 0 0 / .35)); }
+  .pg .folder .folder__panel, .pg .folder.is-open .folder__panel { left: 0; translate: none; width: 100%; }
+  .pg .folder .folder__print { top: 60px; left: 12px; right: 12px; height: calc((100cqw - 24px) / 1.7); }
+  .pg .folder__text { left: 18px; right: 18px; bottom: 18px; }
+  .pg .folder__title { font-size: 19px; }
+  .pg .folder__desc { font-size: 12px; max-width: none; }
+  .pg .folder__go { width: 32px; height: 32px; font-size: 14px; }
+  .pg__ledge { margin: 6px -14px 0; height: 30px; }
 }
+@keyframes folder-up { from { opacity: .3; scale: .95; } }
 
 @media (prefers-reduced-motion: reduce) {
   .pg .folder, .pg .folder i, .pg .folder__panel, .pg .folder.is-open .folder__panel, .pg .folder__name { transition: none; }
+  .pg .folder.is-open { animation: none !important; }
 }

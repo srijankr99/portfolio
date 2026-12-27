@@ -220,7 +220,7 @@
   :root {
     --page-pad: 20px; --section-pad-y: 40px; --nav-top: 20px;
     --text-display: 34px; --lh-display: 1.2;
-    --text-h2: 18px; --lh-h2: 1.2; --text-h3: 17px; --hero-pad-top: 124px;
+    --text-h2: 18px; --lh-h2: 1.2; --text-h3: 17px; --hero-pad-top: 100px;
     --space-8: 60px; --space-9: 80px;
   }
 }

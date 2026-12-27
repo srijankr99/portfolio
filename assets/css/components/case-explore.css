@@ -242,7 +242,7 @@ main.case .stage.stage--quad img { border-radius: var(--radius-md); }
 .stage--pair > figure { margin: 0; display: grid; gap: var(--space-3); align-content: start; }
 
 /* phones: the pinned scene sits below the two-row nav */
-@media (max-width: 809px) { .vision__pin { top: 6.25rem; height: calc(100svh - 7.25rem); } }
+@media (max-width: 809px) { .vision__pin { top: 4.5rem; height: calc(100svh - 5.5rem); } }
 
 /* readable colour values */
 .ds-val { font-size: 0.75rem; }

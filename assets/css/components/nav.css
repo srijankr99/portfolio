@@ -72,16 +72,31 @@
   .nav::before { opacity: 1; border-bottom: 1px solid transparent; }
   .nav.is-scrolled::before { border-bottom-color: var(--color-border); }
 }
-/* Phones: two rows. The name and the three tools on top, the four links below. */
+/* Phones: one row. The name on the left, the tools and the menu button on the right; the links drop down from the bar.
+   modules/nav.js adds the button and .has-menu, so without JS the links simply stay on a second row. */
+.nav__menu .icon-close, .nav.is-open .nav__menu .icon-menu { opacity: 0; }
+.nav.is-open .nav__menu .icon-close { opacity: 1; }
+.nav__tools .nav__menu { display: none; }
 @media (max-width: 639px) {
-  .nav { padding-block: max(8px, env(safe-area-inset-top)) 4px; }
-  .nav__pill { flex-direction: column; align-items: stretch; width: 100%; }
-  .nav__tools { order: -1; align-self: flex-end; margin: 0 -11px 0 0; }
+  .nav { padding-block: max(8px, env(safe-area-inset-top)) 8px; }
+  .nav__bar { justify-content: flex-end; min-height: 40px; }
+  .nav__pill { flex-wrap: wrap; justify-content: flex-end; width: 100%; }
+  .nav__tools { order: -1; margin: 0 -11px 0 0; }
   .nav__tools button, .nav__tools .intro-replay { width: 40px; height: 40px; }
   .nav__home { display: block; top: 0; transform: none; line-height: 40px; min-width: 44px; font-size: 1.0625rem; font-weight: var(--fw-semibold); }
-  .nav__links { justify-content: space-between; margin-inline: -8px; }
+  .nav__links { width: 100%; justify-content: space-between; margin-inline: -8px; }
   .nav__links a { padding: 10px 8px; min-width: 44px; text-align: center; }
+
+  .nav__tools .nav__menu { display: grid; color: var(--color-ink); }
+  .nav.is-open::before { opacity: 1; }
+  .nav.has-menu .nav__links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; width: auto; margin: 0; flex-direction: column; gap: 0; padding: 4px var(--page-pad) 14px; background: var(--color-bg); border-bottom: 1px solid var(--color-border); box-shadow: 0 18px 30px -18px rgb(0 0 0 / .35); }
+  .nav.has-menu.is-open .nav__links { display: flex; animation: menu-in var(--dur-ui) var(--ease-ui); }
+  .nav.has-menu .nav__links li + li { border-top: 1px solid var(--color-border); }
+  .nav.has-menu .nav__links a { text-align: left; padding: 15px 0; font-size: 1.125rem; }
+  .nav.has-menu .nav__links a[aria-current]::after { left: auto; right: 4px; bottom: 50%; width: 7px; height: 7px; margin: 0 0 -3px; view-transition-name: none; }
 }
+@keyframes menu-in { from { opacity: 0; translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .nav.has-menu.is-open .nav__links { animation: none; } }
 /* Wide screens (1280px and up): the sound and theme buttons sit at the bottom left, out of the way. */
 @media (min-width: 1280px) {
   .nav__tools { position: fixed; left: calc(var(--rail-inset) - 10px); bottom: var(--space-6); margin: 0; }

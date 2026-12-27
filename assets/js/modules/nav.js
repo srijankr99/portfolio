@@ -16,6 +16,8 @@ export function initNav() {
     }
   } catch (e) {}
 
+  addMenu(nav);
+
   const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -50,4 +52,29 @@ export function initNav() {
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   targets.forEach((t) => io.observe(t));
+}
+
+// Phones: a menu button after the other tools. CSS only shows it, and only hides the links, under 640px.
+function addMenu(nav) {
+  const tools = nav.querySelector('.nav__tools');
+  const list = nav.querySelector('.nav__links');
+  if (!tools || !list) return;
+  list.id = 'nav-links';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav__menu';
+  button.setAttribute('aria-label', 'Menu');
+  button.setAttribute('aria-controls', list.id);
+  button.setAttribute('aria-expanded', 'false');
+  const icon = (name, path) => `<svg class="${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  button.innerHTML = icon('icon-menu', 'M4 7h16M4 12h16M4 17h16') + icon('icon-close', 'M6 6l12 12M18 6L6 18');
+  tools.append(button);
+  nav.classList.add('has-menu');
+
+  const set = (open) => { nav.classList.toggle('is-open', open); button.setAttribute('aria-expanded', String(open)); };
+  button.addEventListener('click', () => set(!nav.classList.contains('is-open')));
+  list.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); button.focus(); } });
+  matchMedia('(min-width: 640px)').addEventListener('change', () => set(false));
 }
