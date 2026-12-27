@@ -285,3 +285,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-27: Responsive and readability pass. Phones (under 640px) have a two-row nav on a solid bar; the Playground folder now opens properly on phones; scroll fade-ins start as soon as anything is on screen and are quicker; muted text darker; captions readable on dark stages; bigger footer tap targets.
 - 2026-12-27: Phones: the nav is one row with a menu button (modules/nav.js), and the Playground folders lie flat in a stack, standing up when tapped.
 - 2026-12-27: Nav from 640 to 1279px: name left, links centred, tools at the right edge.
+- 2026-12-27: The hanging card (Home, About) can be grabbed: pull, swing, bounce (modules/card-play.js). Replaces the hover swing; its sound now plays on release.

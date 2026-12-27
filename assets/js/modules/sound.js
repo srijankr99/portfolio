@@ -108,17 +108,14 @@ export function initSound() {
     if (e.target.closest('a, button, summary, [role="tab"]')) click();
   });
 
-  // ID card
-  const card = document.querySelector('.id-hang__nudge');
-  if (card) {
-    let busy = false;
-    card.addEventListener('pointerenter', () => {
-      if (!ready() || busy) return;
-      busy = true;
-      cardSwing();
-      setTimeout(() => { busy = false; }, 1700);
-    });
-  }
+  // ID card: the swing is heard when it is let go
+  let busy = false;
+  document.addEventListener('card:release', () => {
+    if (!ready() || busy) return;
+    busy = true;
+    cardSwing();
+    setTimeout(() => { busy = false; }, 900);
+  });
 
   // Mute button
   const btn = document.getElementById('sound-toggle');

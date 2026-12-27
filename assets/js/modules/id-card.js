@@ -1,4 +1,4 @@
-// id-card.js: drop-in when the About section scrolls into view, hover swing, photo fallback.
+// id-card.js: drop-in when the card scrolls into view, and fitting it to the screen. Grabbing it is card-play.js.
 // The idle wind-sway is pure CSS (see assets/css/components/id-card.css); this only flips the switches.
 
 export function initIdCard() {
@@ -51,14 +51,4 @@ export function initIdCard() {
     }
   }, { threshold: 0.2 });
   io.observe(section);
-
-  // 2. Extra swing on hover / tap (replays only when the previous swing has finished).
-  const nudge = hang.querySelector('.id-hang__nudge');
-  if (nudge) {
-    nudge.addEventListener('pointerenter', () => {
-      if (!hang.classList.contains('is-in') || nudge.classList.contains('is-nudged')) return;
-      nudge.classList.add('is-nudged');
-    });
-    nudge.addEventListener('animationend', () => nudge.classList.remove('is-nudged'));
-  }
 }
