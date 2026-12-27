@@ -97,6 +97,10 @@
 }
 @keyframes menu-in { from { opacity: 0; translate: 0 -8px; } }
 @media (prefers-reduced-motion: reduce) { .nav.has-menu.is-open .nav__links { animation: none; } }
+/* Tablets and laptops: name on the left, links in the middle, tools at the right edge. */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .nav__tools { position: absolute; right: calc(var(--page-pad) - 10px); top: 50%; translate: 0 -50%; margin: 0; }
+}
 /* Wide screens (1280px and up): the sound and theme buttons sit at the bottom left, out of the way. */
 @media (min-width: 1280px) {
   .nav__tools { position: fixed; left: calc(var(--rail-inset) - 10px); bottom: var(--space-6); margin: 0; }

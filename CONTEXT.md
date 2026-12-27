@@ -284,3 +284,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-27: Sound added. Home opening has made sounds (synth.js); browsers hold them until a click, so the cursor tag reads "Click for sound". Smoother cursor routes, one card size throughout. Playground folders play real book recordings (Kenney RPG Audio, CC0, assets/audio/). The nav speaker button mutes both.
 - 2026-12-27: Responsive and readability pass. Phones (under 640px) have a two-row nav on a solid bar; the Playground folder now opens properly on phones; scroll fade-ins start as soon as anything is on screen and are quicker; muted text darker; captions readable on dark stages; bigger footer tap targets.
 - 2026-12-27: Phones: the nav is one row with a menu button (modules/nav.js), and the Playground folders lie flat in a stack, standing up when tapped.
+- 2026-12-27: Nav from 640 to 1279px: name left, links centred, tools at the right edge.
