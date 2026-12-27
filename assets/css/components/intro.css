@@ -1,5 +1,5 @@
 /* intro.css: the Home page opening (see assets/js/modules/intro.js).
-   Only active while <html> carries `intro-on` (set by an inline script on the first Home visit of a session). */
+   Only active while <html> carries `intro-on` (set by an inline script when Home is opened fresh). */
 
 /* While the intro runs: no scrolling, the hero text waits, the real card is hidden but still laid out (so its
    position can be measured), and it never plays its own drop-in. */
@@ -9,10 +9,10 @@ html.intro-on { overflow: hidden; }
 .intro-hold .id-hang { transform: none !important; animation: none !important; }
 
 .intro { position: fixed; inset: 0; z-index: 300; overflow: hidden; }
-.intro.is-open { pointer-events: none; }
+.intro.is-through { pointer-events: none; }
 /* The backdrop is the page itself: same colour, paper grain and top-right glow as Home, so going into and out of the
    opening never looks like a plain flat screen (in dark mode that read as a black flash). */
-.intro__bg { position: absolute; inset: 0; background: var(--grain-image) 0 0 / 240px 240px repeat, var(--color-bg); transition: opacity 0.9s var(--ease-ui) 0.1s; }
+.intro__bg { position: absolute; inset: 0; background: var(--grain-image) 0 0 / 240px 240px repeat, var(--color-bg); }
 .intro__bg::before {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 543px; pointer-events: none;
   background:
@@ -24,53 +24,54 @@ html.intro-on { overflow: hidden; }
   mask: linear-gradient(30deg, transparent 38%, #000 72%), linear-gradient(0deg, transparent 39%, #000 68%);
   mask-composite: intersect;
 }
-.intro.is-open .intro__bg { opacity: 0; }
 
-.intro__card {
-  position: absolute; left: 0; top: 0; width: 19rem; transform-origin: 0 0;
-  touch-action: none; cursor: grab; will-change: transform;
-}
-.intro__card.is-dragging { cursor: grabbing; }
-.intro__card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 8px; border-radius: 6px; }
-.intro__card .id-card-wrap { pointer-events: none; }
-
-/* idle: the card sways gently on its strap until someone grabs it */
-.intro__sway { transform-origin: 50% 0; animation: intro-sway 5.5s ease-in-out infinite; }
-.intro__card.is-dragging .intro__sway,
-.intro.is-open .intro__sway { animation: none; }
-@keyframes intro-sway { 0%, 100% { rotate: -1.8deg; } 50% { rotate: 1.8deg; } }
-
+.intro__card { position: absolute; left: 0; top: 0; width: 19rem; transform-origin: 0 0; will-change: transform; }
+.intro__sway { transform-origin: 50% 0; }
 .intro__lanyard { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--color-strap); }
 
-.intro__hint {
-  position: absolute; left: 0; right: 0; bottom: 2.25rem; margin: 0; display: grid; justify-items: center; gap: 4px;
-  font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted); letter-spacing: 0.02em;
-  pointer-events: none; transition: opacity 0.3s var(--ease-ui);
+/* ---------- the design tool: selection boxes, measure, guides and the cursor ---------- */
+.intro-box { position: absolute; left: 0; top: 0; z-index: 2; opacity: 0; pointer-events: none; transform-origin: 50% 0; }
+.intro-box b { position: absolute; inset: 0; border: 1.5px solid var(--color-card-photo); }
+.intro-box i { position: absolute; width: 8px; height: 8px; background: var(--color-card); border: 1.5px solid var(--color-card-photo); }
+.intro-box i:nth-of-type(1) { left: -4px; top: -4px; }
+.intro-box i:nth-of-type(2) { right: -4px; top: -4px; }
+.intro-box i:nth-of-type(3) { left: -4px; bottom: -4px; }
+.intro-box i:nth-of-type(4) { right: -4px; bottom: -4px; }
+.intro-box span, .intro-measure span {
+  position: absolute; padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+  background: var(--color-card-photo); color: var(--color-card); font: var(--fw-semibold) 11px var(--font-sans);
 }
-.intro__hint svg { width: 18px; height: 18px; animation: intro-bob 1.6s ease-in-out infinite; }
-.intro__hint.is-gone { opacity: 0; }
-@keyframes intro-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(5px); } }
+.intro-box span { left: 50%; top: 100%; translate: -50% 8px; }
+.intro-box.is-top span { top: auto; bottom: 100%; left: 0; translate: 0 -8px; }
+
+.intro-ghost { position: absolute; left: 0; top: 0; opacity: 0; border: 1px dashed var(--color-card-photo); pointer-events: none; }
+.intro-measure { position: absolute; opacity: 0; width: 1px; background: var(--color-card-photo); pointer-events: none; }
+.intro-measure::before, .intro-measure::after { content: ""; position: absolute; left: -4px; width: 9px; height: 1px; background: var(--color-card-photo); }
+.intro-measure::before { top: 0; }
+.intro-measure::after { bottom: 0; }
+.intro-measure span { left: 9px; top: 50%; translate: 0 -50%; }
+.intro-guide { position: absolute; opacity: 0; background: var(--color-card-photo); pointer-events: none; }
+.intro-guide--v { top: 0; bottom: 0; width: 1px; }
+.intro-guide--h { left: 0; right: 0; height: 1px; }
+
+.intro-cursor { position: absolute; left: 0; top: 0; z-index: 4; opacity: 0; pointer-events: none; }
+.intro-cursor svg { position: absolute; left: -3px; top: -3px; width: 30px; height: 30px; max-width: none; overflow: visible; transform-origin: 3px 3px; filter: drop-shadow(0 3px 4px rgb(var(--color-shadow) / 0.4)); }
+.intro-cursor path { fill: var(--color-card-photo); stroke: var(--color-card); stroke-width: 1.7; stroke-linejoin: round; }
+.intro-cursor span {
+  position: absolute; left: 19px; top: 24px; padding: 4px 10px 5px; border-radius: 4px 12px 12px 12px; white-space: nowrap;
+  background: var(--color-card-photo); color: var(--color-card); font: var(--fw-semibold) 13px var(--font-sans);
+  box-shadow: 0 6px 14px -6px rgb(var(--color-shadow) / 0.55);
+}
+.intro-cursor b { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--color-card-photo); opacity: 0; }
 
 .intro__skip {
-  position: absolute; right: var(--page-pad); bottom: 2rem; appearance: none; border: 0; background: none; cursor: pointer;
+  position: absolute; z-index: 5; right: var(--page-pad); bottom: 2rem; appearance: none; border: 0; background: none; cursor: pointer;
   padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg);
   font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted);
   transition: color var(--dur-fast), opacity 0.3s;
 }
 .intro__skip:hover { color: var(--color-ink); }
 .intro__skip.is-gone { opacity: 0; pointer-events: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .intro__sway, .intro__hint svg { animation: none; }
-}
-
-/* When the card is let go, the hero text comes up from well below the fold, one line after another. */
-.intro-rise .hero-anim {
-  animation: intro-rise 1.15s cubic-bezier(0.2, 0.85, 0.25, 1) both;
-  animation-delay: calc(var(--i, 0) * 110ms + 200ms);
-}
-@keyframes intro-rise { from { opacity: 0; transform: translateY(170px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .intro-rise .hero-anim { animation: none; } }
 
 /* Arriving on Home at a section (Work from another page): everything is already in place, nothing animates in. */
 html.jump-scroll { scroll-behavior: auto; }
@@ -80,7 +81,7 @@ html.jump-scroll { scroll-behavior: auto; }
 .jump .id-hang.is-in .id-hang__sway, .jump .id-hang.is-in .id-hang__drift { animation-delay: 0.3s; }
 .jump-hold main, .jump-hold .footer { visibility: hidden; }
 
-/* While the opening is up, the nav is not shown (it would sit over the card, and the page-change transition paints it on top of everything). It fades in when the card is pulled. */
+/* While the opening is up, the nav is not shown (it would sit over the card, and the page-change transition paints it on top of everything). It fades in when the card is let go. */
 .nav { transition: opacity 0.5s ease; }
 .intro-on .nav { opacity: 0; pointer-events: none; view-transition-name: none; }
 .intro-on .nav__links a[aria-current]::after, .intro-on .nav__home { view-transition-name: none; }
