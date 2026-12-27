@@ -11,7 +11,11 @@
 //      sits (measured from the real one), then the real card takes over.
 // It plays when Home is opened fresh (typed address or a link from elsewhere), not on a refresh and not when clicking around
 // inside the site. The replay icon in the nav links to Home with ?intro. Reduced-motion visitors never see it.
-// Skip, a click, a tap, the wheel or a key ends it at once.
+// Sound: browsers block it until a click, so the cursor's tag says "Click for sound"; that click joins the sound in where
+// the animation is. The speaker button in the nav mutes it. Skip, a later click, the wheel or a key ends the opening.
+
+import * as s from './synth.js';
+import { open } from './synth.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const STRAP = 152;      // distance from the top of the screen to the top of the card at scale 1 (px)
@@ -46,7 +50,7 @@ function make(tag, cls, html) {
 const frame = () => make('div', 'intro-box', '<b></b><i></i><i></i><i></i><i></i><span></span>');
 
 function show(box, x, y, w, h, opacity, label, rotate = 0) {
-  box.style.cssText = `opacity:${opacity};width:${w}px;height:${h}px;transform:translate(${x}px,${y}px);rotate:${rotate}deg`;
+  box.style.cssText = `opacity:${opacity};width:${w}px;height:${h}px;transform:translate(${x}px,${y}px) rotate(${rotate}deg)`;
   box.querySelector('span').textContent = label;
 }
 
@@ -103,9 +107,8 @@ export function initIntro() {
   let draws = true, presses = true, end = 6.7;
 
   function measureUp() {
-    const real = realCard.getBoundingClientRect();
     const W = card.offsetWidth;
-    S = real.width / W || 1;                     // the same size as the card in the hero
+    S = parseFloat(realCard.closest('.id-stage').style.zoom) || 1;   // exactly the size of the card in the hero
     cw = W * S;
     ch = card.offsetHeight * S;
     left0 = (window.innerWidth - cw) / 2;
@@ -114,54 +117,67 @@ export function initIntro() {
     // on a phone the headline sits below the card, off the first screen: then the cursor leaves after the pull
     draws = h1.getBoundingClientRect().bottom + 10 < window.innerHeight;
     presses = draws && button.getBoundingClientRect().bottom < window.innerHeight;
-    end = !draws ? 5.2 : presses ? 6.7 : 6.1;
+    end = !draws ? 5.2 : presses ? 7.6 : 6.1;
   }
 
-  // where the card is: dropping in, held and pulled, then springing to its place (`T`, the real card)
+  // where the card is: dropping in, lifted a touch, pulled against the strap, then sprung to its place (`T`)
   function cardAt(t, T) {
     const y = top0 - (top0 + ch + 60) * spring(t - 0.1, 0.68, 6.2);
     const r = -4.5 * spring(t - 0.1, 0.3, 4.6) * span(t, 0.1, 0.25);
-    if (t < RELEASE) return { x: left0, y: y + pullBy * soft(span(t, PULL_FROM, PULL_TO)), r };
+    if (t < RELEASE) {
+      const lift = -9 * S * Math.sin(Math.PI * span(t, 2.02, 2.3));
+      const pull = soft(span(t, PULL_FROM, PULL_TO));
+      const shake = Math.sin(t * 46) * 1.4 * span(t, PULL_TO - 0.15, PULL_TO);      // it strains just before the let go
+      return { x: left0 + 14 * S * pull + shake, y: y + lift + pullBy * pull, r: r + 2.6 * pull, tension: pull };
+    }
     const u = t - RELEASE;
-    const side = soft(span(u, 0.05, 1.25));
+    const side = soft(span(u, 0.04, 1.2));
+    const flick = t > 6.32 && presses ? 4.2 * Math.sin((t - 6.32) * 8) * Math.exp(-3.2 * (t - 6.32)) : 0;
     return {
-      x: mix(left0, T.left, side),
+      x: mix(left0 + 14 * S, T.left, side),
       y: T.top + (top0 + pullBy - T.top) * spring(u, 0.42, 7.2),
-      r: -7 * Math.sin(Math.PI * side) + 2.6 * Math.sin(u * 6) * Math.exp(-2.4 * u) * span(u, 0.9, 1.2),
+      r: 2.6 * spring(u, 0.5, 9) - 8 * Math.sin(Math.PI * side) + 2.6 * Math.sin(u * 6) * Math.exp(-2.4 * u) * span(u, 0.9, 1.2) + flick,
+      tension: 0,
     };
   }
-
-  // the cursor's route: each leg is [start, end, from, to, bend]
+  // the cursor's route: each leg is a curve [start, end, from, to, control 1, control 2] with a hand-like speed
+  const hand = (x) => x * x * x * (10 + x * (6 * x - 15));
+  const bez = (a, b, c, d, k) => a * (1 - k) ** 3 + 3 * b * k * (1 - k) ** 2 + 3 * c * k * k * (1 - k) + d * k ** 3;
   function cursorAt(t, T) {
     const hr = h1.getBoundingClientRect(), br = button.getBoundingClientRect();
     const held = cardAt(Math.min(t, RELEASE), T);
     const grip = [held.x + cw * 0.8, held.y + ch * 0.93];
-    const off = [window.innerWidth * 0.82, window.innerHeight + 60];
-    const legs = [[0.85, 1.8, off, grip, [150, -40]]];
+    const off = [window.innerWidth * 0.86, window.innerHeight + 60];
+    const legs = [[0.8, 1.78, off, grip, [off[0] - 40, grip[1] - 40], [grip[0] + 190, grip[1] + 90]]];
     if (t > RELEASE) {
-      const from = [left0 + cw * 0.8, top0 + pullBy + ch * 0.93];
+      const from = [left0 + 14 * S + cw * 0.8, top0 + pullBy + ch * 0.93];
+      const flung = [from[0] - 30, from[1] + 34];                      // the hand carries on a little after letting go
+      legs.push([RELEASE, 3.55, from, flung, from, flung]);
       if (!draws) {
-        legs.push([3.55, 4.4, from, off, [-40, -30]]);
+        legs.push([3.6, 4.5, flung, off, [flung[0] + 60, flung[1] - 40], [off[0], off[1] - 200]]);
       } else {
         const a = [hr.left - 14, hr.top - 12], z = [hr.right + 14, hr.bottom + 10];
-        legs.push([3.45, 4.0, from, a, [-60, -90]], [4.15, 5.0, a, z, [0, 0]]);
+        legs.push([3.55, 4.05, flung, a, [flung[0] - 160, flung[1] - 40], [a[0] + 140, a[1] - 110]]);
+        legs.push([4.15, 5.0, a, z, [mix(a[0], z[0], 0.3), mix(a[1], z[1], 0.3)], [mix(a[0], z[0], 0.7), mix(a[1], z[1], 0.7)]]);
         if (presses) {
           const b = [br.left + br.width * 0.72, br.top + br.height * 0.6];
-          legs.push([5.15, 5.6, z, b, [50, 30]], [6.05, 6.6, b, [b[0] + 90, b[1] + 130], [40, -20]]);
+          const tap = [T.left + T.width * 0.06, T.top + T.height * 0.62];
+          legs.push([5.15, 5.6, z, b, [z[0] + 10, z[1] + 90], [b[0] + 120, b[1] - 10]]);
+          legs.push([5.85, 6.34, b, tap, [b[0] + 80, b[1] + 90], [tap[0] - 180, tap[1] + 40]]);
+          legs.push([6.5, 7.3, tap, off, [tap[0] - 90, tap[1] + 60], [off[0] - 240, off[1] - 120]]);
         } else {
-          legs.push([5.3, 6.0, z, off, [60, 20]]);
+          legs.push([5.3, 6.0, z, off, [z[0] + 80, z[1] + 60], [off[0], off[1] - 220]]);
         }
       }
     }
     let p = off;
-    for (const [a, b, from, to, bend] of legs) {
+    for (const [a, b, from, to, c1, c2] of legs) {
       if (t < a) break;
-      const k = soft(span(t, a, b)), arc = Math.sin(Math.PI * k);
-      p = [mix(from[0], to[0], k) + bend[0] * arc, mix(from[1], to[1], k) + bend[1] * arc];
+      const k = hand(span(t, a, b));
+      p = [bez(from[0], c1[0], c2[0], to[0], k), bez(from[1], c1[1], c2[1], to[1], k)];
     }
     return p;
   }
-
   const fadeIn = (node, t, at, lift = 14) => {
     const k = out(span(t, at, at + 0.6));
     node.style.opacity = k;
@@ -179,8 +195,8 @@ export function initIntro() {
     const lean = (cx - (left0 + cw / 2)) * 0.02;
     strapL.setAttribute('d', `M${cx - 28 * S - lean} -20 L${cx} ${apexY}`);
     strapR.setAttribute('d', `M${cx + 28 * S - lean} -20 L${cx} ${apexY}`);
-    strapL.setAttribute('stroke-width', 5 * S);
-    strapR.setAttribute('stroke-width', 5 * S);
+    strapL.setAttribute('stroke-width', 5 * S * (1 - 0.3 * c.tension));
+    strapR.setAttribute('stroke-width', 5 * S * (1 - 0.3 * c.tension));
     for (const [k, v] of Object.entries({ x: cx - 7 * S, y: ringY - 38 * S, width: 14 * S, height: 22 * S, rx: 4 * S })) clip.setAttribute(k, v);
     for (const [k, v] of Object.entries({ cx, cy: ringY, r: 12 * S, 'stroke-width': 5 * S })) ring.setAttribute(k, v);
 
@@ -209,7 +225,7 @@ export function initIntro() {
       fadeIn(sub, t, 5.05);
       fadeIn(meta, t, 5.3);
       if (presses) {
-        const on = span(t, 5.65, 5.75) * (1 - span(t, end - 0.45, end - 0.15));
+        const on = span(t, 5.65, 5.75) * (1 - span(t, 6.0, 6.3));
         show(btnBox, br.left - 6, br.top - 6, br.width + 12, br.height + 12, on, size(br.width, br.height));
         button.style.scale = t > 5.65 && t < 5.95 ? 1 - 0.06 * Math.sin(Math.PI * span(t, 5.65, 5.95)) : '';
       }
@@ -220,7 +236,7 @@ export function initIntro() {
     // the cursor leans into its movement and presses in on a click
     const [x, y] = cursorAt(t, T), [px] = cursorAt(Math.max(0, t - 0.05), T);
     const tilt = Math.max(-12, Math.min(12, (x - px) * 0.25));
-    const clicks = [CLICK, draws && 4.1, presses && 5.65].filter(Boolean);
+    const clicks = [CLICK, draws && 4.1, presses && 5.65, presses && 6.32].filter(Boolean);
     const down = (t > CLICK && t < RELEASE) || (draws && t > 4.1 && t < 5.0);
     const click = clicks.find((k) => t >= k && t < k + 0.45);
     cursor.style.transform = `translate(${x}px, ${y}px)`;
@@ -230,8 +246,50 @@ export function initIntro() {
     cursor.querySelector('b').style.cssText = `scale:${0.3 + rp * 1.3};opacity:${1 - rp}`;
   }
 
+  function soundTrack(t0) {
+    const at = (t) => t0 + t;
+    s.hiss(at(0.08), 260, { mid: 1200, to: 500, dur: 0.6, gain: 0.11, attack: 0.18 });         // the card drops in
+    s.thud(at(0.52), 0.07); s.clink(at(0.55), 0.035); s.clink(at(0.86), 0.012);
+    s.hiss(at(0.85), 2600, { to: 4200, dur: 0.9, gain: 0.01, attack: 0.35 });                   // the cursor glides in
+    s.press(at(CLICK)); s.note(at(CLICK + 0.02), 880, 0.028, 0.25); s.note(at(CLICK + 0.09), 1318, 0.022, 0.3);
+    for (let i = 1; i <= 13; i++) {                                                             // one tick as the pull grows
+      const k = i / 14, x = k < 0.5 ? Math.cbrt(k / 4) : 1 - Math.cbrt(2 * (1 - k)) / 2;
+      const when = at(PULL_FROM + x * (PULL_TO - PULL_FROM));
+      s.hiss(when, 1700 + i * 130, { dur: 0.018, gain: 0.05, attack: 0.001, q: 3 });
+      s.tone(when, 260 + i * 22, { dur: 0.04, gain: 0.025, type: 'triangle' });
+    }
+    s.tone(at(PULL_FROM), 70, { to: 120, dur: 1.2, gain: 0.03, attack: 0.5 });                  // the strap under strain
+    s.release(at(RELEASE), 0.09);
+    s.tone(at(RELEASE), 330, { to: 130, dur: 0.3, gain: 0.08, type: 'triangle' });              // twang
+    s.hiss(at(RELEASE + 0.02), 420, { mid: 2600, to: 600, dur: 0.55, gain: 0.13, attack: 0.1 });
+    s.thud(at(RELEASE + 0.31), 0.12); s.clink(at(RELEASE + 0.33), 0.03);
+    s.clink(at(RELEASE + 0.55), 0.018); s.thud(at(RELEASE + 0.8), 0.04); s.clink(at(RELEASE + 1.02), 0.009);
+    [523, 659, 784].forEach((f, i) => s.tone(at(RELEASE + 0.1 + i * 0.05), f, { dur: 1.1, gain: 0.012, attack: 0.25 }));
+    if (!draws) { [784, 988].forEach((f, i) => s.note(at(3.75 + i * 0.16), f, 0.035)); return; }
+    s.note(at(4.0), 784, 0.035);
+    s.press(at(4.1));
+    s.tone(at(4.15), 392, { to: 784, dur: 0.85, gain: 0.022, attack: 0.3 });                    // drawing the frame
+    s.hiss(at(4.15), 1800, { to: 3600, dur: 0.85, gain: 0.022, attack: 0.25, q: 2 });
+    s.release(at(5.0)); s.note(at(5.02), 988, 0.04);
+    s.note(at(5.1), 1175, 0.028, 0.4); s.note(at(5.34), 1318, 0.028, 0.4);
+    if (!presses) return;
+    s.press(at(5.65), 0.11); s.release(at(5.79)); s.note(at(5.68), 784, 0.05, 0.8); s.note(at(5.76), 1175, 0.04, 0.9);
+    s.press(at(6.32), 0.05); s.clink(at(6.34), 0.04); s.hiss(at(6.36), 500, { mid: 1100, to: 400, dur: 0.6, gain: 0.04, attack: 0.15 });
+    s.clink(at(6.75), 0.014);
+  }
+
   // ---------- running and ending ----------
-  let done = false, raf = 0, revealed = false;
+  let done = false, raf = 0, revealed = false, t0 = 0, audible = false;
+  let wanted = true;                                  // false when the speaker button has muted the site
+  try { wanted = localStorage.getItem('sound') !== 'off'; } catch (e) { /* ignore */ }
+  const bus = open();                                 // stays silent until the browser allows it
+  const tag = cursor.querySelector('span');
+  const ask = matchMedia('(pointer: coarse)').matches ? 'Tap for sound' : 'Click for sound';
+  const label = () => {
+    const waiting = wanted && !audible;
+    tag.textContent = waiting ? ask : 'Srijan';
+    overlay.style.cursor = waiting ? 'pointer' : '';
+  };
 
   const tidy = () => {
     copy.forEach((n) => { n.style.opacity = '1'; n.style.translate = 'none'; });
@@ -259,6 +317,7 @@ export function initIntro() {
     if (done) return;
     done = true;
     const landed = revealed;
+    bus.master.gain.setTargetAtTime(0.0001, bus.ctx.currentTime, 0.04);
     cancelAnimationFrame(raf);
     reveal();
     tidy();
@@ -267,9 +326,23 @@ export function initIntro() {
     setTimeout(() => finish(landed), 360);
   }
 
+  const waitsFor = (e) => wanted && !audible && !done && !e.target.closest('a, button');
+  // sound joins the animation where it is: cues that are already past are dropped, nothing starts over
+  function unmute() {
+    if (done || audible) return;
+    audible = true;
+    label();
+    if (!t0) return;                              // not started yet: the start below schedules it
+    const elapsed = (performance.now() - t0) / 1000;
+    s.skipBefore(bus.ctx.currentTime - 0.02);
+    soundTrack(bus.ctx.currentTime - elapsed);
+  }
+
   const width = window.innerWidth;
   const stops = [
-    ['pointerdown', jump],
+    // the first click on the page turns the sound on; links and buttons work as usual
+    ['pointerdown', (e) => { if (!waitsFor(e)) jump(); }],
+    ['pointerup', (e) => { if (waitsFor(e)) bus.ctx.resume().then(unmute); }],
     ['wheel', jump],
     ['keydown', jump],
     ['resize', () => { if (window.innerWidth !== width) jump(); }],   // a turned phone or resized window
@@ -278,18 +351,24 @@ export function initIntro() {
   skip.addEventListener('click', jump);
 
   measureUp();
+  label();
+  // Plays with sound at once if the browser allows it (usual after the replay icon); on a first visit this waits for a click.
+  if (wanted) bus.ctx.resume().then(unmute);
   render(0);
+  const step = (now) => {
+    if (done) return;
+    const t = Math.max(0, (now - t0) / 1000);
+    if (t >= RELEASE) reveal();
+    render(Math.min(t, end));
+    if (t >= end) { done = true; finish(true); } else raf = requestAnimationFrame(step);
+  };
   document.fonts.ready.then(() => {
     if (done) return;
     measureUp();                                  // the fonts change the card's height
-    const t0 = performance.now();
-    const step = (now) => {
-      if (done) return;
-      const t = Math.max(0, (now - t0) / 1000);
-      if (t >= RELEASE) reveal();
-      render(Math.min(t, end));
-      if (t >= end) { done = true; finish(true); } else raf = requestAnimationFrame(step);
-    };
+    t0 = performance.now();
+    s.skipBefore(0);
+    if (audible) soundTrack(bus.ctx.currentTime);
+    label();
     raf = requestAnimationFrame(step);
   });
 }

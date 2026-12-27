@@ -26,6 +26,9 @@ function ensure() {
 }
 const ready = () => ctx && ctx.state === 'running' && !muted;
 
+// for other modules with their own sounds (folder-sound.js): the shared context, and whether to play now
+export const getAudio = () => (ensure() ? { ctx, master, on: ready() } : null);
+
 // A short sine blip with a quick decay.
 function blip({ freq, to = freq, dur = 0.06, gain = 0.05, type = 'sine', delay = 0 }) {
   const t = ctx.currentTime + delay;
@@ -93,6 +96,7 @@ export function initSound() {
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType !== 'mouse' || !ready()) return;
     if (e.target.closest('.id-hang__nudge')) return; // the card has its own sound
+    if (e.target.closest('.folder')) return;         // so do the Playground folders
     const el = e.target.closest(HOVER_TARGETS);
     if (el && el !== last) hover();
     last = el;
