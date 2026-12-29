@@ -9,7 +9,11 @@ html.intro-on { overflow: hidden; }
 .intro-hold .id-hang { transform: none !important; animation: none !important; }
 
 .intro { position: fixed; inset: 0; z-index: 300; overflow: hidden; }
-.intro.is-through { pointer-events: none; }
+/* Once the page is revealed, the card and its strap pass under the nav (z-index 50), as the real ones do. */
+.intro.is-through { z-index: 49; pointer-events: none; }
+/* so the nav fades in along with the backdrop, instead of appearing over it at once */
+.intro-on .nav { opacity: 0; }
+.intro-hold .nav { transition: opacity 0.9s; }
 /* The backdrop is the page itself: same colour, paper grain and top-right glow as Home, so going into and out of the
    opening never looks like a plain flat screen (in dark mode that read as a black flash). */
 .intro__bg { position: absolute; inset: 0; background: var(--grain-image) 0 0 / 240px 240px repeat, var(--color-bg); }
