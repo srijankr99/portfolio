@@ -1,5 +1,5 @@
 // theme.js: light/dark toggle with a circle that grows out from the button.
-// The first paint is handled by a tiny inline script in each page's <head> (no flash).
+// Light is the default; dark only when the visitor picks it. The first paint is handled by a tiny inline script in each page's <head> (no flash).
 // Uses the View Transitions API; falls back to an instant swap when it (or motion) isn't available.
 
 const KEY = 'theme';
@@ -17,11 +17,6 @@ export function initTheme() {
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
   apply(root.getAttribute('data-theme') || 'light');
-
-  // Follow the system setting until the visitor makes a choice.
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
-  });
 
   btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

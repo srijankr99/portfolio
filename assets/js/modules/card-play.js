@@ -34,8 +34,9 @@ function start(hang) {
     play.style.transform = `rotate(${angle.toFixed(2)}deg)`;
     card.style.transform = `translateY(${pull.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg)`;
     const y = 132 + pull, w = clamp(5 - pull * 0.012, 3.2, 5.4);   // a stretched strap gets thinner
-    left.setAttribute('d', `M16 -20 L44 ${y}`);
-    right.setAttribute('d', `M72 -20 L44 ${y}`);
+    const spread = 28 * 280 / (y + 20);              // same line, carried up to y = -300 (off the screen)
+    left.setAttribute('d', `M${16 - spread} -300 L44 ${y}`);
+    right.setAttribute('d', `M${72 + spread} -300 L44 ${y}`);
     left.setAttribute('stroke-width', w);
     right.setAttribute('stroke-width', w);
     clip.setAttribute('y', 118 + pull);
