@@ -74,6 +74,7 @@ export function initIntro() {
   const card = make('div', 'intro__card');
   const sway = make('div', 'intro__sway');
   sway.appendChild(realCard.cloneNode(true));
+  sway.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });   // the copy is decoration
   card.appendChild(sway);
 
   // lanyard: two straps meeting above the clip, drawn from the card's position every frame
