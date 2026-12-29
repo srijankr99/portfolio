@@ -102,9 +102,12 @@ function start(hang) {
     run();
   }
 
+  // A link on the card must stay a link: pressing it never grabs the card, so the click or tap goes through.
+  const onLink = (e) => !!e.target.closest('a[href]');
+
   // mouse and pen
   card.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch' || e.button !== 0) return;
+    if (e.pointerType === 'touch' || e.button !== 0 || onLink(e)) return;
     e.preventDefault();
     card.setPointerCapture(e.pointerId);
     grab(e.clientX, e.clientY);
@@ -117,6 +120,7 @@ function start(hang) {
   // touch: a quick swipe up or down still scrolls the page. Swipe sideways, or hold for a moment, to grab the card.
   let touch = null, holdTimer = 0;
   card.addEventListener('touchstart', (e) => {
+    if (onLink(e)) return;
     const t = e.touches[0];
     touch = { x: t.clientX, y: t.clientY };
     holdTimer = setTimeout(() => { if (touch) grab(touch.x, touch.y); }, 180);
