@@ -36,7 +36,9 @@
   transition: border-color var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
 }
 .field__input:hover { border-color: var(--color-text-muted); }
-.field__input:focus-visible { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+/* ink, not the accent red: a red box reads as an error */
+.field__input:focus-visible { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ink) 16%, transparent); }
+.field:focus-within .field__label { color: var(--color-ink); }
 textarea.field__input { min-height: 9rem; resize: vertical; }
 .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 .form__hint { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
