@@ -18,6 +18,6 @@
 .nf-cta:hover svg { transform: translateX(3px); }
 .nf-cta:active { transform: scale(0.97); }
 .nf-cta:focus-visible { outline: 2px solid var(--color-card-ink); outline-offset: 3px; }
-.nf-foot { padding-bottom: var(--space-5); }
+.nf-body { padding-bottom: var(--space-5); }
 @media (prefers-reduced-motion: reduce) { .nf-cta, .nf-cta svg { transition: none; } }
 .nav::before { opacity: 1; }   /* solid bar, so the straps hang from under it instead of crossing the menu words */
