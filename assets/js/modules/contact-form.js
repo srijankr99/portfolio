@@ -31,8 +31,10 @@ export function initContactForm() {
       return;
     }
 
+    const label = button.innerHTML;
     button.disabled = true;
-    say('Sending...');
+    button.innerHTML = 'Sending <span class="btn__spin" aria-hidden="true"></span>';
+    say('');
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -42,11 +44,31 @@ export function initContactForm() {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || 'not sent');
       form.reset();
-      say('Sent. Thank you, I will get back to you.');
+      thank(name, email);
     } catch (err) {
       say('That did not send. Please try again, or copy the email address above.');
     } finally {
       button.disabled = false;
+      button.innerHTML = label;
     }
   });
+
+  // The thank-you card that covers the form once a note has gone. The visitor's words go in as text, never as HTML.
+  function thank(name, email) {
+    const card = document.createElement('div');
+    card.className = 'form__sent';
+    card.tabIndex = -1;
+    card.innerHTML = '<svg class="form__tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg><h3></h3><p></p><button type="button">Write another note</button>';
+    const first = name.split(/\s+/)[0];
+    card.querySelector('h3').textContent = first ? `Thank you, ${first}.` : 'Thank you.';
+    card.querySelector('p').textContent = `Your note is in my inbox. I'll write back to ${email}.`;
+    card.querySelector('button').addEventListener('click', () => {
+      card.remove();
+      form.classList.remove('is-sent');
+      form.querySelector('[name="name"]').focus();
+    });
+    form.classList.add('is-sent');
+    form.append(card);
+    card.focus({ preventScroll: true });
+  }
 }
