@@ -103,7 +103,7 @@ export function initIntro() {
   copy.forEach((n) => { n.style.animation = 'none'; n.style.opacity = '0'; });
 
   // ---------- geometry ----------
-  let S = 1, cw = 0, ch = 0, left0 = 0, top0 = 0, pullBy = 0;
+  let S = 1, cw = 0, ch = 0, left0 = 0, top0 = 0, pullBy = 0, gripAt = 0.93;
   let draws = true, presses = true, end = 6.7;
 
   function measureUp() {
@@ -114,6 +114,8 @@ export function initIntro() {
     left0 = (window.innerWidth - cw) / 2;
     top0 = STRAP * S;
     pullBy = 118 * S + 24;
+    // where the cursor takes hold, as a share of the card's height: higher up on short screens, so it stays in view
+    gripAt = Math.max(0.5, Math.min(0.93, (window.innerHeight - 56 - top0 - pullBy) / ch));
     // on a phone the headline sits below the card, off the first screen: then the cursor leaves after the pull
     draws = h1.getBoundingClientRect().bottom + 10 < window.innerHeight;
     presses = draws && button.getBoundingClientRect().bottom < window.innerHeight;
@@ -146,11 +148,11 @@ export function initIntro() {
   function cursorAt(t, T) {
     const hr = h1.getBoundingClientRect(), br = button.getBoundingClientRect();
     const held = cardAt(Math.min(t, RELEASE), T);
-    const grip = [held.x + cw * 0.8, held.y + ch * 0.93];
+    const grip = [held.x + cw * 0.8, held.y + ch * gripAt];
     const off = [window.innerWidth * 0.86, window.innerHeight + 60];
     const legs = [[0.8, 1.78, off, grip, [off[0] - 40, grip[1] - 40], [grip[0] + 190, grip[1] + 90]]];
     if (t > RELEASE) {
-      const from = [left0 + 14 * S + cw * 0.8, top0 + pullBy + ch * 0.93];
+      const from = [left0 + 14 * S + cw * 0.8, top0 + pullBy + ch * gripAt];
       const flung = [from[0] - 30, from[1] + 34];                      // the hand carries on a little after letting go
       legs.push([RELEASE, 3.55, from, flung, from, flung]);
       if (!draws) {

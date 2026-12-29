@@ -15,11 +15,10 @@ export function initIdCard() {
       const room = window.innerHeight - 24;   // the strap starts at the very top of the page
       const cap = Number(stage.dataset.idMax) || Infinity;   // optional height cap in px (About page)
       let scale = Math.min(1, room / stage.scrollHeight, cap / stage.scrollHeight);
-      // Home hero: the opening drops in a card of this same size, so it must leave room under itself to be pulled down
-      // (152px strap + 118px pull, scaled, then 56px for the cursor's labels). It keeps the size when the opening does not play.
+      // Home and About use the same data-id-max, so the card is one size on both (the Home opening copies it).
       const card = hang.querySelector('.id-card-wrap');
       if (card && stage.closest('.hero--hang')) {
-        scale = Math.min(scale, (window.innerHeight - 56) / (270 + card.offsetHeight), (window.innerWidth * 0.84) / card.offsetWidth);
+        scale = Math.min(scale, (window.innerWidth * 0.84) / card.offsetWidth);
       }
       stage.style.zoom = scale.toFixed(3);
       stage.parentElement.style.setProperty('--id-zoom', scale.toFixed(3));
