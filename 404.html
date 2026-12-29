@@ -85,11 +85,15 @@
                   </div>
 
                 </article>
+                <!-- the design-tool layer from the opening: the card is selected, and Srijan's cursor points the way home -->
+                <div class="nf-select" aria-hidden="true"><i></i><i></i><i></i><i></i><span>404 &times; 404</span></div>
+                <div class="nf-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 2.6C2.7 2.4 2.2 2.9 2.4 3.4L9 20.6c.2.6 1 .6 1.2 0l2.4-7c.1-.4.5-.8.9-.9l7.1-2.4c.6-.2.6-1 0-1.2z"/></svg><span>Srijan</span></div>
               </div>
 
         </div></div></div>
       </div>
     </div>
+    <p class="nf-note"><span class="nf-note__who" aria-hidden="true">S</span><span><strong>Srijan</strong>This page never made it out of Figma.</span></p>
     <!-- card-play.js grabs the card on press; the button must stay a plain button -->
     <script>['pointerdown', 'touchstart'].forEach(function (type) { document.querySelector('.nf-cta').addEventListener(type, function (e) { e.stopPropagation(); }, { passive: true }); });</script>
   </main>
