@@ -20,3 +20,9 @@ assets/images/projects/usdt-marketplace/*.gif
 
 # Raw design sources (Figma exports, PDFs): large, local only
 docs/assets-src/
+
+# Private working notes and research: kept on this computer only, never published
+CONTEXT.md
+DESIGN-SYSTEM.md
+docs/
+content/
