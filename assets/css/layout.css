@@ -85,5 +85,9 @@
 /* Home hero: a quiet way to the resume, in the bottom right corner (under the text on phones). */
 .hero__resume { justify-self: end; margin: var(--space-5) var(--page-pad) 0 0; padding-block: 0.5rem; font: var(--fw-medium) var(--text-ui) / var(--lh-ui) var(--font-sans); color: var(--color-text-muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-border); transition: color var(--dur-fast); }
 .hero__resume:hover, .hero__resume:focus-visible { color: var(--color-ink); text-decoration-color: currentColor; }
-@media (min-width: 810px) { .hero__resume { position: absolute; right: var(--page-pad); bottom: var(--space-6); margin: 0; } }
+@media (min-width: 810px) {
+  .hero__resume { position: absolute; right: var(--page-pad); bottom: var(--space-6); margin: 0; transition: color var(--dur-fast), opacity var(--dur-ui), visibility var(--dur-ui); }
+  /* it steps out of the way once the page scrolls (nav.js marks the nav) */
+  :root:has(.nav.is-scrolled) .hero__resume { opacity: 0; visibility: hidden; }
+}
 @media (min-width: 1280px) { .hero__resume { right: var(--rail-inset); } }
