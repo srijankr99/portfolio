@@ -64,16 +64,17 @@
 .folder__name::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 8px; height: 5px; border-radius: 2px; background: var(--bg); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
 .folder.is-open .folder__name { opacity: 0; }
 
-/* what an open folder shows */
-.folder__panel { position: absolute; z-index: 6; left: 50%; top: 0; bottom: 0; width: 100%; translate: -50% 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s, width 0s .2s; }
-.folder.is-open .folder__panel { width: var(--open); overflow: visible; opacity: 1; visibility: visible; transition: opacity .5s .3s, visibility 0s; }
-.folder__print { position: absolute; left: 18px; right: 18px; top: 80px; height: 246px; padding: 5px; border-radius: 4px; background: var(--paper); box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 10px 18px -8px rgb(0 0 0 / .65); }
+/* what an open folder shows. The panel is always exactly as wide as the folder and clips what is inside, which is
+   already laid out at the open size: the work is uncovered as the folder widens, and never shows outside it. */
+.folder__panel { position: absolute; z-index: 6; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.folder.is-open .folder__panel { opacity: 1; visibility: visible; transition: opacity .45s .2s, visibility 0s; }
+.folder__print { position: absolute; left: 50%; translate: -50% 0; width: calc(var(--open) - 36px); top: 80px; height: 246px; padding: 5px; border-radius: 4px; background: var(--paper); box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 10px 18px -8px rgb(0 0 0 / .65); }
 .folder__print > svg { left: 22px; top: -13px; width: 17px; height: 44px; rotate: -7deg; }
 .folder__media { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2px; background: var(--bg); container-type: size; }
 .folder__media > img, .folder__media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .folder__media .vision__stack { width: min(78cqw, 126cqh); bottom: auto; top: 60%; translate: -50% -50%; }
 .folder__media .rx-anim { width: 100%; height: 100%; }
-.folder__text { position: absolute; left: 26px; right: 26px; bottom: 26px; font-family: var(--font-sans); }
+.folder__text { position: absolute; left: 50%; translate: -50% 0; width: calc(var(--open) - 52px); bottom: 26px; font-family: var(--font-sans); }
 .folder__kind { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .75; }
 .folder__title { display: block; margin: 4px 0 5px; font-size: 25px; font-weight: 700; line-height: 1.12; letter-spacing: -.5px; }
 .folder__desc { display: block; max-width: 46ch; font-size: 13.5px; line-height: 1.48; opacity: .9; }
@@ -114,9 +115,8 @@
   /* open: it stands up and shows the work, as on desktop, only smaller */
   .pg .folder.is-open, .pg .has-open .folder.is-open { width: 100%; height: calc((100cqw - 24px) / 1.7 + 222px); margin: 4px 0; rotate: none; translate: none; animation: folder-up .35s var(--ease-ui); }
   .pg .folder.is-open .folder__object { filter: drop-shadow(2px 2px 2px rgb(0 0 0 / .4)) drop-shadow(8px 8px 10px rgb(0 0 0 / .35)); }
-  .pg .folder .folder__panel, .pg .folder.is-open .folder__panel { left: 0; translate: none; width: 100%; }
-  .pg .folder .folder__print { top: 60px; left: 12px; right: 12px; height: calc((100cqw - 24px) / 1.7); }
-  .pg .folder__text { left: 18px; right: 18px; bottom: 18px; }
+  .pg .folder .folder__print { top: 60px; left: 12px; right: 12px; width: auto; translate: none; height: calc((100cqw - 24px) / 1.7); }
+  .pg .folder__text { left: 18px; right: 18px; width: auto; translate: none; bottom: 18px; }
   .pg .folder__title { font-size: 19px; }
   .pg .folder__desc { font-size: 12px; max-width: none; }
   .pg .folder__go { width: 32px; height: 32px; font-size: 14px; }

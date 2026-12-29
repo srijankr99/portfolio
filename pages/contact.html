@@ -154,7 +154,9 @@
 
           <div class="contact-note" id="note" data-reveal>
             <h2 id="note-title">Or leave a short note</h2>
-            <form class="form" data-note-form>
+            <!-- Paste the Web3Forms access key into data-access-key; until then the button opens the visitor's email app. -->
+            <form class="form" data-note-form data-access-key="">
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
               <label class="field"><span class="field__label">Name</span><input class="field__input" name="name" type="text" autocomplete="name" required></label>
               <label class="field"><span class="field__label">Your email</span><input class="field__input" name="email" type="email" autocomplete="email" required></label>
               <label class="field"><span class="field__label">Message</span><textarea class="field__input" name="message" required></textarea></label>
@@ -163,7 +165,7 @@
                 <span class="form__status" role="status" aria-live="polite"></span>
               </div>
             </form>
-            <p class="contact-note__lede">This opens your email app with the message ready to send, so nothing is stored on this site.</p>
+            <p class="contact-note__lede" data-note-lede>This opens your email app with the message ready to send, so nothing is stored on this site.</p>
           </div>
         </div>
       </div>
