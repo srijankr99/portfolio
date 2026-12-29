@@ -14,6 +14,8 @@ export function initScrollScenes() {
     const frames = new Array(total);
     const ready = new Array(total).fill(false);
     let started = false, lastKey = '';
+    // Phones load every second picture (plus the last): half the download, and the blend below fills the gap.
+    const step = window.matchMedia('(max-width: 48rem)').matches ? 2 : 1;
     // A frame counts as ready only once it is decoded, so drawing it never stalls the scroll.
     const load = (i) => {
       if (!frames[i]) {
@@ -26,13 +28,13 @@ export function initScrollScenes() {
       }
       return frames[i];
     };
-    const preload = () => { if (started) return; started = true; for (let i = 0; i < total; i++) load(i); };
+    const preload = () => { if (started) return; started = true; for (let i = 0; i < total; i += step) load(i); };
     const nearest = (i) => { for (let k = i; k >= 0; k--) if (ready[k]) return k; for (let k = i; k < total; k++) if (ready[k]) return k; return -1; };
     // Blend the two neighbouring frames by the fractional position, so the turn is continuous rather than stepped.
     const draw = (pos) => {
-      const a = Math.min(total - 1, Math.max(0, Math.floor(pos)));
-      const b = Math.min(total - 1, a + 1);
-      const t = pos - a;
+      const a = Math.min(total - 1, Math.max(0, Math.floor(pos / step) * step));
+      const b = Math.min(total - 1, a + step);
+      const t = b > a ? Math.min(1, Math.max(0, (pos - a) / (b - a))) : 0;
       const ka = nearest(a), kb = nearest(b);
       if (ka < 0) return;
       const key = ka + ':' + kb + ':' + t.toFixed(3);
