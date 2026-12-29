@@ -287,3 +287,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-27: Nav from 640 to 1279px: name left, links centred, tools at the right edge.
 - 2026-12-27: The hanging card (Home, About) can be grabbed: pull, swing, bounce (modules/card-play.js). Replaces the hover swing; its sound now plays on release.
 - 2026-12-29: Launch pass: repository renamed to portfolio; favicon, link preview image and 404 page added; fixed the closing Thank you panel and the Vision Pro overlap with reduced motion.
+- 2026-12-29: Owner answers: UPSC.PRO is the AIEdge project; RootX2 shipped and handed off, current status unknown, small interview round (percentages removed, no sample size given); USDT results window is 30 days. Rewrote the three UPDEED reasons, the home line and the About intro.
