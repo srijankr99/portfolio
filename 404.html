@@ -52,25 +52,13 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero hero--hang nf" aria-labelledby="nf-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero__grid">
+  <main id="main" class="nf">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <!-- The whole page is the card: it hangs in the middle and carries the message and the way home. -->
+    <div class="id-stage">
+      <div class="id-hang" data-id-card>
+        <div class="id-hang__sway"><div class="id-hang__drift"><div class="id-hang__nudge">
 
-        <div class="hero__copy">
-          <p class="hero__eyebrow hero-anim" style="--i:0">Error 404</p>
-          <h1 class="hero__statement hero-anim" style="--i:1" id="nf-title">This page is not here. <span class="muted">The link may be old, or the address has a typo. My work is still hanging around.</span></h1>
-          <div class="hero__meta hero-anim" style="--i:3">
-            <a class="btn btn--primary" href="index.html">Go to the home page</a>
-            <a class="btn btn--secondary" href="index.html#work">View my work</a>
-          </div>
-        </div>
-
-        <div class="id-stage">
-          <div class="id-hang" data-id-card>
-            <div class="id-hang__sway"><div class="id-hang__drift"><div class="id-hang__nudge">
-
-              <!-- lanyard strap + eyelet ring; the strap hangs from the top of the page -->
               <div class="id-strap" aria-hidden="true">
                 <svg viewBox="0 0 88 176" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M16 -20 L44 132" stroke-width="5"/>
@@ -79,59 +67,35 @@
                   <circle cx="44" cy="156" r="12" stroke-width="5"/>
                 </svg>
               </div>
-
               <div class="id-card-wrap">
-                <article class="id-card" aria-label="Srijan's card, stamped 404">
+                <article class="id-card" aria-labelledby="nf-title">
                   <div class="id-card__sec id-card__head">
                     <span class="id-card__pill">Portfolio 2026</span>
                     <span class="id-card__mark" aria-hidden="true">S</span>
                   </div>
 
-<div class="id-card__sec id-card__tagline">
-                    <p class="id-label">Design<br>Research<br>Prototype<br>Ship</p>
-                    <p class="id-label" style="text-align:right">Brand identity<br>UX research<br>UI design<br>Design systems</p>
+                  <div class="id-card__sec nf-panel-sec">
+                    <div class="nf-panel"><span class="nf-code">404</span></div>
                   </div>
 
-                  <div class="id-card__sec id-card__photo-sec">
-                    <div class="id-photo nf-photo">
-                      <span class="nf-code" aria-hidden="true">404</span>
-                      <img src="assets/images/profile/srijan-portrait-cutout.png" data-fallbacks="assets/images/profile/placeholder.svg" alt="Black and white portrait of Srijan" width="997" height="1600">
-                      <span class="id-label id-photo__tag">Lost / 404</span>
-                    </div>
+                  <div class="id-card__sec nf-body">
+                    <h1 class="nf-title" id="nf-title">This page is not here.</h1>
+                    <p class="nf-text">The link may be old, or the address has a typo.</p>
+                    <a class="nf-cta" href="index.html">Go to the home page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                   </div>
 
-                  <div class="id-card__sec">
-                    <h2 class="id-card__name">Srijan</h2>
-                    <p class="id-card__role">Product Designer</p>
-                  </div>
-
-                  <div class="id-card__sec id-card__data">
-                    <div><div class="id-label">Role</div><div class="id-value">Product Design</div></div>
-                    <div><div class="id-label">Location</div><div class="id-value">Bengaluru, IN</div></div>
-                    <div><div class="id-label">Experience</div><div class="id-value">4+ years</div></div>
-                  </div>
-
-
-                  <div class="id-card__sec id-card__foot">
-                    <div>
-                      <div class="id-barcode" aria-hidden="true"></div>
-                      <div class="id-card__number">SK2026 00404 404</div>
-                    </div>
-                    <div class="id-label id-card__scan">Say<br>hello
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M9 19h10V9"/></svg>
-                    </div>
+                  <div class="id-card__sec nf-foot">
+                    <div class="id-barcode" aria-hidden="true"></div>
+                    <div class="id-card__number">SK2026 00404 404</div>
                   </div>
                 </article>
               </div>
 
-            </div></div></div>
-          </div>
-        </div>
-
+        </div></div></div>
       </div>
-    </section>
-    <!-- Phones: a shorter card, so the message and buttons are on the first screen too (id-card.js reads data-id-max) -->
-    <script>if (innerWidth < 810) document.querySelector('.id-stage').dataset.idMax = Math.max(330, innerHeight - 400);</script>
+    </div>
+    <!-- card-play.js grabs the card on press; the button must stay a plain button -->
+    <script>['pointerdown', 'touchstart'].forEach(function (type) { document.querySelector('.nf-cta').addEventListener(type, function (e) { e.stopPropagation(); }, { passive: true }); });</script>
   </main>
 </body>
 </html>
