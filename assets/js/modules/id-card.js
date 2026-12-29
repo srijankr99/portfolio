@@ -17,8 +17,10 @@ export function initIdCard() {
       let scale = Math.min(1, room / stage.scrollHeight, cap / stage.scrollHeight);
       // Home and About use the same data-id-max, so the card is one size on both (the Home opening copies it).
       const card = hang.querySelector('.id-card-wrap');
-      if (card && stage.closest('.hero--hang')) {
+      if (card && stage.dataset.idMax) {
         scale = Math.min(scale, (window.innerWidth * 0.84) / card.offsetWidth);
+        // One column (phones): the card starts below the nav, so it has to be smaller to show whole.
+        if (matchMedia('(max-width: 809.98px)').matches) scale = Math.min(scale, (window.innerHeight - 56) / (270 + card.offsetHeight));
       }
       stage.style.zoom = scale.toFixed(3);
       stage.parentElement.style.setProperty('--id-zoom', scale.toFixed(3));
