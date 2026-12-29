@@ -1,0 +1,7 @@
+/* not-found.css: only 404.html loads this. The layout, card and buttons are the home hero's own. */
+.nf-photo img { position: relative; z-index: 1; }
+.nf-code {
+  position: absolute; inset: 4% 0 auto; text-align: center;
+  font: var(--fw-semibold) 7.4rem / 1 var(--font-sans); letter-spacing: -0.04em;
+  color: var(--color-card); opacity: 0.9;
+}
