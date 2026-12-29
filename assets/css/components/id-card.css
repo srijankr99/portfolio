@@ -153,12 +153,12 @@
 /* Hidden above the stage until JS says the About section is in view. Only when JS is running. */
 .js .id-hang:not(.is-in) { transform: translateY(-135%); }
 
-.id-hang.is-in { animation: id-drop 3s linear 0.5s both; }
+.id-hang.is-in { animation: id-drop 1.9s linear 0.1s both; }
 /* arrived from the intro overlay: already in place, so no drop-in, and the idle sway starts soon after */
 .id-hang.no-drop.is-in { animation: none; }
 .id-hang.no-drop.is-in .id-hang__sway, .id-hang.no-drop.is-in .id-hang__drift { animation-delay: 0.3s; }
-.id-hang.is-in .id-hang__sway  { animation: id-sway 6s ease-in-out 3.2s infinite both; }
-.id-hang.is-in .id-hang__drift { animation: id-drift 9s ease-in-out 3.2s infinite both; }
+.id-hang.is-in .id-hang__sway  { animation: id-sway 6s ease-in-out 2s infinite both; }
+.id-hang.is-in .id-hang__drift { animation: id-drift 9s ease-in-out 2s infinite both; }
 /* grabbing it (card-play.js). No hint text: the hand cursor is the only clue. */
 .id-stage { z-index: 5; }   /* a pulled card passes in front of the text and buttons, still under the nav */
 .id-play .id-card-wrap { cursor: grab; transform-origin: 50% 12px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -207,7 +207,7 @@
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(135deg, transparent 35%, var(--color-shine) 50%, transparent 65%) 100% 100% / 300% 300% no-repeat;
 }
-.id-hang.is-in .id-photo::after { animation: id-shine 6s ease-in-out 3.4s infinite; }
+.id-hang.is-in .id-photo::after { animation: id-shine 6s ease-in-out 2.2s infinite; }
 /* the band travels corner to corner, fully crossing the photo edge to edge */
 @keyframes id-shine {
   0%, 15%   { background-position: 100% 100%; }

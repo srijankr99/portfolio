@@ -16,3 +16,9 @@ window.fitIdCard = function (stage) {
   stage.parentElement.style.setProperty('--id-zoom', scale.toFixed(3));
 };
 window.fitIdCard(document.currentScript.closest('.id-stage'));
+// The card is on the first screen, so its drop starts now instead of after all the page's modules have loaded.
+// (During the Home intro, the intro hands the card over itself.)
+if (!document.documentElement.classList.contains('intro-hold')) {
+  var hang = document.currentScript.closest('.id-stage').querySelector('[data-id-card]');
+  if (hang) hang.classList.add('is-in');
+}
