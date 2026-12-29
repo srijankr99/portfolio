@@ -12,7 +12,7 @@
     document.write('<base href="' + (/\.github\.io$/.test(location.hostname) ? '/portfolio/' : '/') + '">');
     (function () {
       var d = document.documentElement, t;
-      d.classList.add('js');
+      d.classList.add('js'); try { if (localStorage.getItem('sound') === 'off') d.classList.add('muted'); } catch (e) {}
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
@@ -145,6 +145,7 @@
 
         </div></div></div>
       </div>
+<script src="assets/js/id-fit.js"></script>
     </div>
     <p class="nf-note"><span class="nf-note__who" aria-hidden="true">S</span><span><strong>Srijan</strong>This page never made it out of Figma.</span></p>
     <!-- card-play.js grabs the card on press; the button must stay a plain button -->

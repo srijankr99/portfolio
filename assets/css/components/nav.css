@@ -66,6 +66,9 @@
 .sound-toggle.is-muted .icon-on { display: none; }
 .sound-toggle.is-muted .icon-off { display: block; }
 .sound-toggle.is-muted { color: var(--color-text-muted); }
+/* before sound.js runs: show the saved choice (`.muted` is set in <head>), so the icon does not swap after load */
+.muted .sound-toggle:not([data-ready]) .icon-on { display: none; }
+.muted .sound-toggle:not([data-ready]) .icon-off { display: block; }
 
 /* Phones and small tablets: the bar is always there, so the hanging card and photos cannot show through behind it. */
 @media (max-width: 809px) {

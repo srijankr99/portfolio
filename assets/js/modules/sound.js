@@ -124,6 +124,7 @@ export function initSound() {
       btn.setAttribute('aria-pressed', String(!muted));
       btn.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
       btn.classList.toggle('is-muted', muted);
+      btn.dataset.ready = '1';                       // from here the class above decides which icon shows
     };
     paint();
     btn.addEventListener('click', () => {

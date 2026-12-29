@@ -21,7 +21,7 @@
   <script>
     (function () {
       var d = document.documentElement, t;
-      d.classList.add('js');
+      d.classList.add('js'); try { if (localStorage.getItem('sound') === 'off') d.classList.add('muted'); } catch (e) {}
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
@@ -203,6 +203,7 @@
 
             </div></div></div>
           </div>
+<script src="../assets/js/id-fit.js"></script>
         </div>
           <div class="about-intro__body" data-reveal>
             <h1 class="t-h2" id="intro-title">Hi, I am Srijan, <span class="muted">a product designer making products simple to use and worth coming back to</span></h1>

@@ -10,21 +10,7 @@ export function initIdCard() {
   // 0. Fit: scale the strap + card so they always sit inside the first screen (100svh minus the nav).
   const stage = hang.closest('.id-stage');
   if (stage) {
-    const fit = () => {
-      stage.style.zoom = 1;
-      const room = window.innerHeight - 24;   // the strap starts at the very top of the page
-      const cap = Number(stage.dataset.idMax) || Infinity;   // optional height cap in px (About page)
-      let scale = Math.min(1, room / stage.scrollHeight, cap / stage.scrollHeight);
-      // Home and About use the same data-id-max, so the card is one size on both (the Home opening copies it).
-      const card = hang.querySelector('.id-card-wrap');
-      if (card && stage.dataset.idMax) {
-        scale = Math.min(scale, (window.innerWidth * 0.84) / card.offsetWidth);
-        // One column (phones): the card starts below the nav, so it has to be smaller to show whole.
-        if (matchMedia('(max-width: 809.98px)').matches) scale = Math.min(scale, (window.innerHeight - 56) / (270 + card.offsetHeight));
-      }
-      stage.style.zoom = scale.toFixed(3);
-      stage.parentElement.style.setProperty('--id-zoom', scale.toFixed(3));
-    };
+    const fit = () => window.fitIdCard(stage);   // assets/js/id-fit.js, loaded next to the card
     fit();
     window.addEventListener('resize', fit);
     window.addEventListener('load', fit);

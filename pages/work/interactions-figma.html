@@ -20,7 +20,7 @@
   <script>
     (function () {
       var d = document.documentElement, t;
-      d.classList.add('js');
+      d.classList.add('js'); try { if (localStorage.getItem('sound') === 'off') d.classList.add('muted'); } catch (e) {}
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
