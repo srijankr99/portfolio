@@ -56,9 +56,8 @@
   .hero__grid > .hero-visual,
   .hero__grid > .id-stage { order: 0; }
   .hero--hang .hero__grid { padding-top: 0; }
-  /* The strap must reach the top of the screen: the card starts there, only the text is centred. */
-  .hero--hang { align-items: stretch; }
-  .hero--hang .hero__grid > .id-stage { align-self: start; }
+  /* The card sits centred beside the text. On tall screens its strap ends a little below the top edge; Srijan chose that
+     over hanging the card from the very top, which left it high with a lot of empty room under it. */
 }
 @media (min-width: 810px) and (max-width: 1279.98px) {
   .hero__tags { gap: var(--space-3); }
