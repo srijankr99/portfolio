@@ -29,7 +29,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../../assets/css/main.css">
+  <!-- Styles are linked one by one so they download together (order: assets/css/main.css). -->
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components/nav.css">
+  <link rel="stylesheet" href="../../assets/css/components/button.css">
+  <link rel="stylesheet" href="../../assets/css/components/portrait-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/project-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/id-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/intro.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-motion.css">
+  <link rel="stylesheet" href="../../assets/css/components/stats.css">
+  <link rel="stylesheet" href="../../assets/css/components/tabs.css">
+  <link rel="stylesheet" href="../../assets/css/components/rows.css">
+  <link rel="stylesheet" href="../../assets/css/components/tool-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/about.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-study.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-story.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-usdt.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-upsc.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-rootx.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-explore.css">
+  <link rel="stylesheet" href="../../assets/css/components/stage.css">
+  <link rel="stylesheet" href="../../assets/css/components/timeline.css">
+  <link rel="stylesheet" href="../../assets/css/components/flow.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-index.css">
+  <link rel="stylesheet" href="../../assets/css/components/contact.css">
+  <link rel="stylesheet" href="../../assets/css/components/craft.css">
+  <link rel="stylesheet" href="../../assets/css/components/playground.css">
+  <link rel="stylesheet" href="../../assets/css/components/footer.css">
+  <link rel="stylesheet" href="../../assets/css/components/reveal.css">
+  <link rel="modulepreload" href="../../assets/js/main.js">
+  <link rel="modulepreload" href="../../assets/js/modules/theme.js">
+  <link rel="modulepreload" href="../../assets/js/modules/image-fallback.js">
+  <link rel="modulepreload" href="../../assets/js/modules/nav.js">
+  <link rel="modulepreload" href="../../assets/js/modules/reveal.js">
+  <link rel="modulepreload" href="../../assets/js/modules/id-card.js">
+  <link rel="modulepreload" href="../../assets/js/modules/card-play.js">
+  <link rel="modulepreload" href="../../assets/js/modules/intro.js">
+  <link rel="modulepreload" href="../../assets/js/modules/tabs.js">
+  <link rel="modulepreload" href="../../assets/js/modules/sound.js">
+  <link rel="modulepreload" href="../../assets/js/modules/folder-sound.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-index.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-motion.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-video.js">
+  <link rel="modulepreload" href="../../assets/js/modules/anim-loop.js">
+  <link rel="modulepreload" href="../../assets/js/modules/scroll-scenes.js">
+  <link rel="modulepreload" href="../../assets/js/modules/stage-tone.js">
+  <link rel="modulepreload" href="../../assets/js/modules/flow-viewer.js">
+  <link rel="modulepreload" href="../../assets/js/modules/copy.js">
+  <link rel="modulepreload" href="../../assets/js/modules/accordion.js">
+  <link rel="modulepreload" href="../../assets/js/modules/craft.js">
+  <link rel="modulepreload" href="../../assets/js/modules/playground.js">
+  <link rel="modulepreload" href="../../assets/js/modules/contact-form.js">
+  <link rel="modulepreload" href="../../assets/js/modules/synth.js">
   <script type="module" src="../../assets/js/main.js"></script>
 </head>
 <body style="--color-accent: var(--color-spatial); --color-accent-ink: var(--color-spatial-ink)">
@@ -138,8 +192,8 @@
           <div class="story__head"><p class="eyebrow">03 &middot; Components</p><h2 id="components-h">A UI component library for visionOS</h2><p class="story__sub">Depth, legibility and natural interaction, one piece at a time.</p></div>
         </section>
         <p>Before designing full screens, I explored foundational components for visionOS, balancing spatial depth, legibility and natural interaction. Alongside them I defined a system of colour, typography and materials that suits an immersive, responsive environment.</p>
-        <figure class="stage stage--grid stage--3"><img src="../../assets/images/projects/spatial-design/comp-dialog.png" alt="A visionOS style alert with an image, a title and action buttons" width="1200" height="1940" loading="lazy" decoding="async"><img src="../../assets/images/projects/spatial-design/comp-share-sheet.png" alt="A visionOS share sheet with contacts and copy, print and duplicate actions" width="768" height="1204" loading="lazy" decoding="async"><img src="../../assets/images/projects/spatial-design/comp-app-icons.png" alt="A grid of rounded app icons" width="768" height="628" loading="lazy" decoding="async"><figcaption>An alert, a share sheet and app icons, all as glass.</figcaption></figure>
-        <figure class="stage stage--grid stage--2"><img src="../../assets/images/projects/spatial-design/comp-keyboard.png" alt="A visionOS keyboard with a text field and word suggestions" width="1664" height="916" loading="lazy" decoding="async"><img src="../../assets/images/projects/spatial-design/comp-colour-picker.png" alt="Three visionOS colour pickers: grid, spectrum and sliders" width="1660" height="916" loading="lazy" decoding="async"><figcaption>The keyboard and the colour pickers.</figcaption></figure>
+        <figure class="stage stage--grid stage--3"><img src="../../assets/images/projects/spatial-design/comp-dialog.png" alt="A visionOS style alert with an image, a title and action buttons" width="1200" height="1940" loading="lazy" decoding="async"><img src="../../assets/images/projects/spatial-design/comp-share-sheet.webp" alt="A visionOS share sheet with contacts and copy, print and duplicate actions" width="768" height="1204" loading="lazy" decoding="async"><img src="../../assets/images/projects/spatial-design/comp-app-icons.png" alt="A grid of rounded app icons" width="768" height="628" loading="lazy" decoding="async"><figcaption>An alert, a share sheet and app icons, all as glass.</figcaption></figure>
+        <figure class="stage stage--grid stage--2"><img src="../../assets/images/projects/spatial-design/comp-keyboard.png" alt="A visionOS keyboard with a text field and word suggestions" width="1664" height="916" loading="lazy" decoding="async"><img src="../../assets/images/projects/spatial-design/comp-colour-picker.webp" alt="Three visionOS colour pickers: grid, spectrum and sliders" width="1660" height="916" loading="lazy" decoding="async"><figcaption>The keyboard and the colour pickers.</figcaption></figure>
         <figure class="stage ds ds--colours"><ul class="ds-swatches"><li><span class="ds-dot" style="--c: #FF453A"></span><span class="ds-name">Red</span><span class="ds-val">#FF453A</span></li><li><span class="ds-dot" style="--c: #FF9F0A"></span><span class="ds-name">Orange</span><span class="ds-val">#FF9F0A</span></li><li><span class="ds-dot" style="--c: #FFD60A"></span><span class="ds-name">Yellow</span><span class="ds-val">#FFD60A</span></li><li><span class="ds-dot" style="--c: #32D74B"></span><span class="ds-name">Green</span><span class="ds-val">#32D74B</span></li><li><span class="ds-dot" style="--c: #66D4CF"></span><span class="ds-name">Mint</span><span class="ds-val">#66D4CF</span></li><li><span class="ds-dot" style="--c: #6AC4DC"></span><span class="ds-name">Teal</span><span class="ds-val">#6AC4DC</span></li><li><span class="ds-dot" style="--c: #98989D"></span><span class="ds-name">Gray</span><span class="ds-val">#98989D</span></li><li><span class="ds-dot" style="--c: #5AC8F5"></span><span class="ds-name">Cyan</span><span class="ds-val">#5AC8F5</span></li><li><span class="ds-dot" style="--c: #0A84FF"></span><span class="ds-name">Blue</span><span class="ds-val">#0A84FF</span></li><li><span class="ds-dot" style="--c: #5E5CE6"></span><span class="ds-name">Indigo</span><span class="ds-val">#5E5CE6</span></li><li><span class="ds-dot" style="--c: #BF5AF2"></span><span class="ds-name">Purple</span><span class="ds-val">#BF5AF2</span></li><li><span class="ds-dot" style="--c: #FF375F"></span><span class="ds-name">Pink</span><span class="ds-val">#FF375F</span></li><li><span class="ds-dot" style="--c: #AC8E68"></span><span class="ds-name">Brown</span><span class="ds-val">#AC8E68</span></li><li><span class="ds-dot" style="--c: #FFFFFF"></span><span class="ds-name">White</span><span class="ds-val">#FFFFFF</span></li></ul><figcaption>The system colours, each with its hex value.</figcaption></figure>
         <figure class="stage ds ds--type"><div class="ds-cols"><div class="ds-block"><p class="ds-label">Text</p><div class="ds-aa"><span class="ds-aa--1">Aa</span><span class="ds-aa--2">Aa</span><span class="ds-aa--3">Aa</span></div><p class="ds-aa-names"><span>Primary</span><span>Secondary</span><span>Tertiary</span></p></div><div class="ds-block"><p class="ds-label">Type scale</p><ul class="ds-scale"><li style="font-size:1.75rem;font-weight:700">XLTitle1</li><li style="font-size:1.5rem;font-weight:700">XLTitle2</li><li style="font-size:1.3rem;font-weight:600">LargeTitle</li><li style="font-size:1.15rem;font-weight:600">Title1</li><li style="font-size:1.05rem;font-weight:600">Title2</li><li style="font-size:1rem;font-weight:600">Title3</li><li style="font-size:0.95rem;font-weight:600">Headline</li><li style="font-size:0.9rem;font-weight:400">Body</li><li style="font-size:0.85rem;font-weight:400">Callout</li><li style="font-size:0.8rem;font-weight:400">Subheadline</li><li style="font-size:0.75rem;font-weight:400">Footnote</li><li style="font-size:0.7rem;font-weight:400">Caption1</li><li style="font-size:0.65rem;font-weight:400">Caption2</li></ul></div></div><p class="ds-label">Materials and fills</p><ul class="ds-mats"><li><span class="ds-chip ds-chip--glass"></span>Glass</li><li><span class="ds-chip ds-chip--recessed"></span>Recessed</li><li><span class="ds-chip ds-chip--thin"></span>Thin</li><li><span class="ds-chip ds-chip--regular"></span>Regular</li><li><span class="ds-chip ds-chip--thick"></span>Thick</li><li><span class="ds-chip ds-chip--idle"></span>Idle</li><li><span class="ds-chip ds-chip--hover"></span>Hover</li></ul><figcaption>The type scale and the translucent materials.</figcaption></figure>
 
@@ -160,7 +214,7 @@
           <div class="story__head"><p class="eyebrow">05 &middot; Login concept</p><h2 id="login-h">A sign-in that floats</h2><p class="story__sub">A productivity app, placed in a living room.</p></div>
         </section>
         <p>To apply these components, I designed a login screen concept for a productivity app on visionOS.</p>
-        <figure class="stage stage--grid stage--2"><img src="../../assets/images/projects/spatial-design/login-a.jpg" alt="A visionOS login window floating in a living room" width="1800" height="1021" loading="lazy" decoding="async"><img src="../../assets/images/projects/spatial-design/login-b.jpg" alt="The login window with the room softly blurred behind it" width="1800" height="1021" loading="lazy" decoding="async"><figcaption>The login window floats in the room, and passthrough blurs behind it.</figcaption></figure>
+        <figure class="stage stage--grid stage--2"><img src="../../assets/images/projects/spatial-design/login-a.jpg" alt="A visionOS login window floating in a living room" width="1800" height="1021" loading="lazy" decoding="async"><img src="../../assets/images/projects/spatial-design/login-b.webp" alt="The login window with the room softly blurred behind it" width="1800" height="1021" loading="lazy" decoding="async"><figcaption>The login window floats in the room, and passthrough blurs behind it.</figcaption></figure>
         <ul class="chips"><li>Blurred passthrough</li><li>Smooth spatial transitions</li><li>Floating container</li><li>Gaze-activated inputs</li><li>Gesture-based keyboard</li></ul>
 
         <!-- 06 PHOTOS -->
@@ -176,7 +230,7 @@
         <section class="story-section" id="prototype" aria-labelledby="prototype-h">
           <div class="story__head"><p class="eyebrow">07 &middot; Prototype</p><h2 id="prototype-h">Moving through the Photos app</h2><p class="story__sub">The prototype, start to finish.</p></div>
         </section>
-        <figure class="stage"><video class="gif" src="../../assets/images/projects/spatial-design/prototype.mp4" poster="../../assets/images/projects/spatial-design/prototype-poster.jpg" width="1280" height="720" aria-label="A screen recording of the visionOS Photos prototype moving between albums, months and a full screen memory" autoplay muted loop playsinline preload="none"></video><figcaption>The Photos prototype.</figcaption></figure>
+        <figure class="stage"><video class="gif" src="../../assets/images/projects/spatial-design/prototype.mp4" poster="../../assets/images/projects/spatial-design/prototype-poster.jpg" width="1280" height="720" aria-label="A screen recording of the visionOS Photos prototype moving between albums, months and a full screen memory" muted loop playsinline preload="none"></video><figcaption>The Photos prototype.</figcaption></figure>
 
         <!-- 08 FINAL THOUGHTS -->
         <section class="story-section" id="thoughts" aria-labelledby="thoughts-h">
@@ -208,7 +262,7 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <a class="footer__name" href="../../index.html">
-          <img class="footer__avatar" src="../../assets/images/profile/srijan-portrait-cutout.png" alt="" width="31" height="31" loading="lazy">
+          <img class="footer__avatar" src="../../assets/images/profile/srijan-portrait-cutout.webp" alt="" width="31" height="31" loading="lazy">
           Srijan
         </a>
         <p class="footer__tagline">A product designer making products simple to use and worth coming back to.</p>

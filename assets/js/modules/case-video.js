@@ -35,7 +35,12 @@ export function initCaseVideo() {
         if (!v.dataset.wanted) continue;
         if (v.dataset.seen) v.currentTime = 0;
         v.dataset.seen = '1';
-        v.play().catch(() => {});
+        // some phones refuse to start a video on their own (iPhone Low Power Mode): offer the Play button then
+        v.play().catch((err) => {
+          const btn = v.parentNode.querySelector('.vid__play');
+          if (btn && err.name === 'NotAllowedError') btn.hidden = false;
+        });
+        v.addEventListener('playing', () => { const btn = v.parentNode.querySelector('.vid__play'); if (btn) btn.hidden = true; }, { once: true });
       } else {
         v.pause();
         if (v.dataset.seen) v.dataset.seen = '2';

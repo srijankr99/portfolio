@@ -29,7 +29,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../../assets/css/main.css">
+  <!-- Styles are linked one by one so they download together (order: assets/css/main.css). -->
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components/nav.css">
+  <link rel="stylesheet" href="../../assets/css/components/button.css">
+  <link rel="stylesheet" href="../../assets/css/components/portrait-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/project-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/id-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/intro.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-motion.css">
+  <link rel="stylesheet" href="../../assets/css/components/stats.css">
+  <link rel="stylesheet" href="../../assets/css/components/tabs.css">
+  <link rel="stylesheet" href="../../assets/css/components/rows.css">
+  <link rel="stylesheet" href="../../assets/css/components/tool-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/about.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-study.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-story.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-usdt.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-upsc.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-rootx.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-explore.css">
+  <link rel="stylesheet" href="../../assets/css/components/stage.css">
+  <link rel="stylesheet" href="../../assets/css/components/timeline.css">
+  <link rel="stylesheet" href="../../assets/css/components/flow.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-index.css">
+  <link rel="stylesheet" href="../../assets/css/components/contact.css">
+  <link rel="stylesheet" href="../../assets/css/components/craft.css">
+  <link rel="stylesheet" href="../../assets/css/components/playground.css">
+  <link rel="stylesheet" href="../../assets/css/components/footer.css">
+  <link rel="stylesheet" href="../../assets/css/components/reveal.css">
+  <link rel="modulepreload" href="../../assets/js/main.js">
+  <link rel="modulepreload" href="../../assets/js/modules/theme.js">
+  <link rel="modulepreload" href="../../assets/js/modules/image-fallback.js">
+  <link rel="modulepreload" href="../../assets/js/modules/nav.js">
+  <link rel="modulepreload" href="../../assets/js/modules/reveal.js">
+  <link rel="modulepreload" href="../../assets/js/modules/id-card.js">
+  <link rel="modulepreload" href="../../assets/js/modules/card-play.js">
+  <link rel="modulepreload" href="../../assets/js/modules/intro.js">
+  <link rel="modulepreload" href="../../assets/js/modules/tabs.js">
+  <link rel="modulepreload" href="../../assets/js/modules/sound.js">
+  <link rel="modulepreload" href="../../assets/js/modules/folder-sound.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-index.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-motion.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-video.js">
+  <link rel="modulepreload" href="../../assets/js/modules/anim-loop.js">
+  <link rel="modulepreload" href="../../assets/js/modules/scroll-scenes.js">
+  <link rel="modulepreload" href="../../assets/js/modules/stage-tone.js">
+  <link rel="modulepreload" href="../../assets/js/modules/flow-viewer.js">
+  <link rel="modulepreload" href="../../assets/js/modules/copy.js">
+  <link rel="modulepreload" href="../../assets/js/modules/accordion.js">
+  <link rel="modulepreload" href="../../assets/js/modules/craft.js">
+  <link rel="modulepreload" href="../../assets/js/modules/playground.js">
+  <link rel="modulepreload" href="../../assets/js/modules/contact-form.js">
+  <link rel="modulepreload" href="../../assets/js/modules/synth.js">
   <script type="module" src="../../assets/js/main.js"></script>
 </head>
 <body style="--color-accent: var(--color-motion); --color-accent-ink: var(--color-motion-ink)">
@@ -133,9 +187,9 @@
         <p>Parallax is a technique where background and foreground move at different speeds, creating depth and immersion. In UI design it adds layers of storytelling and steers attention as people scroll.</p>
         <ul class="chips"><li>Hero sections</li><li>Immersive content reveals</li><li>Visual storytelling</li><li>Control of depth</li></ul>
         <div class="clips">
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-1.mp4" poster="../../assets/images/projects/interactions/anim-1.jpg" width="960" height="540" aria-label="A headset pulled apart into layers as the page scrolls" autoplay muted loop playsinline preload="none"></video><figcaption><strong>Layered headset</strong><span>Parallax in a hero: the parts of a product pull apart as the page scrolls.</span></figcaption></figure>
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-2.mp4" poster="../../assets/images/projects/interactions/anim-2.jpg" width="960" height="540" aria-label="An Airpods hero where the headline stays put while the product images move in front of it" autoplay muted loop playsinline preload="none"></video><figcaption><strong>Airpods hero</strong><span>Parallax on a product page, so headline and product sit at different depths.</span></figcaption></figure>
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-3.mp4" poster="../../assets/images/projects/interactions/anim-3.jpg" width="960" height="540" aria-label="A hiking landing page where illustrated hills slide at different speeds" autoplay muted loop playsinline preload="none"></video><figcaption><strong>Hiking landing page</strong><span>Parallax for storytelling: layered landscapes give a long page a sense of place.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-1.mp4" poster="../../assets/images/projects/interactions/anim-1.jpg" width="960" height="540" aria-label="A headset pulled apart into layers as the page scrolls" muted loop playsinline preload="none"></video><figcaption><strong>Layered headset</strong><span>Parallax in a hero: the parts of a product pull apart as the page scrolls.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-2.mp4" poster="../../assets/images/projects/interactions/anim-2.jpg" width="960" height="540" aria-label="An Airpods hero where the headline stays put while the product images move in front of it" muted loop playsinline preload="none"></video><figcaption><strong>Airpods hero</strong><span>Parallax on a product page, so headline and product sit at different depths.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-3.mp4" poster="../../assets/images/projects/interactions/anim-3.jpg" width="960" height="540" aria-label="A hiking landing page where illustrated hills slide at different speeds" muted loop playsinline preload="none"></video><figcaption><strong>Hiking landing page</strong><span>Parallax for storytelling: layered landscapes give a long page a sense of place.</span></figcaption></figure>
         </div>
 
         <!-- 05 BUTTONS -->
@@ -145,9 +199,9 @@
         <p>Button micro-interactions give immediate visual feedback on hover, press or a change of state. These subtle motions make an interface feel intuitive and responsive, and turn a simple click into a satisfying moment.</p>
         <ul class="chips"><li>Responsive motion</li><li>Functional delight</li><li>Action confirmation</li><li>Tactile feedback</li></ul>
         <div class="clips">
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-4.mp4" poster="../../assets/images/projects/interactions/anim-4.jpg" width="960" height="540" aria-label="A space themed page where the planet drifts and a View more button reacts" autoplay muted loop playsinline preload="none"></video><figcaption><strong>View more</strong><span>A glowing call to action over a moving planet, with feedback on hover and press.</span></figcaption></figure>
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-5.mp4" poster="../../assets/images/projects/interactions/anim-5.jpg" width="960" height="540" aria-label="A sneaker page where arrows switch between shoes with a large word behind them" autoplay muted loop playsinline preload="none"></video><figcaption><strong>Shoe carousel arrows</strong><span>Arrow buttons that switch the product, with feedback as you press.</span></figcaption></figure>
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-6.mp4" poster="../../assets/images/projects/interactions/anim-6.jpg" width="960" height="540" aria-label="A can of juice that changes flavour and background colour behind a large JUICY word" autoplay muted loop playsinline preload="none"></video><figcaption><strong>Flavour switcher</strong><span>A control that changes the product and the colour of the whole page.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-4.mp4" poster="../../assets/images/projects/interactions/anim-4.jpg" width="960" height="540" aria-label="A space themed page where the planet drifts and a View more button reacts" muted loop playsinline preload="none"></video><figcaption><strong>View more</strong><span>A glowing call to action over a moving planet, with feedback on hover and press.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-5.mp4" poster="../../assets/images/projects/interactions/anim-5.jpg" width="960" height="540" aria-label="A sneaker page where arrows switch between shoes with a large word behind them" muted loop playsinline preload="none"></video><figcaption><strong>Shoe carousel arrows</strong><span>Arrow buttons that switch the product, with feedback as you press.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-6.mp4" poster="../../assets/images/projects/interactions/anim-6.jpg" width="960" height="540" aria-label="A can of juice that changes flavour and background colour behind a large JUICY word" muted loop playsinline preload="none"></video><figcaption><strong>Flavour switcher</strong><span>A control that changes the product and the colour of the whole page.</span></figcaption></figure>
         </div>
 
         <!-- 06 TRANSITIONS -->
@@ -157,9 +211,9 @@
         <p>Screen transitions animate the move between pages, states or views, helping people keep context and navigate fluidly. Thoughtful transitions reduce cognitive load, give continuity and add polish.</p>
         <ul class="chips"><li>Continuity</li><li>Navigation flow</li><li>Context shift</li><li>Smooth motion</li></ul>
         <div class="clips">
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-7.mp4" poster="../../assets/images/projects/interactions/anim-7.jpg" width="960" height="540" aria-label="An isometric grid where a green cube moves from tile to tile" autoplay muted loop playsinline preload="none"></video><figcaption><strong>Isometric cube</strong><span>A transition that carries the eye from one tile to the next.</span></figcaption></figure>
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-8.mp4" poster="../../assets/images/projects/interactions/anim-8.jpg" width="960" height="540" aria-label="A green sneaker panel sliding between two other colour panels" autoplay muted loop playsinline preload="none"></video><figcaption><strong>Panel slide</strong><span>A screen transition where the next product slides in over the last.</span></figcaption></figure>
-          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-9.mp4" poster="../../assets/images/projects/interactions/anim-9.jpg" width="960" height="540" aria-label="Three coloured sneaker panels reordering as the page changes" autoplay muted loop playsinline preload="none"></video><figcaption><strong>Panel reorder</strong><span>Panels that reorder to show a change of state without losing context.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-7.mp4" poster="../../assets/images/projects/interactions/anim-7.jpg" width="960" height="540" aria-label="An isometric grid where a green cube moves from tile to tile" muted loop playsinline preload="none"></video><figcaption><strong>Isometric cube</strong><span>A transition that carries the eye from one tile to the next.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-8.mp4" poster="../../assets/images/projects/interactions/anim-8.jpg" width="960" height="540" aria-label="A green sneaker panel sliding between two other colour panels" muted loop playsinline preload="none"></video><figcaption><strong>Panel slide</strong><span>A screen transition where the next product slides in over the last.</span></figcaption></figure>
+          <figure class="clip"><video class="gif" src="../../assets/images/projects/interactions/anim-9.mp4" poster="../../assets/images/projects/interactions/anim-9.jpg" width="960" height="540" aria-label="Three coloured sneaker panels reordering as the page changes" muted loop playsinline preload="none"></video><figcaption><strong>Panel reorder</strong><span>Panels that reorder to show a change of state without losing context.</span></figcaption></figure>
         </div>
 
         <!-- 07 LEARNINGS -->
@@ -177,7 +231,7 @@
           <div class="story__head"><p class="eyebrow">08 &middot; Thank you</p><h2 id="reel-h">That is the whole collection</h2><p class="story__sub">Small motions, one system.</p></div>
         </section>
         <section class="thanks" data-thanks aria-label="Thank you. Design exploration by Srijan">
-          <video class="gif" src="../../assets/images/projects/interactions/reel.mp4" poster="../../assets/images/projects/interactions/reel-poster.jpg" width="1280" height="720" aria-hidden="true" autoplay muted loop playsinline preload="none"></video>
+          <video class="gif" src="../../assets/images/projects/interactions/reel.mp4" poster="../../assets/images/projects/interactions/reel-poster.jpg" width="1280" height="720" aria-hidden="true" muted loop playsinline preload="none"></video>
           <div class="thanks__text">
             <p class="thanks__title"><span class="thanks__word" aria-hidden="true"><span class="thanks__ch" style="--i:0">T</span><span class="thanks__ch" style="--i:1">h</span><span class="thanks__ch" style="--i:2">a</span><span class="thanks__ch" style="--i:3">n</span><span class="thanks__ch" style="--i:4">k</span></span><span class="thanks__word" aria-hidden="true"><span class="thanks__ch" style="--i:5">y</span><span class="thanks__ch" style="--i:6">o</span><span class="thanks__ch" style="--i:7">u</span></span></p>
             <p class="thanks__by">Design exploration by Srijan</p>
@@ -206,7 +260,7 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <a class="footer__name" href="../../index.html">
-          <img class="footer__avatar" src="../../assets/images/profile/srijan-portrait-cutout.png" alt="" width="31" height="31" loading="lazy">
+          <img class="footer__avatar" src="../../assets/images/profile/srijan-portrait-cutout.webp" alt="" width="31" height="31" loading="lazy">
           Srijan
         </a>
         <p class="footer__tagline">A product designer making products simple to use and worth coming back to.</p>

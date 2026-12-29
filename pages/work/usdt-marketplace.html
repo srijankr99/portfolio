@@ -29,7 +29,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../../assets/css/main.css">
+  <!-- Styles are linked one by one so they download together (order: assets/css/main.css). -->
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components/nav.css">
+  <link rel="stylesheet" href="../../assets/css/components/button.css">
+  <link rel="stylesheet" href="../../assets/css/components/portrait-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/project-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/id-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/intro.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-motion.css">
+  <link rel="stylesheet" href="../../assets/css/components/stats.css">
+  <link rel="stylesheet" href="../../assets/css/components/tabs.css">
+  <link rel="stylesheet" href="../../assets/css/components/rows.css">
+  <link rel="stylesheet" href="../../assets/css/components/tool-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/about.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-study.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-story.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-usdt.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-upsc.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-rootx.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-explore.css">
+  <link rel="stylesheet" href="../../assets/css/components/stage.css">
+  <link rel="stylesheet" href="../../assets/css/components/timeline.css">
+  <link rel="stylesheet" href="../../assets/css/components/flow.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-index.css">
+  <link rel="stylesheet" href="../../assets/css/components/contact.css">
+  <link rel="stylesheet" href="../../assets/css/components/craft.css">
+  <link rel="stylesheet" href="../../assets/css/components/playground.css">
+  <link rel="stylesheet" href="../../assets/css/components/footer.css">
+  <link rel="stylesheet" href="../../assets/css/components/reveal.css">
+  <link rel="modulepreload" href="../../assets/js/main.js">
+  <link rel="modulepreload" href="../../assets/js/modules/theme.js">
+  <link rel="modulepreload" href="../../assets/js/modules/image-fallback.js">
+  <link rel="modulepreload" href="../../assets/js/modules/nav.js">
+  <link rel="modulepreload" href="../../assets/js/modules/reveal.js">
+  <link rel="modulepreload" href="../../assets/js/modules/id-card.js">
+  <link rel="modulepreload" href="../../assets/js/modules/card-play.js">
+  <link rel="modulepreload" href="../../assets/js/modules/intro.js">
+  <link rel="modulepreload" href="../../assets/js/modules/tabs.js">
+  <link rel="modulepreload" href="../../assets/js/modules/sound.js">
+  <link rel="modulepreload" href="../../assets/js/modules/folder-sound.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-index.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-motion.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-video.js">
+  <link rel="modulepreload" href="../../assets/js/modules/anim-loop.js">
+  <link rel="modulepreload" href="../../assets/js/modules/scroll-scenes.js">
+  <link rel="modulepreload" href="../../assets/js/modules/stage-tone.js">
+  <link rel="modulepreload" href="../../assets/js/modules/flow-viewer.js">
+  <link rel="modulepreload" href="../../assets/js/modules/copy.js">
+  <link rel="modulepreload" href="../../assets/js/modules/accordion.js">
+  <link rel="modulepreload" href="../../assets/js/modules/craft.js">
+  <link rel="modulepreload" href="../../assets/js/modules/playground.js">
+  <link rel="modulepreload" href="../../assets/js/modules/contact-form.js">
+  <link rel="modulepreload" href="../../assets/js/modules/synth.js">
   <script type="module" src="../../assets/js/main.js"></script>
 </head>
 <body style="--color-accent: var(--color-usdt); --color-accent-ink: var(--color-usdt-ink)">
@@ -90,7 +144,7 @@
         <p class="case-hero__lede">A brand-first website redesign for a USDT to INR on and off ramp, shipped before its Web3 event sponsor wall went up. Alongside the site we built a new mark and a brand system.</p>
         <!-- Cover: looping muted video. case-video.js pauses it off screen and under reduced motion. -->
         <figure class="case-cover">
-          <video class="gif" src="../../assets/images/projects/usdt-marketplace/hero.mp4" poster="../../assets/images/projects/usdt-marketplace/hero-poster.jpg" width="1280" height="802" aria-label="The new USDT Marketplace homepage: a light page with a pastel sky gradient, floating mint coins, a headline and a live USDT to INR calculator" autoplay muted loop playsinline preload="metadata"></video>
+          <video class="gif" src="../../assets/images/projects/usdt-marketplace/hero.mp4" poster="../../assets/images/projects/usdt-marketplace/hero-poster.jpg" width="1280" height="802" aria-label="The new USDT Marketplace homepage: a light page with a pastel sky gradient, floating mint coins, a headline and a live USDT to INR calculator" muted loop playsinline preload="none"></video>
         </figure>
       </header>
 
@@ -138,7 +192,7 @@
           <div class="tile"><span class="tile__value">1</span><span class="tile__label">generic subhead that began "Whether you're a crypto enthusiast, freelancer, or business owner..."</span></div>
         </div>
         <figure class="stage stage--sm">
-          <img src="../../assets/images/projects/usdt-marketplace/old-site-full.png" alt="The old USDT Marketplace site shown top to bottom in two columns: a black page with neon green accents, a calculator, a feature grid, an FAQ and a footer" width="640" height="485" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/old-site-full.webp" alt="The old USDT Marketplace site shown top to bottom in two columns: a black page with neon green accents, a calculator, a feature grid, an FAQ and a footer" width="640" height="485" loading="lazy" decoding="async">
           <figcaption>The old site, top to bottom. Its length is part of the problem.</figcaption>
         </figure>
         <blockquote class="pullquote"><p>Not loud. Unanchored.</p></blockquote>
@@ -173,11 +227,11 @@
         </figure>
         <p>The new mark is a T with a central star, built from intersections where several paths converge. The T stands for Tether and USDT. The star is the hub where AI, crypto and payments meet. Every angle locks to a grid, because geometric precision reads as stability.</p>
         <figure class="stage">
-          <img src="../../assets/images/projects/usdt-marketplace/symbol-mark.jpg" alt="The new mark across a night billboard, the logo lockup on green, its construction grid, the colour palette and a lightbox" width="1400" height="933" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/symbol-mark.webp" alt="The new mark across a night billboard, the logo lockup on green, its construction grid, the colour palette and a lightbox" width="1400" height="933" loading="lazy" decoding="async">
           <figcaption>The mark in use, from billboard to lightbox.</figcaption>
         </figure>
         <figure class="stage">
-          <img src="../../assets/images/projects/usdt-marketplace/symbol-construction.jpg" alt="Construction diagram of the mark showing three axes meeting at the central star" width="1400" height="933" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/symbol-construction.webp" alt="Construction diagram of the mark showing three axes meeting at the central star" width="1400" height="933" loading="lazy" decoding="async">
           <figcaption>The three axis construction: AI, crypto and payments meeting at the central star.</figcaption>
         </figure>
         <figure class="stage">
@@ -197,7 +251,7 @@
           <div class="swatch" role="listitem" style="--swatch: var(--swatch-usdt-white)"><div class="swatch__chip"></div><span class="swatch__name">Block White</span><span class="swatch__hex">#FFFFFF</span><span class="swatch__role">Marketing page ground</span></div>
         </div>
         <figure class="stage">
-          <img src="../../assets/images/projects/usdt-marketplace/colors-palette.png" alt="The colour palette: Trust Mint, Money Green, Crypto Pine and Block White, with hex, RGB and CMYK values" width="1400" height="933" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/colors-palette.webp" alt="The colour palette: Trust Mint, Money Green, Crypto Pine and Block White, with hex, RGB and CMYK values" width="1400" height="933" loading="lazy" decoding="async">
           <figcaption>Each colour named on purpose.</figcaption>
         </figure>
         <figure class="stage">
@@ -208,7 +262,7 @@
         <p>The light palette also gives about 500ms of relief after dark exchange sites. It reads as a bank, not a casino.</p>
         <p class="tradeoff"><strong>Trade-off:</strong> going light breaks the category norm and risks looking less crypto. We chose bank over casino.</p>
         <figure class="stage stage--sm">
-          <img src="../../assets/images/projects/usdt-marketplace/colors-testimonials.png" alt="Testimonial cards on the homepage using the locked colour pairings" width="640" height="480" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/colors-testimonials.webp" alt="Testimonial cards on the homepage using the locked colour pairings" width="640" height="480" loading="lazy" decoding="async">
           <figcaption>Brand system, shipped: the testimonial cards are the locked pairings, live on the page.</figcaption>
         </figure>
 
@@ -218,15 +272,15 @@
         </section>
         <p>Clash Display sets the headings: slightly narrow proportions give swagger without being loud. General Sans carries body text, clean and legible. H3 headings and body text use 2% tighter tracking.</p>
         <figure class="stage">
-          <img src="../../assets/images/projects/usdt-marketplace/type-1.jpg" alt="Typeface 1, Clash Display, in Medium and SemiBold, on a Money Green card" width="1400" height="933" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/type-1.webp" alt="Typeface 1, Clash Display, in Medium and SemiBold, on a Money Green card" width="1400" height="933" loading="lazy" decoding="async">
           <figcaption>Typeface one: Clash Display for headings and subheadings.</figcaption>
         </figure>
         <figure class="stage">
-          <img src="../../assets/images/projects/usdt-marketplace/type-2.jpg" alt="Typeface 2, General Sans, in Medium and SemiBold, on a Trust Mint card" width="1400" height="933" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/type-2.webp" alt="Typeface 2, General Sans, in Medium and SemiBold, on a Trust Mint card" width="1400" height="933" loading="lazy" decoding="async">
           <figcaption>Typeface two: General Sans for body text.</figcaption>
         </figure>
         <figure class="stage">
-          <img src="../../assets/images/projects/usdt-marketplace/type-scale.jpg" alt="The type scale from H1 down to body text on one page" width="1400" height="933" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/type-scale.webp" alt="The type scale from H1 down to body text on one page" width="1400" height="933" loading="lazy" decoding="async">
           <figcaption>H1 to body, on one page.</figcaption>
         </figure>
         <figure class="typeq">
@@ -254,7 +308,7 @@
         </figure>
         <div class="why"><p class="why__label">Banks, not networks</p><p class="why__text">"Compatible with 100+ India's Leading Banks" replaces the payment network row.</p><p>Real banks, instead of UPI, VISA and RuPay, are the strongest trust signal for users who are wary of intermediaries.</p></div>
         <figure class="stage">
-          <img src="../../assets/images/projects/usdt-marketplace/site-mobile.png" alt="The mobile site: hero with calculator, how it works steps, FAQ, contact form, testimonials and footer" width="828" height="559" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/site-mobile.webp" alt="The mobile site: hero with calculator, how it works steps, FAQ, contact form, testimonials and footer" width="828" height="559" loading="lazy" decoding="async">
           <figcaption>Mobile first, because Indian crypto traffic skews mobile.</figcaption>
         </figure>
         <figure class="stage stage--sm">
@@ -266,7 +320,7 @@
           <figcaption>Eight questions in a 4 by 2 grid, right at the edge of working memory. This is Miller's Law: seven, plus or minus two.</figcaption>
         </figure>
         <figure class="stage stage--sm">
-          <img src="../../assets/images/projects/usdt-marketplace/contact-modal.png" alt="The contact modal headed Let's start the conversation, with three fields and a Trust Mint Send message button" width="640" height="480" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/contact-modal.webp" alt="The contact modal headed Let's start the conversation, with three fields and a Trust Mint Send message button" width="640" height="480" loading="lazy" decoding="async">
           <figcaption>"Let's start the conversation." Three fields, a Trust Mint Send message button and a headline that doesn't say Contact Us.</figcaption>
         </figure>
         <p class="tradeoff"><strong>Trade-off:</strong> Framer over a coded build. We gained speed and a CMS the team can edit, at the cost of some engineering control.</p>
@@ -277,7 +331,7 @@
         </section>
         <!-- looping muted video, see the cover -->
         <figure class="stage">
-          <video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-overview.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-overview-poster.jpg" width="1280" height="622" aria-label="A recording of the site's animations: the logomark reveal, the counter, the sticky button and the drifting coins" autoplay muted loop playsinline preload="metadata"></video>
+          <video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-overview.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-overview-poster.jpg" width="1280" height="622" aria-label="A recording of the site's animations: the logomark reveal, the counter, the sticky button and the drifting coins" muted loop playsinline preload="none"></video>
           <figcaption>Every animated element does semantic work.</figcaption>
         </figure>
         <ol class="rules">
@@ -295,10 +349,10 @@
         </div>
         <!-- The four banner loops: small MP4s, paused off screen -->
         <div class="gif-grid">
-          <figure><video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-1.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-1-poster.jpg" width="1280" height="720" aria-label="Animated banner call to action, loop 1 of 4: a globe icon on a shifting green and yellow gradient" autoplay muted loop playsinline preload="metadata"></video><figcaption>Banner loop 1</figcaption></figure>
-          <figure><video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-2.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-2-poster.jpg" width="1280" height="720" aria-label="Animated banner call to action, loop 2 of 4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Banner loop 2</figcaption></figure>
-          <figure><video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-3.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-3-poster.jpg" width="1280" height="720" aria-label="Animated banner call to action, loop 3 of 4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Banner loop 3</figcaption></figure>
-          <figure><video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-4.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-4-poster.jpg" width="1280" height="720" aria-label="Animated banner call to action, loop 4 of 4" autoplay muted loop playsinline preload="metadata"></video><figcaption>Banner loop 4</figcaption></figure>
+          <figure><video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-1.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-1-poster.jpg" width="1280" height="720" aria-label="Animated banner call to action, loop 1 of 4: a globe icon on a shifting green and yellow gradient" muted loop playsinline preload="none"></video><figcaption>Banner loop 1</figcaption></figure>
+          <figure><video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-2.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-2-poster.jpg" width="1280" height="720" aria-label="Animated banner call to action, loop 2 of 4" muted loop playsinline preload="none"></video><figcaption>Banner loop 2</figcaption></figure>
+          <figure><video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-3.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-3-poster.jpg" width="1280" height="720" aria-label="Animated banner call to action, loop 3 of 4" muted loop playsinline preload="none"></video><figcaption>Banner loop 3</figcaption></figure>
+          <figure><video class="gif" src="../../assets/images/projects/usdt-marketplace/motion-4.mp4" poster="../../assets/images/projects/usdt-marketplace/motion-4-poster.jpg" width="1280" height="720" aria-label="Animated banner call to action, loop 4 of 4" muted loop playsinline preload="none"></video><figcaption>Banner loop 4</figcaption></figure>
         </div>
 
         <!-- 09 PRINCIPLES -->
@@ -339,7 +393,7 @@
         </section>
         <!-- before-after-site.png has a dark frame and two unequal screenshots, so it is shown as a stage, not as a slider -->
         <figure class="stage">
-          <img src="../../assets/images/projects/usdt-marketplace/before-after-site.png" alt="The old dark site on the left and the new light site on the right" width="828" height="527" loading="lazy" decoding="async">
+          <img src="../../assets/images/projects/usdt-marketplace/before-after-site.webp" alt="The old dark site on the left and the new light site on the right" width="828" height="527" loading="lazy" decoding="async">
           <figcaption>Old site on the left, new on the right.</figcaption>
         </figure>
         <table class="diff">
@@ -393,7 +447,7 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <a class="footer__name" href="../../index.html">
-          <img class="footer__avatar" src="../../assets/images/profile/srijan-portrait-cutout.png" alt="" width="31" height="31" loading="lazy">
+          <img class="footer__avatar" src="../../assets/images/profile/srijan-portrait-cutout.webp" alt="" width="31" height="31" loading="lazy">
           Srijan
         </a>
         <p class="footer__tagline">A product designer making products simple to use and worth coming back to.</p>

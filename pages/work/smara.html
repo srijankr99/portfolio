@@ -29,7 +29,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../../assets/css/main.css">
+  <!-- Styles are linked one by one so they download together (order: assets/css/main.css). -->
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components/nav.css">
+  <link rel="stylesheet" href="../../assets/css/components/button.css">
+  <link rel="stylesheet" href="../../assets/css/components/portrait-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/project-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/id-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/intro.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-motion.css">
+  <link rel="stylesheet" href="../../assets/css/components/stats.css">
+  <link rel="stylesheet" href="../../assets/css/components/tabs.css">
+  <link rel="stylesheet" href="../../assets/css/components/rows.css">
+  <link rel="stylesheet" href="../../assets/css/components/tool-card.css">
+  <link rel="stylesheet" href="../../assets/css/components/about.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-study.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-story.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-usdt.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-upsc.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-rootx.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-explore.css">
+  <link rel="stylesheet" href="../../assets/css/components/stage.css">
+  <link rel="stylesheet" href="../../assets/css/components/timeline.css">
+  <link rel="stylesheet" href="../../assets/css/components/flow.css">
+  <link rel="stylesheet" href="../../assets/css/components/case-index.css">
+  <link rel="stylesheet" href="../../assets/css/components/contact.css">
+  <link rel="stylesheet" href="../../assets/css/components/craft.css">
+  <link rel="stylesheet" href="../../assets/css/components/playground.css">
+  <link rel="stylesheet" href="../../assets/css/components/footer.css">
+  <link rel="stylesheet" href="../../assets/css/components/reveal.css">
+  <link rel="modulepreload" href="../../assets/js/main.js">
+  <link rel="modulepreload" href="../../assets/js/modules/theme.js">
+  <link rel="modulepreload" href="../../assets/js/modules/image-fallback.js">
+  <link rel="modulepreload" href="../../assets/js/modules/nav.js">
+  <link rel="modulepreload" href="../../assets/js/modules/reveal.js">
+  <link rel="modulepreload" href="../../assets/js/modules/id-card.js">
+  <link rel="modulepreload" href="../../assets/js/modules/card-play.js">
+  <link rel="modulepreload" href="../../assets/js/modules/intro.js">
+  <link rel="modulepreload" href="../../assets/js/modules/tabs.js">
+  <link rel="modulepreload" href="../../assets/js/modules/sound.js">
+  <link rel="modulepreload" href="../../assets/js/modules/folder-sound.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-index.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-motion.js">
+  <link rel="modulepreload" href="../../assets/js/modules/case-video.js">
+  <link rel="modulepreload" href="../../assets/js/modules/anim-loop.js">
+  <link rel="modulepreload" href="../../assets/js/modules/scroll-scenes.js">
+  <link rel="modulepreload" href="../../assets/js/modules/stage-tone.js">
+  <link rel="modulepreload" href="../../assets/js/modules/flow-viewer.js">
+  <link rel="modulepreload" href="../../assets/js/modules/copy.js">
+  <link rel="modulepreload" href="../../assets/js/modules/accordion.js">
+  <link rel="modulepreload" href="../../assets/js/modules/craft.js">
+  <link rel="modulepreload" href="../../assets/js/modules/playground.js">
+  <link rel="modulepreload" href="../../assets/js/modules/contact-form.js">
+  <link rel="modulepreload" href="../../assets/js/modules/synth.js">
   <script type="module" src="../../assets/js/main.js"></script>
 </head>
 <body style="--color-accent: var(--color-smara); --color-accent-ink: var(--color-smara-ink)">
@@ -87,7 +141,7 @@
         <p class="case-hero__lede">Branding an Indian heritage luxury house, with method over motif. A seal-based identity for handcrafted objects, governed in a 53-page brand book.</p>
         <!-- Cover: a camera tour across the applications. case-video.js pauses it off screen and under reduced motion. -->
         <figure class="case-cover">
-          <video class="gif" src="../../assets/images/projects/smara/hero.mp4" poster="../../assets/images/projects/smara/hero-poster.jpg" width="1280" height="960" aria-label="A camera tour across the Smara applications: a wax seal and clay tablet, a perfume box, social posts, stamps and a profile" autoplay muted loop playsinline preload="metadata"></video>
+          <video class="gif" src="../../assets/images/projects/smara/hero.mp4" poster="../../assets/images/projects/smara/hero-poster.jpg" width="1280" height="960" aria-label="A camera tour across the Smara applications: a wax seal and clay tablet, a perfume box, social posts, stamps and a profile" muted loop playsinline preload="none"></video>
         </figure>
       </header>
 
@@ -132,7 +186,7 @@
         <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/12-primary-logo.jpg" alt="The primary Smara logo: a parrot with a crescent, the Smara wordmark and the word Atelier, on maroon" width="1400" height="788" loading="lazy" decoding="async"><figcaption>The primary mark, built to feel historic yet restrained, and ornamental yet disciplined.</figcaption></figure>
         <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/13-logo-light-dark.jpg" alt="The emblem, symbol and wordmark shown on a light ground and on a dark ground" width="1372" height="760" loading="lazy" decoding="async"><figcaption>Emblem, symbol and wordmark, on light and dark grounds.</figcaption></figure>
         <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/14-dark-background.jpg" alt="The logo system shown on a dark maroon ground: symbol, emblem and wordmark in gold" width="1372" height="760" loading="lazy" decoding="async"><figcaption>The same system on dark.</figcaption></figure>
-        <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/17-seals.jpg" alt="Round and scalloped seal variations with the line Rare by Intention, Crafted to be Remembered" width="1372" height="760" loading="lazy" decoding="async"><figcaption>The seal in its round and scalloped forms.</figcaption></figure>
+        <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/17-seals.webp" alt="Round and scalloped seal variations with the line Rare by Intention, Crafted to be Remembered" width="1372" height="760" loading="lazy" decoding="async"><figcaption>The seal in its round and scalloped forms.</figcaption></figure>
 
         <!-- 04 COLOUR -->
         <section class="story-section" id="colour" aria-labelledby="colour-h">
@@ -158,17 +212,17 @@
           <div class="story__head"><p class="eyebrow">06 &middot; Elements</p><h2 id="elements-h">Patterns and stamps</h2><p class="story__sub">A library drawn from the same birds and florals.</p></div>
         </section>
         <figure class="stage stage--bare stage--quad"><img src="../../assets/images/projects/smara/27-pattern-1.jpg" alt="Repeat pattern of birds and flowers in deep maroon" width="312" height="472" loading="lazy" decoding="async"><img src="../../assets/images/projects/smara/27-pattern-2.jpg" alt="Repeat pattern of parrots and small sprigs on cream" width="312" height="472" loading="lazy" decoding="async"><img src="../../assets/images/projects/smara/27-pattern-3.jpg" alt="Repeat pattern of maroon birds and marigolds on gold" width="312" height="472" loading="lazy" decoding="async"><img src="../../assets/images/projects/smara/27-pattern-4.jpg" alt="Repeat pattern of pink lotus flowers on cream" width="312" height="472" loading="lazy" decoding="async"><figcaption>Four patterns, one language.</figcaption></figure>
-        <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/29-stamps.jpg" alt="Postage stamp frames containing the parrot and floral motifs on maroon and cream" width="1400" height="788" loading="lazy" decoding="async"><figcaption>Stamp frames for packaging and stationery.</figcaption></figure>
+        <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/29-stamps.webp" alt="Postage stamp frames containing the parrot and floral motifs on maroon and cream" width="1400" height="788" loading="lazy" decoding="async"><figcaption>Stamp frames for packaging and stationery.</figcaption></figure>
 
         <!-- 07 APPLICATIONS -->
         <section class="story-section" id="applications" aria-labelledby="applications-h">
           <div class="story__head"><p class="eyebrow">07 &middot; Applications</p><h2 id="applications-h">On real product</h2><p class="story__sub">Packaging, wax seals, pouch, stationery and social.</p></div>
         </section>
-        <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/28-seal-applications.jpg" alt="The seal applied to maroon and gold packaging labels" width="1400" height="788" loading="lazy" decoding="async"><figcaption>The seal on labels.</figcaption></figure>
+        <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/28-seal-applications.webp" alt="The seal applied to maroon and gold packaging labels" width="1400" height="788" loading="lazy" decoding="async"><figcaption>The seal on labels.</figcaption></figure>
         <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/31-packaging-box.jpg" alt="A perfume box with a stamped edge and the Smara parrot, beside the introduction to applications" width="1400" height="788" loading="lazy" decoding="async"><figcaption>A perfume box with a stamped edge.</figcaption></figure>
-        <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/32-social-posts.jpg" alt="Four social posts on a maroon ground showing the seal, a gold coin and a stamp frame" width="1324" height="676" loading="lazy" decoding="async"><figcaption>Social posts built from the same seal and stamps.</figcaption></figure>
+        <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/32-social-posts.webp" alt="Four social posts on a maroon ground showing the seal, a gold coin and a stamp frame" width="1324" height="676" loading="lazy" decoding="async"><figcaption>Social posts built from the same seal and stamps.</figcaption></figure>
         <figure class="stage stage--bare stage--pair"><figure><img src="../../assets/images/projects/smara/33a-letterhead.jpg" alt="A Smara letterhead on a cream ground" width="650" height="676" loading="lazy" decoding="async"><figcaption>Stationery.</figcaption></figure><figure><img src="../../assets/images/projects/smara/33b-coin.jpg" alt="A gold coin embossed with the Smara seal" width="650" height="676" loading="lazy" decoding="async"><figcaption>A minted seal.</figcaption></figure></figure>
-        <figure class="stage stage--bare stage--pair"><figure><img src="../../assets/images/projects/smara/34a-social.jpg" alt="The Smara social profile with its seal and posts" width="650" height="676" loading="lazy" decoding="async"><figcaption>Social presence.</figcaption></figure><figure><img src="../../assets/images/projects/smara/34b-wax.jpg" alt="A close view of red lids reading Crafted to be Remembered" width="650" height="676" loading="lazy" decoding="async"><figcaption>The seal in wax.</figcaption></figure></figure>
+        <figure class="stage stage--bare stage--pair"><figure><img src="../../assets/images/projects/smara/34a-social.jpg" alt="The Smara social profile with its seal and posts" width="650" height="676" loading="lazy" decoding="async"><figcaption>Social presence.</figcaption></figure><figure><img src="../../assets/images/projects/smara/34b-wax.webp" alt="A close view of red lids reading Crafted to be Remembered" width="650" height="676" loading="lazy" decoding="async"><figcaption>The seal in wax.</figcaption></figure></figure>
         <figure class="stage stage--bare stage--pair"><figure><img src="../../assets/images/projects/smara/35a-pouch.jpg" alt="A cotton drawstring pouch embroidered with the Smara parrot" width="650" height="676" loading="lazy" decoding="async"><figcaption>The pouch.</figcaption></figure><figure><img src="../../assets/images/projects/smara/35b-seal.jpg" alt="The Smara seal in gold on maroon" width="650" height="676" loading="lazy" decoding="async"><figcaption>The Atelier seal in gold.</figcaption></figure></figure>
         <figure class="stage stage--bare"><img src="../../assets/images/projects/smara/36-bottle.jpg" alt="A glass bottle with the Smara label beside the line Crafted to be Remembered" width="1400" height="788" loading="lazy" decoding="async"><figcaption>Crafted to be Remembered.</figcaption></figure>
 
@@ -218,7 +272,7 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <a class="footer__name" href="../../index.html">
-          <img class="footer__avatar" src="../../assets/images/profile/srijan-portrait-cutout.png" alt="" width="31" height="31" loading="lazy">
+          <img class="footer__avatar" src="../../assets/images/profile/srijan-portrait-cutout.webp" alt="" width="31" height="31" loading="lazy">
           Srijan
         </a>
         <p class="footer__tagline">A product designer making products simple to use and worth coming back to.</p>

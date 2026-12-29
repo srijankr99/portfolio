@@ -1,3 +1,5 @@
+/* The list and order of the site's stylesheets. Pages link each file directly (faster than @import), so a
+   new stylesheet goes here AND in every page's <head>. */
 /* main.css: the only stylesheet pages link to. Order matters. See DESIGN-SYSTEM.md. */
 @import url("tokens.css");
 @import url("base.css");

@@ -110,3 +110,8 @@ html::before {
       linear-gradient(var(--frame-line), var(--frame-line)) calc(50% + var(--half)) 0 / 1px 100% no-repeat;
   }
 }
+
+/* Touch screens: small stand-alone text links get a taller area to tap. */
+@media (pointer: coarse) {
+  .eco__link, dd > a, .chapter--close > a, .footer__name { display: inline-block; padding-block: 0.5rem; }
+}
