@@ -6,7 +6,7 @@ Template to follow: `pages/work/updeed.html` (side index, progress bar, stage fi
 
 ## Rules
 - No em dashes or en dashes anywhere. The source copy uses them, so rewrite.
-- Relative paths only (GitHub Pages lives under /test-portfolio/).
+- Relative paths only (GitHub Pages lives under /portfolio/).
 - Real content only. Anything inferred and not in the article gets `<!-- OWNER: confirm -->`.
 - Credit Yuvraj Singh as co-designer (the article says "Design, brand, and website: Srijan & Yuvraj Singh").
 - All motion respects `prefers-reduced-motion`.

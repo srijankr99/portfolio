@@ -22,7 +22,7 @@
 .vision__base { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 10; }
 .vision__hint { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: var(--color-ink); pointer-events: none; }
 .vision__hint { bottom: 1.1rem; font-size: var(--text-caption); letter-spacing: 0.14em; text-transform: uppercase; opacity: calc(1 - var(--p) * 14); color: var(--color-text-muted); }
-@media (prefers-reduced-motion: reduce) { .vision { height: auto; --q: 0.55; --f: 1; } .vision__pin { position: relative; top: 0; height: min(34rem, 80svh); } .vision__hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vision { height: auto; --q: 0.2; --f: 1; } .vision__pin { position: relative; top: 0; height: min(34rem, 80svh); } .vision__hint { display: none; } }
 
 /* ---- looping CSS animations (cards on the Experiments wall, and covers) ---- */
 .loop-anim { position: relative; isolation: isolate; overflow: hidden; width: 100%; height: 100%; background: #07090b; container-type: size; }
@@ -62,10 +62,14 @@
 
 /* ---- thank you panel ---- */
 .thanks { position: relative; grid-column: full; width: 100%; max-width: var(--stage-max); justify-self: center; aspect-ratio: 16 / 9; max-height: 80svh; min-height: 18rem; overflow: hidden; border-radius: var(--radius-xl); background: #10191f; color: #fff; isolation: isolate; container-type: inline-size; }
-.thanks > video, .thanks > video.gif { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; z-index: -2; border-radius: 0; }
+.thanks .vid { position: static; }   /* case-video.js wraps the video; it must still fill the panel */
+.thanks .vid__play { z-index: 1; }
+.thanks video, .thanks video.gif { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; z-index: -2; border-radius: 0; }
 .thanks::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.1) 55%, rgb(0 0 0 / 0.35)); }
 .thanks__text { position: absolute; inset: 0; display: grid; place-content: center; gap: var(--space-3); text-align: center; padding: var(--space-5); transform: translateY(-8%); }
 .thanks__title { margin: 0; font-family: "Inter", system-ui, sans-serif; font-weight: 800; font-size: clamp(2.2rem, 9cqw, 5.5rem); letter-spacing: 0.05em; line-height: 1; text-transform: uppercase; text-shadow: 0 2px 28px rgb(0 0 0 / 0.35); display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.4em; }
+.thanks .thanks__title { color: #fff; }   /* beat the muted story paragraph colour: this text sits on a photo */
+.thanks .thanks__by { color: rgb(255 255 255 / 0.88); }
 .thanks__word { display: inline-flex; }
 .thanks__ch { display: inline-block; }
 .thanks__by { margin: 0; font-size: clamp(0.7rem, 1.6cqw, 1rem); letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; color: rgb(255 255 255 / 0.88); }

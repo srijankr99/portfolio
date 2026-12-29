@@ -1,4 +1,4 @@
-# CONTEXT: Test Portfolio
+# CONTEXT: Portfolio
 
 Living project memory. Every session (main/planning, Sonnet/build, Haiku/research) reads this first and appends to the **Log** at the bottom after finishing work.
 
@@ -36,7 +36,7 @@ structure the real portfolio will use long-term.
 
 ## Folder structure
 ```
-test portfolio/
+portfolio/
 ├── CONTEXT.md              ← this file (project memory)
 ├── README.md               ← how to run, how the project is organised
 ├── .gitignore
@@ -126,9 +126,9 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-17: ID card scaled to always fit inside the first screen (id-card.js fit), slower 3s drop with soft bounces, red photo background, looping diagonal shine, new 3-column footer (brand, Links, Contact plus icons), synthesized hover/click/ID card sounds with a nav mute button (modules/sound.js).
 
 ## Publishing (main chat, 2026-12-17)
-- Repo: https://github.com/srijankr99/test-portfolio (public, branch `main`)
-- Live (GitHub Pages, deploys from `main` root on every push): https://srijankr99.github.io/test-portfolio/
-- `.nojekyll` at the root makes Pages serve files as-is. Keep all asset paths relative so the `/test-portfolio/` subpath works.
+- Repo: https://github.com/srijankr99/portfolio (public, branch `main`)
+- Live (GitHub Pages, deploys from `main` root on every push): https://srijankr99.github.io/portfolio/
+- `.nojekyll` at the root makes Pages serve files as-is. Keep all asset paths relative so the `/portfolio/` subpath works.
 - Commits use the GitHub no-reply email so the owner's personal email stays private.
 - To ship a change: `git add -A`, `git commit -m "..."`, `git push`. Pages updates in about a minute.
 - Later: move hosting to Vercel or Cloudflare Pages (both can import this repo directly; no build step needed).
@@ -159,7 +159,7 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 
 - 2026-12-18: Nav page-to-page animation fixed: the nav is held still (own view-transition group) and only the dot glides; before, the whole link text morphed. Contact page redesigned (no longer like the reference): two columns, big 'Let's talk.' heading, email as large click-to-copy type, hairline link rows (LinkedIn, Behance, Medium, Dribbble), sticky note form on the right. Email and links are read from the About page markup by the generator.
 
-- 2026-12-18: ID card reworked: name shown once (bottom), pen-tool curve mark replaces the abstract logo, top role line replaced by skills (UX research, UI design, Design systems), ID number replaced by Focus (AI, SaaS), side punch-hole cut-outs removed, barcode replaced by a real QR code (inline SVG, version 3, level M) that encodes https://srijankr99.github.io/test-portfolio/. If the site moves to a custom domain the QR must be regenerated.
+- 2026-12-18: ID card reworked: name shown once (bottom), pen-tool curve mark replaces the abstract logo, top role line replaced by skills (UX research, UI design, Design systems), ID number replaced by Focus (AI, SaaS), side punch-hole cut-outs removed, barcode replaced by a real QR code (inline SVG, version 3, level M) that encodes https://srijankr99.github.io/portfolio/. If the site moves to a custom domain the QR must be regenerated.
 
 - 2026-12-18: ID card again: pen-tool mark and QR section removed (owner will supply a logo), so the data row (Role, Location, Projects 15+) is the last section. Punch holes are back as true cut-outs: each section paints its own card colour and masks half circles out of its top and bottom corners, so the page shows through. Photo made taller (1:1.3) to keep the card level with the About text.
 
@@ -286,3 +286,4 @@ Owner asked for: real content only, 2 case studies (UPDEED, UPSC.PRO), colour wi
 - 2026-12-27: Phones: the nav is one row with a menu button (modules/nav.js), and the Playground folders lie flat in a stack, standing up when tapped.
 - 2026-12-27: Nav from 640 to 1279px: name left, links centred, tools at the right edge.
 - 2026-12-27: The hanging card (Home, About) can be grabbed: pull, swing, bounce (modules/card-play.js). Replaces the hover swing; its sound now plays on release.
+- 2026-12-29: Launch pass: repository renamed to portfolio; favicon, link preview image and 404 page added; fixed the closing Thank you panel and the Vision Pro overlap with reduced motion.

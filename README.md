@@ -1,4 +1,4 @@
-# Test Portfolio
+# Srijan's Portfolio
 
 A simple, hand-coded UX/product designer portfolio. Plain HTML, CSS and JavaScript: nothing to install or build.
 
