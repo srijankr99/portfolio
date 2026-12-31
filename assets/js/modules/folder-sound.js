@@ -1,7 +1,7 @@
 // folder-sound.js: the Playground shelf. A folder opening is a file set down and a page turning; closing is a softer
 // set-down; the photo sliding up on hover is a quick page. Real recordings from Kenney's "RPG Audio" pack (CC0, see
 // assets/audio/License.txt). playground.js is left alone: this only watches the folders. The speaker button mutes it.
-import { getAudio } from './sound.js?v=3';
+import { getAudio } from './sound.js?v=4';
 
 const FILES = ['bookFlip1', 'bookFlip2', 'bookFlip3', 'bookPlace1', 'bookPlace2'];
 const WEIGHT = [0.94, 1.08, 0.9, 1.05, 0.97, 1.11];   // playback speed per folder, so they do not all sound the same

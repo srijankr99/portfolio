@@ -14,8 +14,8 @@
 // Sound: browsers block it until a click, so the cursor's tag says "Click for sound"; that click joins the sound in where
 // the animation is. The speaker button in the nav mutes it. Skip, a later click, the wheel or a key ends the opening.
 
-import * as s from './synth.js?v=3';
-import { open } from './synth.js?v=3';
+import * as s from './synth.js?v=4';
+import { open } from './synth.js?v=4';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const STRAP = 152;      // distance from the top of the screen to the top of the card at scale 1 (px)
@@ -106,6 +106,7 @@ export function initIntro() {
   // ---------- geometry ----------
   let S = 1, cw = 0, ch = 0, left0 = 0, top0 = 0, pullBy = 0, gripAt = 0.93;
   let draws = true, presses = true, end = 6.7;
+  let pan = 0;                       // phones: how far the page glides down to bring the headline and button on screen
 
   function measureUp() {
     const W = card.offsetWidth;
@@ -117,9 +118,13 @@ export function initIntro() {
     pullBy = 118 * S + 24;
     // where the cursor takes hold, as a share of the card's height: higher up on short screens, so it stays in view
     gripAt = Math.max(0.5, Math.min(0.93, (window.innerHeight - 56 - top0 - pullBy) / ch));
-    // on a phone the headline sits below the card, off the first screen: then the cursor leaves after the pull
-    draws = h1.getBoundingClientRect().bottom + 10 < window.innerHeight;
-    presses = draws && button.getBoundingClientRect().bottom < window.innerHeight;
+    // on a phone the headline sits below the card: the page glides down for the drawing, then back up.
+    // If it still would not fit, the cursor leaves after the pull.
+    pan = Math.max(0, button.getBoundingClientRect().bottom + window.scrollY + 24 - window.innerHeight);
+    const hr = h1.getBoundingClientRect();
+    draws = hr.bottom - pan + 10 < window.innerHeight && hr.top - pan > 60;
+    if (!draws) pan = 0;
+    presses = draws && button.getBoundingClientRect().bottom - pan < window.innerHeight;
     end = !draws ? 5.2 : presses ? 7.6 : 6.1;
   }
 
@@ -188,6 +193,10 @@ export function initIntro() {
   };
 
   function render(t) {
+    if (pan && t >= RELEASE) {
+      const k = soft(span(t, RELEASE + 0.1, 4.1)) * (1 - soft(span(t, end - 0.9, end - 0.1)));
+      window.scrollTo({ top: pan * k, behavior: 'instant' });
+    }
     const T = realCard.getBoundingClientRect();
     const c = cardAt(t, T);
     card.style.transform = `translate(${c.x}px, ${c.y}px) scale(${S})`;
@@ -351,7 +360,7 @@ export function initIntro() {
     ['resize', () => { if (window.innerWidth !== width) jump(); }],   // a turned phone or resized window
   ];
   stops.forEach(([type, fn]) => window.addEventListener(type, fn, true));
-  skip.addEventListener('click', jump);
+  skip.addEventListener('click', () => { jump(); window.scrollTo({ top: 0, behavior: 'instant' }); });
 
   measureUp();
   label();
