@@ -90,7 +90,7 @@
     radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
     radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
 }
-.id-card__sec + .id-card__sec { margin-top: -1px; border-top: 1.5px dashed color-mix(in srgb, var(--color-card-ink) 40%, transparent); }
+.id-card__sec + .id-card__sec { margin-top: -1px; border-top: 1.5px dashed color-mix(in srgb, var(--color-card-ink) 18%, transparent); }
 /* header */
 .id-card__head { display: flex; justify-content: space-between; align-items: center; padding-top: 1.9rem; }
 .id-card__brand { font-weight: var(--fw-medium); font-size: 1.4rem; line-height: 1; }
@@ -139,7 +139,7 @@
 
 /* data row */
 .id-card__data { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3); }
-.id-card__data > div + div { border-left: 1px dashed color-mix(in srgb, var(--color-card-ink) 35%, transparent); padding-left: var(--space-3); }
+.id-card__data > div + div { border-left: 1px dashed color-mix(in srgb, var(--color-card-ink) 16%, transparent); padding-left: var(--space-3); }
 
 /* barcode (pure CSS: three bar patterns of different periods overlap into an irregular code) */
 .id-card__foot { display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: end; padding-bottom: var(--space-5); }

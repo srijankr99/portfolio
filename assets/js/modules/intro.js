@@ -14,8 +14,8 @@
 // Sound: browsers block it until a click, so the cursor's tag says "Click for sound"; that click joins the sound in where
 // the animation is. The speaker button in the nav mutes it. Skip, a later click, the wheel or a key ends the opening.
 
-import * as s from './synth.js?v=4';
-import { open } from './synth.js?v=4';
+import * as s from './synth.js?v=5';
+import { open } from './synth.js?v=5';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const STRAP = 152;      // distance from the top of the screen to the top of the card at scale 1 (px)
