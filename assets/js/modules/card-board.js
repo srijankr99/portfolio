@@ -1,8 +1,16 @@
-// card-board.js: the short lines on the ID card flip from one to the next, like a departure board.
+const next = () => {
+    if (seen && !document.hidden) {
+      at = (at + 1) % lines.length;
+      flipTo(lines[at]);
+    }
+    setTimeout(next, HOLD);
+  };
+  const start = () => setTimeout(next, FIRST);// card-board.js: the short lines on the ID card flip from one to the next, like a departure board.
 // The lines live in the card's data-lines attribute: "TOP|BOTTOM;TOP|BOTTOM". The first one is also written in the HTML,
 // so there is something to read before this runs, and it is all that shows for people who turn motion off.
 const COLS = 16;            // the longest row is 15 letters
-const HOLD = 4500;          // how long a line stays
+const FIRST = 1200;         // the first line has already been seen, so it moves on quickly
+const HOLD = 4000;          // how long a line stays
 const STEP = 70;            // one flip
 const FLIPS = 4;            // random letters before a tile settles
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -39,11 +47,14 @@ export function initCardBoard() {
   // only while the card is on screen and the tab is open
   let seen = true, at = 0;
   if ('IntersectionObserver' in window) new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(board);
-  const start = () => setInterval(() => {
-    if (!seen || document.hidden) return;
-    at = (at + 1) % lines.length;
-    flipTo(lines[at]);
-  }, HOLD);
+  const next = () => {
+    if (seen && !document.hidden) {
+      at = (at + 1) % lines.length;
+      flipTo(lines[at]);
+    }
+    setTimeout(next, HOLD);
+  };
+  const start = () => setTimeout(next, FIRST);
   // On a fresh Home visit the opening shows a still copy of the card, so wait until the real one is on screen.
   if (document.documentElement.classList.contains('intro-hold')) document.addEventListener('intro:done', start, { once: true });
   else start();
